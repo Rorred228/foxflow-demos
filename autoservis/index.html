@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servis Kolesko — autoservis Ružinov (ukážka FoxFlow)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="booking.css">
+<style>
+:root{--bg:#101317;--ink:#F1F3F5;--muted:#9AA3AD;--line:#2A3038;--card:#181C22;--a:#FFC400;--a-ink:#101317;--r:10px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;text-transform:uppercase}.logo span{color:var(--a)}
+.tel{color:var(--a);font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:6px;background:var(--a);color:var(--a-ink);text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hero{padding:70px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(56px,9vw,120px)}
+.hero h1 span{color:var(--a)}
+.hero p{color:var(--muted);font-size:19px;max-width:48ch;margin:22px 0 28px}
+.stripes{height:14px;background:repeating-linear-gradient(-45deg,var(--a) 0 18px,#101317 18px 36px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stats b{font-family:"Barlow Condensed",sans-serif;font-size:44px;color:var(--a);display:block;line-height:1}
+section{padding:80px 0}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.svc div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:var(--r);padding:22px}
+.svc b{display:block;font-size:19px}.svc small{color:var(--muted)}.svc em{display:block;font-style:normal;color:var(--a);font-weight:700;margin-top:8px}
+.bk input{color-scheme:dark}
+footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--a)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.svc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ukážka webu od FoxFlow · fiktívny autoservis · <a href="https://foxflow.sk/">Chcete takýto web? →</a></div>
+<header><div class="w"><div class="logo">Servis <span>Kolesko</span></div><a class="tel" href="#rezervacia">Objednať auto →</a></div></header>
+<div class="stripes" aria-hidden="true"></div>
+<main class="w">
+  <div class="hero">
+    <div>
+      <h1>Auto hotové <span>v ten istý deň.</span></h1>
+      <p>Servis, pneuservis a diagnostika v Ružinove. Objednajte sa online, cenu vám povieme vopred a pošleme SMS, keď je auto pripravené.</p>
+      <a class="btn" href="#rezervacia">Objednať termín</a>
+    </div>
+    <div class="stats"><div><b>1 deň</b>bežný servis</div><div><b>vopred</b>známa cena</div><div><b>SMS</b>keď je hotovo</div><div><b>3 mes.</b>záruka na prácu</div></div>
+  </div>
+</main>
+<section style="background:#0C0E11"><div class="w">
+  <h2 style="font-size:56px">Čo robíme</h2>
+  <div class="svc">
+    <div><b>Výmena oleja a filtrov</b><small>vrátane kontroly 20 bodov</small><em>od 39 € + materiál</em></div>
+    <div><b>Prezutie pneumatík</b><small>osobné auto, vyváženie</small><em>od 30 €</em></div>
+    <div><b>Diagnostika</b><small>načítanie chýb, výpis</small><em>25 €</em></div>
+    <div><b>Brzdy</b><small>platničky, kotúče</small><em>od 45 € + materiál</em></div>
+    <div><b>Klimatizácia</b><small>plnenie a dezinfekcia</small><em>od 49 €</em></div>
+    <div><b>Príprava na STK</b><small>kontrola a drobné opravy</small><em>od 35 €</em></div>
+  </div>
+</div></section>
+<section id="rezervacia"><div class="w">
+  <h2 style="font-size:56px;text-align:center;margin-bottom:28px">Objednajte auto online</h2>
+  <div class="bk" id="book"></div>
+</div></section>
+<footer><div class="w">Ukážková 30, 821 04 Bratislava – Ružinov · Po – Pi 7:30 – 17:00 · Servis Kolesko je fiktívna firma – ukážkový web vytvoril <a href="https://foxflow.sk/">FoxFlow</a>.</div></footer>
+<script>
+window.CFG={cta:"Objednať",doneText:"Auto máte objednané. Keď bude hotové, pošleme vám SMS.",
+hours:["7:30","8:30","9:30","10:30","11:30","13:00","14:00","15:00"],
+services:[{n:"Výmena oleja a filtrov",d:"cca 1 hod",p:"od 39 €"},{n:"Prezutie pneumatík",d:"cca 45 min",p:"od 30 €"},{n:"Diagnostika",d:"cca 30 min",p:"25 €"},{n:"Brzdy",d:"cca 2 hod",p:"od 45 €"}]};
+</script>
+<script src="booking.js"></script>
+</body>
+</html>

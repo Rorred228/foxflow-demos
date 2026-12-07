@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nail Room Iris — nechtové štúdio Košice (ukážka FoxFlow)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="booking.css">
+<style>
+:root{--bg:#FBF3F5;--ink:#2B1730;--muted:#7A5F7E;--line:#EBD3DB;--card:#FFFFFF;--a:#B3306A;--a-ink:#fff;--plum:#3B1F3A;--r:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2{font-family:Syne,sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+header .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:700}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(48px,9vw,112px)}
+.hero h1 span{color:var(--a)}
+.hero p{max-width:50ch;margin:24px auto 30px;color:var(--muted);font-size:19px}
+.dots{display:flex;justify-content:center;gap:14px;margin:46px 0 0;flex-wrap:wrap}
+.dots i{width:74px;height:104px;border-radius:40px 40px 14px 14px;display:block;box-shadow:inset 0 -14px 0 rgba(255,255,255,.35)}
+section{padding:80px 0}
+.band{background:var(--plum);color:#fff}
+.band .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.band .cards div{background:rgba(255,255,255,.08);border-radius:var(--r);padding:26px}
+.band b{display:block;font-size:20px;margin-bottom:4px}.band em{font-style:normal;color:#FFB3CF;font-weight:700}
+.band small{color:#D9C4DA}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--a)}
+@media(max-width:860px){.band .cards,.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ukážka webu od FoxFlow · fiktívne nechtové štúdio · <a href="https://foxflow.sk/">Chcete takýto web? →</a></div>
+<header><div class="w"><div class="logo">NAIL ROOM IRIS</div><a class="btn" href="#rezervacia" style="height:44px">Rezervovať</a></div></header>
+<main class="w">
+  <div class="hero">
+    <h1>Nechty, ktoré <span>vydržia</span> 4 týždne.</h1>
+    <p>Gélové nechty, manikúra a pedikúra v centre Košíc. Vyberte si termín online – potvrdenie príde hneď.</p>
+    <a class="btn" href="#rezervacia">Vybrať termín</a>
+    <div class="dots" aria-hidden="true"><i style="background:#B3306A"></i><i style="background:#E7A3B8"></i><i style="background:#3B1F3A"></i><i style="background:#F2D0C4"></i><i style="background:#8E4A7E"></i></div>
+  </div>
+</main>
+<section class="band"><div class="w">
+  <h2 style="font-size:48px">Služby a ceny</h2>
+  <div class="cards">
+    <div><b>Gélové nechty</b><small>nová modeláž · 120 min</small><br><em>od 40 €</em></div>
+    <div><b>Doplnenie gélu</b><small>po 3–4 týždňoch · 90 min</small><br><em>32 €</em></div>
+    <div><b>Manikúra s lakovaním</b><small>gél lak · 60 min</small><br><em>25 €</em></div>
+    <div><b>Pedikúra</b><small>klasická · 60 min</small><br><em>30 €</em></div>
+    <div><b>Zdobenie</b><small>kamienky, francúzska, ombré</small><br><em>od 5 €</em></div>
+    <div><b>Odstránenie gélu</b><small>šetrne a s ošetrením · 30 min</small><br><em>10 €</em></div>
+  </div>
+</div></section>
+<section id="rezervacia"><div class="w">
+  <h2 style="font-size:48px;text-align:center;margin-bottom:28px">Rezervácia online</h2>
+  <div class="bk" id="book"></div>
+</div></section>
+<section style="padding-top:0"><div class="w info">
+  <div><b>Kde nás nájdete</b><br>Ukážková 5, 040 01 Košice – Staré Mesto</div>
+  <div><b>Otvorené</b><br>Po – Pi 9:00 – 20:00<br>So 9:00 – 14:00</div>
+  <div><b>Hovoríme</b><br>slovensky, ukrajinsky, anglicky</div>
+</div></section>
+<footer>Nail Room Iris je fiktívna firma – ukážkový web vytvoril <a href="https://foxflow.sk/">FoxFlow</a>.</footer>
+<script>
+window.CFG={cta:"Potvrdiť rezerváciu",doneText:"Tešíme sa na vás! Potvrdenie a pripomienku dostanete SMS-kou.",
+hours:["9:00","10:30","12:00","13:30","15:00","16:30","18:00","19:00"],
+services:[{n:"Gélové nechty",d:"120 min",p:"od 40 €"},{n:"Doplnenie gélu",d:"90 min",p:"32 €"},{n:"Manikúra s lakovaním",d:"60 min",p:"25 €"},{n:"Pedikúra",d:"60 min",p:"30 €"}]};
+</script>
+<script src="booking.js"></script>
+</body>
+</html>

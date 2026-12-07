@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tortáreň Malina — torty na objednávku Košice (ukážka FoxFlow)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="booking.css">
+<style>
+:root{--bg:#FFFFFF;--ink:#2A1620;--muted:#7D6670;--line:#F2D9E2;--card:#FFF7FA;--a:#D81B60;--a-ink:#fff;--mint:#DDF3EA;--r:26px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.02;margin:0}
+header .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-family:Fredoka,sans-serif;font-size:26px;font-weight:700;color:var(--a)}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.hero p{font-size:19px;color:var(--muted);margin:20px 0 28px;max-width:44ch}
+.cake{position:relative;height:380px}
+.cake i{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px}
+.cake .t1{bottom:40px;width:300px;height:110px;background:#F8BBD0}
+.cake .t2{bottom:150px;width:230px;height:95px;background:#FFF0F5;border:3px solid #F8BBD0}
+.cake .t3{bottom:245px;width:160px;height:80px;background:#D81B60}
+.cake .plate{bottom:26px;width:360px;height:18px;border-radius:999px;background:#2A1620;opacity:.12}
+.cake .berry{bottom:325px;width:34px;height:34px;border-radius:50%;background:#B0003A}
+section{padding:80px 0}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.menu div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+.menu .ic{font-size:40px}.menu b{display:block;font-size:18px}.menu em{font-style:normal;color:var(--a);font-weight:800}
+.how{background:var(--mint)}
+.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0;list-style:none;margin:30px 0 0;counter-reset:s}
+.how li{background:#fff;border-radius:var(--r);padding:22px;counter-increment:s}
+.how li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--a);color:#fff;font-weight:800;margin-bottom:10px}
+footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--a)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}.how ol{grid-template-columns:1fr}.cake{height:330px;transform:scale(.85)}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ukážka webu od FoxFlow · fiktívna cukráreň · <a href="https://foxflow.sk/">Chcete takýto web? →</a></div>
+<header><div class="w"><div class="logo">Tortáreň Malina</div><a class="btn" href="#objednavka" style="height:44px">Objednať tortu</a></div></header>
+<main class="w">
+  <div class="hero">
+    <div>
+      <h1>Torty, na ktoré sa bude spomínať.</h1>
+      <p>Domáce torty a zákusky na oslavy v Košiciach. Vyberte druh, veľkosť a deň vyzdvihnutia – objednávka zaberie minútu.</p>
+      <a class="btn" href="#objednavka">Objednať tortu</a>
+    </div>
+    <div class="cake" role="img" aria-label="Ilustrácia poschodovej torty"><i class="plate"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="berry"></i></div>
+  </div>
+</main>
+<section style="padding-top:20px"><div class="w">
+  <h2 style="font-size:46px">Čo pečieme</h2>
+  <div class="menu">
+    <div><div class="ic">🎂</div><b>Narodeninová torta</b>10–12 porcií<br><em>od 45 €</em></div>
+    <div><div class="ic">💍</div><b>Svadobná torta</b>poschodová, na mieru<br><em>od 120 €</em></div>
+    <div><div class="ic">🧁</div><b>Cupcakes</b>balenie 12 ks<br><em>28 €</em></div>
+    <div><div class="ic">🍰</div><b>Zákusky na oslavu</b>tácka 30 ks<br><em>od 35 €</em></div>
+  </div>
+</div></section>
+<section class="how"><div class="w">
+  <h2 style="font-size:46px">Ako objednať</h2>
+  <ol><li><b>Vyberte tortu a deň</b><br>Online, kedykoľvek – aj večer po práci.</li><li><b>Potvrdíme detaily</b><br>Ozveme sa kvôli príchuti, nápisu a dekorácii.</li><li><b>Vyzdvihnete si ju</b><br>Čerstvú, v deň oslavy alebo deň predtým.</li></ol>
+</div></section>
+<section id="objednavka"><div class="w">
+  <h2 style="font-size:46px;text-align:center;margin-bottom:28px">Objednávka</h2>
+  <div class="bk" id="book"></div>
+</div></section>
+<footer>Ukážková 8, 040 11 Košice · Tortáreň Malina je fiktívna firma – ukážkový web vytvoril <a href="https://foxflow.sk/">FoxFlow</a>.</footer>
+<script>
+window.CFG={mode:"order",cta:"Odoslať objednávku",doneText:"Objednávku sme prijali. Do 24 hodín sa vám ozveme kvôli príchuti a dekorácii.",
+hours:["9:00","11:00","13:00","15:00","17:00","18:00"],
+services:[{n:"Narodeninová torta",d:"10–12 porcií",p:"od 45 €"},{n:"Svadobná torta",d:"na mieru",p:"od 120 €"},{n:"Cupcakes",d:"12 ks",p:"28 €"},{n:"Zákusky na oslavu",d:"30 ks",p:"od 35 €"}]};
+</script>
+<script src="booking.js"></script>
+</body>
+</html>
