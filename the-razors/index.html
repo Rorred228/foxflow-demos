@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Razors – rezervácia a poukážky priamo na webe | ukážka FoxFlow</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+:root{--g:#D4AF37;--g2:#F1D77A;--bg:#0B0B0C;--c:#151517;--c2:#1D1D20;--l:#2B2B30;--t:#EDEDED;--m:#9A9AA2}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+h1,h2,h3,.os{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+a{color:var(--g)}
+.demo{background:var(--g);color:#111;font-size:13px;text-align:center;padding:7px 12px;font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Oswald;font-size:24px;letter-spacing:3px}
+.logo b{color:var(--g)}
+nav .r{display:flex;gap:14px;align-items:center}
+.lang button{background:none;border:1px solid var(--l);color:var(--m);border-radius:6px;padding:4px 9px;cursor:pointer;font:600 12px Inter}
+.lang button.on{color:#111;background:var(--g);border-color:var(--g)}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--g),var(--g2));color:#111;border:0;border-radius:10px;padding:14px 26px;font:700 15px Inter;cursor:pointer;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
+.btn.o{background:none;border:1px solid var(--g);color:var(--g)}
+.hero{padding:60px 0 50px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:62px;line-height:1}
+.hero h1 span{color:var(--g)}
+.hero p{color:var(--m);font-size:18px;margin:18px 0 26px;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:22px}
+.facts div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--l);font-size:15px}
+.facts div:last-child{border:0}
+.facts b{color:var(--g)}
+section{padding:46px 0}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.sh i{font-style:normal;color:var(--g);font-family:Oswald}
+.sh h2{font-size:34px}
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 320px;gap:22px}
+.steps{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--c2);color:var(--m)}
+.steps span.on{background:var(--g);color:#111;font-weight:700}
+.steps span.ok{color:var(--g)}
+.opts{display:grid;gap:9px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opt{background:var(--c2);border:1px solid var(--l);border-radius:12px;padding:13px 15px;color:var(--t);text-align:left;cursor:pointer;font:15px Inter;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opt:hover{border-color:#5a5032}
+.opt.sel{border-color:var(--g);background:#221F14}
+.opt small{display:block;color:var(--m);font-size:13px}
+.opt em{font-style:normal;color:var(--g);font-weight:700;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{min-width:64px;text-align:center;flex-direction:column}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.times .opt{justify-content:center;padding:10px 0}
+.opt:disabled{opacity:.25;cursor:not-allowed;text-decoration:line-through}
+input{width:100%;background:var(--c2);border:1px solid var(--l);border-radius:10px;padding:13px;color:var(--t);font:15px Inter;margin-bottom:10px}
+.nav2{display:flex;justify-content:space-between;margin-top:16px}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--m)}
+.sum div b{color:var(--t);text-align:right}
+.ok{text-align:center;padding:20px 0}
+.ok .big{font-size:46px}
+.sms{background:#1f2a1f;border:1px solid #2f4a2f;color:#cfe8cf;border-radius:12px;padding:12px;font-size:13px;text-align:left;margin-top:12px}
+/* vouchers */
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.vc{aspect-ratio:1.6;border-radius:18px;background:linear-gradient(135deg,#111,#2a2416);border:1px solid var(--g);padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.vc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(212,175,55,.05) 0 2px,transparent 2px 14px)}
+.vc .os{font-size:14px;letter-spacing:4px;color:var(--g)}
+.vc .a{font-family:Oswald;font-size:58px;color:var(--g2)}
+.vc .f{display:flex;justify-content:space-between;font-size:13px;color:var(--m)}
+.am{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.am .opt{padding:10px 16px}
+/* proposals */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr .card h3{font-size:18px;color:var(--g);margin-bottom:6px}
+.pr .card p{color:var(--m);font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:9;padding:16px}
+.modal.on{display:grid}
+.mc{background:var(--c);border:1px solid var(--g);border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+#qr{background:#fff;padding:10px;border-radius:10px;display:inline-block;margin:14px 0}
+footer{color:var(--m);text-align:center;font-size:13px;padding:30px 20px 50px}
+.herobg{position:relative;border-radius:0 0 28px 28px;overflow:hidden;background:linear-gradient(90deg,rgba(11,11,12,.96) 35%,rgba(11,11,12,.55)),url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/barber1.jpg') center/cover}
+.logo{white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal div{aspect-ratio:4/5;border-radius:16px;background-size:cover;background-position:center;border:1px solid var(--l)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.team .card{display:flex;gap:14px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--g),#6b5a1e);display:grid;place-items:center;font:700 22px Oswald;color:#111;flex:none}
+.team small{color:var(--m)}
+.stars{color:var(--g);font-size:14px}
+@media(max-width:860px){nav .lang{display:none}nav .btn{padding:10px 14px;font-size:13px}.gal,.team{grid-template-columns:1fr 1fr}.gal div:nth-child(3){display:none}.team{grid-template-columns:1fr}.sh h2{font-size:28px}.hero{padding:40px 0 34px}.herobg{background:linear-gradient(180deg,rgba(11,11,12,.75),rgba(11,11,12,.95)),url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/barber1.jpg') center/cover}}@media(max-width:860px){.hero,.bk,.vv,.pr{grid-template-columns:1fr}.hero h1{font-size:42px}.times{grid-template-columns:repeat(4,1fr)}.opts.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">UKÁŽKA od FoxFlow pre The Razors – rezervácia a darčekové poukážky priamo na vašom webe (termíny a platba sú simulované)</div>
+<div class="herobg"><div class="wrap">
+<nav><div class="logo">THE <b>RAZORS</b></div><div class="r"><div class="lang"><button class="on" data-l="sk">SK</button><button data-l="en">EN</button></div><a href="#book" class="btn" data-t="nav">Rezervácia</a></div></nav>
+
+<div class="hero">
+  <div>
+    <h1 data-t="h1">Exkluzívny pánsky barbershop <span>v Bratislave</span></h1>
+    <p data-t="hp">Strih, brada a klasické holenie britvou. Rezervujte si termín priamo tu – za 30 sekúnd, bez sťahovania aplikácie.</p>
+    <div class="cta"><a href="#book" class="btn" data-t="b1">Rezervovať termín</a><a href="#vouchers" class="btn o" data-t="b2">🎁 Darčeková poukážka</a></div>
+  </div>
+  <div class="card facts">
+    <div><span>📍 Radlinského 27</span><b>Po–So 9:00–19:00</b></div>
+    <div><span>📍 Dunajská 34</span><b>Po–So 9:00–19:00</b></div>
+    <div><span data-t="f1">Barberi</span><b>Júlia · Dávid · Nikita</b></div>
+    <div><span data-t="f2">Jazyky</span><b>SK · EN · UA · RU</b></div>
+  </div>
+</div>
+</div></div>
+<div class="wrap">
+<section id="book">
+  <div class="sh"><i>/01</i><h2 data-t="bh">Rezervácia online</h2></div>
+  <div class="bk">
+    <div class="card" id="bkBox"></div>
+    <div class="card sum" id="sum"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><i>/02</i><h2 data-t="th">Barberi a práce</h2></div>
+  <div class="team">
+    <div class="card"><div class="av">J</div><div><b>Júlia</b><br><small>SK · UA · fade, klasika</small></div></div>
+    <div class="card"><div class="av">D</div><div><b>Dávid</b><br><small>SK · EN · UA · brada, holenie</small></div></div>
+    <div class="card"><div class="av">N</div><div><b>Nikita</b><br><small>SK · EN · UA · moderné strihy</small></div></div>
+  </div>
+  <div class="gal" style="margin-top:14px"><div style="background-image:url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/barber2.jpg')"></div><div style="background-image:url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/barber3.jpg')"></div><div style="background-image:url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/barber4.jpg')"></div></div>
+</section>
+
+<section id="vouchers">
+  <div class="sh"><i>/03</i><h2 data-t="vh">Darčeková poukážka</h2></div>
+  <div class="vv">
+    <div>
+      <p style="color:var(--m)" data-t="vp">Najlepší darček pre muža. Vyberte hodnotu, zaplaťte cez QR v banke a poukážka príde hneď na e-mail – pripravená na tlač alebo poslanie.</p>
+      <div class="am" id="am"><button class="opt" data-v="25">Strih · 25 €</button><button class="opt sel" data-v="40">Strih + brada · 40 €</button><button class="opt" data-v="70">Zlatý balík · 70 €</button></div>
+      <input id="vFor" placeholder="Pre koho (napr. Martin)" maxlength="30">
+      <input id="vMail" type="email" placeholder="Váš e-mail">
+      <button class="btn" id="vBuy">Kúpiť poukážku – 40 €</button>
+    </div>
+    <div class="vc"><div class="os">The Razors · Gift card</div><div class="a" id="vAmt">40 €</div><div class="f"><span id="vTo">Pre: ———</span><span>platí 12 mesiacov</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><i>/04</i><h2>Čo ešte vieme pridať</h2></div>
+  <div class="pr">
+    <div class="card"><h3>⭐ Viac Google recenzií</h3><p>Po návšteve príde klientovi automaticky SMS s prosbou o recenziu – pre obe pobočky zvlášť.</p></div>
+    <div class="card"><h3>🔁 „Je čas na strih“</h3><p>Po 4–5 týždňoch klient dostane pripomienku s odkazom na rezerváciu. Viac vracajúcich sa klientov.</p></div>
+    <div class="card"><h3>🎟 Vernostná karta</h3><p>Každý 10. strih zadarmo – digitálne, bez papierových pečiatok.</p></div>
+  </div>
+</section>
+</div>
+<footer>Ukážku pripravil <a href="https://foxflow.sk" target="_blank">FoxFlow</a> · rezervácia funguje s kalendárom každého barbera, potvrdenie a pripomienka idú klientovi automaticky.</footer>
+
+<div class="modal" id="m"><div class="mc" id="mc"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const BR=[{n:"Radlinského 27",d:"Bratislava – Staré Mesto"},{n:"Dunajská 34",d:"Bratislava – centrum"}];
+const SV=[{n:"Pánsky strih",d:"50 min",p:25},{n:"Combo: strih + brada",d:"1 h 10 min",p:40},{n:"Klasické holenie britvou",d:"40 min",p:25},{n:"Úprava brady",d:"30 min",p:20},{n:"Zlatý balík",d:"strih, holenie, masáž hlavy, maska · 1 h 25 min",p:70},{n:"Detský strih (od 10 r.)",d:"40 min",p:20},{n:"Farbenie brady",d:"30 min",p:18}];
+const BB=[{n:"Ktokoľvek voľný",d:"najskorší termín"},{n:"Júlia",d:"SK · UA"},{n:"Dávid",d:"SK · EN · UA"},{n:"Nikita",d:"SK · EN · UA"}];
+const HRS=["9:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+const DN=["Ne","Po","Ut","St","Št","Pi","So"];
+const days=[];for(let i=1;days.length<8;i++){const x=new Date();x.setDate(x.getDate()+i);if(x.getDay()!==0)days.push(x);}
+const S={step:0,br:null,sv:null,bb:null,day:null,t:null};
+const L=["Pobočka","Služba","Barber","Termín","Kontakt"];
+function taken(d,t){return((d*5+parseInt(t)*3+(S.bb||0)*2)%4)===0;}
+function sum(){const r=[["Pobočka",S.br!==null?BR[S.br].n:"—"],["Služba",S.sv!==null?SV[S.sv].n:"—"],["Barber",S.bb!==null?BB[S.bb].n:"—"],["Termín",S.day!==null&&S.t?DN[days[S.day].getDay()]+" "+days[S.day].getDate()+"."+(days[S.day].getMonth()+1)+". o "+S.t:"—"],["Cena",S.sv!==null?"od "+SV[S.sv].p+" €":"—"]];
+ $("sum").innerHTML='<h3 class="os" style="font-size:16px;margin-bottom:8px;color:var(--g)">Vaša rezervácia</h3>'+r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")+'<p style="font-size:12px;color:var(--m);margin-top:12px">Storno poplatok 20 € pri neospravedlnenej neúčasti. Pripomienku pošleme deň vopred.</p>';}
+function render(){let h='<div class="steps">'+L.map((s,i)=>`<span class="${i===S.step?"on":i<S.step?"ok":""}">${i+1}. ${s}</span>`).join("")+"</div>";
+ if(S.step===0)h+='<div class="opts g2">'+BR.map((b,i)=>`<button class="opt${S.br===i?" sel":""}" data-k="br" data-i="${i}"><span><b>📍 ${b.n}</b><small>${b.d}</small></span></button>`).join("")+"</div>";
+ if(S.step===1)h+='<div class="opts">'+SV.map((s,i)=>`<button class="opt${S.sv===i?" sel":""}" data-k="sv" data-i="${i}"><span><b>${s.n}</b><small>${s.d}</small></span><em>od ${s.p} €</em></button>`).join("")+"</div>";
+ if(S.step===2)h+='<div class="opts g2">'+BB.map((s,i)=>`<button class="opt${S.bb===i?" sel":""}" data-k="bb" data-i="${i}"><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join("")+"</div>";
+ if(S.step===3){h+='<div class="days">'+days.map((d,i)=>`<button class="opt day${S.day===i?" sel":""}" data-k="day" data-i="${i}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}.${d.getMonth()+1}.</b></button>`).join("")+"</div>";
+  if(S.day!==null)h+='<div class="times">'+HRS.map(t=>`<button class="opt${S.t===t?" sel":""}" data-k="t" data-v="${t}"${taken(S.day,t)?" disabled":""}>${t}</button>`).join("")+"</div>";else h+='<p style="color:var(--m);margin-top:10px">Vyberte deň</p>';}
+ if(S.step===4)h+='<input id="cn" placeholder="Meno"><input id="cp" type="tel" placeholder="Telefón (príde SMS potvrdenie)"><input id="ce" type="email" placeholder="E-mail (nepovinné)">';
+ if(S.step===5){const d=days[S.day];h='<div class="ok"><div class="big">✅</div><h3 class="os" style="font-size:24px;margin:8px 0">Rezervácia potvrdená</h3><p style="color:var(--m)">'+SV[S.sv].n+" · "+BB[S.bb].n+" · "+DN[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+". o "+S.t+"<br>"+BR[S.br].n+'</p><div class="sms">📱 SMS klientovi: „The Razors: potvrdzujeme '+DN[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+". o "+S.t+", "+BR[S.br].n+'. Zmena/zrušenie: odkaz.“<br>📱 Deň vopred: pripomienka. 🔔 Barberovi: notifikácia do mobilu + zápis do jeho kalendára.</div><button class="btn o" style="margin-top:14px" onclick="S.step=0;S.br=S.sv=S.bb=S.day=S.t=null;render()">Nová rezervácia</button></div>';}
+ if(S.step<5){const can=[S.br!==null,S.sv!==null,S.bb!==null,S.t!==null,true][S.step];h+=`<div class="nav2">${S.step?'<button class="btn o" id="bk">← Späť</button>':"<span></span>"}<button class="btn" id="nx"${can?"":" disabled style=\"opacity:.4\""}>${S.step===4?"Potvrdiť rezerváciu":"Ďalej →"}</button></div>`;}
+ $("bkBox").innerHTML=h;sum();}
+$("bkBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="nx"){if(S.step===4){if(!$("cn").value.trim()||!$("cp").value.trim()){alert("Vyplňte meno a telefón");return;}}S.step++;render();if(innerWidth<860)$("bkBox").scrollIntoView({behavior:"smooth",block:"start"});return;}
+ if(b.id==="bk"){S.step--;render();return;}
+ const k=b.dataset.k;if(!k)return;if(k==="t")S.t=b.dataset.v;else{S[k]=+b.dataset.i;if(k==="day")S.t=null;}render();});
+render();
+// vouchers
+let va=40;
+$("am").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#am .opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");va=+b.dataset.v;$("vAmt").textContent=va+" €";$("vBuy").textContent="Kúpiť poukážku – "+va+" €";};
+$("vFor").oninput=()=>{$("vTo").textContent="Pre: "+($("vFor").value.trim()||"———");};
+$("vBuy").onclick=()=>{const vs=1000+Math.floor(Math.random()*8999);$("mc").innerHTML='<h3 class="os" style="font-size:22px">Zaplaťte cez QR</h3><p style="color:var(--m);font-size:14px">Banková aplikácia → Platba QR kódom</p><div id="qr"></div><p><b>'+va+',00 €</b> · VS '+vs+'</p><button class="btn" id="paid" style="margin-top:12px">✓ Zaplatené (simulácia)</button>';
+ try{new QRCode($("qr"),{text:"UKAZKA FoxFlow The Razors poukazka "+va+" EUR VS "+vs,width:180,height:180});}catch(e){}
+ $("m").classList.add("on");
+ $("paid").onclick=()=>{const c="TR-"+(4000+Math.floor(Math.random()*999));$("mc").innerHTML='<div style="font-size:42px">🎁</div><h3 class="os" style="font-size:22px">Poukážka odoslaná</h3><p style="color:var(--m);font-size:14px;margin:10px 0">Kupujúcemu prišiel e-mail s PDF poukážkou <b style="color:var(--g)">'+va+' €</b>, kód <b style="color:var(--g)">'+c+'</b>. Barbershop vidí predaj v prehľade a pri uplatnení len označí kód.</p><button class="btn" onclick="document.getElementById(\'m\').classList.remove(\'on\')">Zavrieť</button>';};};
+// EN toggle (key texts)
+const EN={nav:"Book now",h1:'Exclusive men\'s barbershop <span>in Bratislava</span>',hp:"Haircut, beard and classic straight-razor shave. Book your time right here – in 30 seconds, no app needed.",b1:"Book an appointment",b2:"🎁 Gift card",f1:"Barbers",f2:"Languages",bh:"Online booking",th:"Barbers & work",vh:"Gift card",vp:"The best gift for a man. Choose the value, pay via QR in your bank app and the gift card arrives by e-mail instantly."};
+const SK={};document.querySelectorAll("[data-t]").forEach(e=>SK[e.dataset.t]=e.innerHTML);
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b));const D=b.dataset.l==="en"?EN:SK;document.querySelectorAll("[data-t]").forEach(e=>{if(D[e.dataset.t])e.innerHTML=D[e.dataset.t];});});
+</script>
+</body>
+</html>
