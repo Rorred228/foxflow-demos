@@ -10,86 +10,153 @@
 :root{--g:#D4AF37;--g2:#F3DC8B;--bg:#0A0A0B;--c:#141416;--l:#2A2A2F;--t:#EFEFEF;--m:#9C9CA4}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:.5px}
 header{padding:56px 0 30px;border-bottom:1px solid var(--l)}
 .k{color:var(--g);letter-spacing:3px;font-size:13px;text-transform:uppercase}
 h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:10px 0 14px}
-header p{color:#c4c4ca;max-width:640px}
+header p{color:#c4c4ca;max-width:660px}
 .btn{display:inline-block;background:linear-gradient(100deg,var(--g),var(--g2));color:#111;border-radius:10px;padding:13px 22px;font-weight:700;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.8px;margin-top:20px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.toc a{border:1px solid var(--l);border-radius:99px;padding:6px 12px;font-size:13px;color:#cfcfd4;text-decoration:none}
+.toc a:hover{border-color:var(--g);color:var(--g)}
 section{padding:44px 0;border-bottom:1px solid var(--l)}
 h2{font-size:30px;margin-bottom:6px}
 h2 span{color:var(--g)}
 .sub{color:var(--m);margin-bottom:22px}
 .fix{display:grid;gap:10px}
 .fix div{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px 16px;display:flex;gap:14px}
-.fix b{color:var(--g);font-family:Oswald;font-size:18px}
+.fix b{color:var(--g);font-family:Oswald;font-size:18px;min-width:22px}
+.fix i{display:block;font-style:normal;color:var(--m);font-size:14px;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:20px;display:flex;flex-direction:column}
-.card.rec{border-color:var(--g);position:relative}
-.card.rec::before{content:"рекомендуем";position:absolute;top:-11px;left:16px;background:var(--g);color:#111;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{color:var(--m);font-size:14px;flex:1}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--m);font-size:14px}
 .card ul{margin:10px 0 0 16px;color:#cfcfd4;font-size:14px}
-.pr{font-family:Oswald;font-size:26px;color:var(--g2);margin-top:14px}
-.pr small{font-family:Inter;font-size:13px;color:var(--m)}
-.pl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.pk{background:linear-gradient(140deg,#17150e,#0f0f10);border:1px solid var(--l);border-radius:18px;padding:24px}
-.pk.best{border-color:var(--g)}
-.pk h3{font-size:24px}
-.pk .pr{font-size:34px}
-.pk li{margin:6px 0 0 18px;color:#d6d6da}
-.gift{background:#13201a;border:1px solid #24493a;border-radius:16px;padding:22px;margin-top:8px}
-.gift b{color:#9be3bf}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#111;background:var(--g);border-radius:5px;padding:1px 7px;margin-bottom:8px;font-weight:700}
+.tag.b{background:#2c2c32;color:#cfcfd4}
 footer{padding:36px 0 60px;color:var(--m);font-size:14px}
-@media(max-width:820px){.grid,.pl{grid-template-columns:1fr}}
+@media(max-width:860px){.grid,.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="k">The Razors</div>
-  <h1>Что можно сделать для The Razors</h1>
-  <p>Сайт у вас уже современный, переделывать его с нуля не нужно. Тут собрал, что заметил, как можно сделать запись прямо на сайте и что ещё добавить, чтобы было больше записей, повторных клиентов и отзывов.</p>
-  <a class="btn" href="../" target="_blank">Смотреть пример сайта →</a>
+  <div class="k">The Razors · Bratislava</div>
+  <h1>Что можно улучшить и добавить</h1>
+  <p>Сайт у вас уже современный, переделывать его с нуля не нужно. Тут собрал всё, что заметил, и идеи, которые обычно хорошо работают у барбершопов: больше записей, больше повторных клиентов, больше отзывов и меньше неявок.</p>
+  <a class="btn" href="../" target="_blank">Пример сайта →</a>
+  <div class="toc"><a href="#e">Ошибки</a><a href="#b">Запись на сайте</a><a href="#s">Сайт</a><a href="#c">Клиенты возвращаются</a><a href="#r">Отзывы и Google</a><a href="#m">Продажи</a><a href="#n">Новые клиенты</a><a href="#o">Удобство для команды</a></div>
 </div></header>
 
-<section><div class="wrap">
-  <h2><span>01</span> Что поправить на текущем сайте</h2>
+<section id="e"><div class="wrap">
+  <h2><span>01</span> Что заметил на текущем сайте</h2>
   <p class="sub">Мелочи, но клиенты их замечают.</p>
   <div class="fix">
-    <div><b>1</b><span>В прайсе «депиляция носа воском — от 70 €» — скорее всего опечатка (7 €?). Такая цена отпугивает.</span></div>
-    <div><b>2</b><span>В часах работы написано «Понедельник – Суббота», но нет самого времени.</span></div>
-    <div><b>3</b><span>Запись на Дунайскую ведёт на booqme под названием «noirn-barber» — клиент думает, что попал не туда.</span></div>
-    <div><b>4</b><span>При первом заходе всплывает окно «выберите филиал» и закрывает весь сайт (особенно на телефоне). Лучше спрашивать филиал только при нажатии «Записаться».</span></div>
-    <div><b>5</b><span>Барберы говорят по-английски, а сайта на английском нет — в Братиславе много иностранцев, которые ищут барбера на английском.</span></div>
+    <div><b>1</b><span>В прайсе «депиляция носа воском» стоит от 70 €.<i>Скорее всего опечатка (7 €?). Такая цена отпугивает и выглядит как ошибка.</i></span></div>
+    <div><b>2</b><span>В часах работы написано «Понедельник – Суббота», но нет самого времени.<i>Человек не понимает, можно ли прийти вечером или в субботу после обеда.</i></span></div>
+    <div><b>3</b><span>Запись на Дунайскую ведёт на booqme под названием «noirn-barber».<i>Клиент думает, что попал в другой барбершоп, и закрывает страницу.</i></span></div>
+    <div><b>4</b><span>При первом заходе всплывает окно «выберите филиал» и закрывает весь сайт.<i>Особенно мешает на телефоне. Лучше спрашивать филиал только при нажатии «Записаться».</i></span></div>
+    <div><b>5</b><span>Сайт при загрузке какое-то время тёмный и размытый.<i>Тяжёлые эффекты. На слабом телефоне или мобильном интернете часть людей уходит, не дождавшись.</i></span></div>
+    <div><b>6</b><span>Нет английской версии.<i>Барберы говорят по-английски, а в Братиславе много иностранцев, которые ищут «barber Bratislava».</i></span></div>
+    <div><b>7</b><span>На сайте не видно ссылки на Instagram.<i>Для барбершопа Instagram — главная витрина работ, на сайте ему место в шапке и в подвале.</i></span></div>
+    <div><b>8</b><span>Нет отзывов и рейтинга.<i>Оценка из Google прямо на сайте сильно повышает доверие новых клиентов.</i></span></div>
+    <div><b>9</b><span>У Júlie нет описания, у Dávida и Nikity есть.<i>Мелочь, но выглядит недоделанно.</i></span></div>
+    <div><b>10</b><span>Один телефон на два филиала.<i>Если филиалы отвечают по разным номерам, лучше указать номер у каждого адреса.</i></span></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="b"><div class="wrap">
   <h2><span>02</span> Запись прямо на сайте</h2>
   <p class="sub">Сейчас кнопка «Rezervácia» уводит клиента на booqme. Есть три пути, от самого простого до полностью своего.</p>
   <div class="grid">
-    <div class="card"><h3>A · booqme внутри сайта</h3><p>Окно записи booqme открывается прямо на вашем сайте, клиент никуда не уходит.</p><ul><li>ничего не меняется в работе</li><li>приложение и напоминания booqme остаются</li></ul></div>
-    <div class="card"><h3>B · Красивый выбор + booqme</h3><p>Как в примере: филиал → услуга → барбер в вашем стиле, а время выбирается в booqme уже с подставленными данными.</p><ul><li>выглядит премиально</li><li>календарь остаётся в booqme</li></ul></div>
-    <div class="card"><h3>C · Полностью своя запись</h3><p>Как в примере: календарь каждого барбера, SMS-подтверждение, напоминание, ссылка на перенос и отмену.</p><ul><li>без booqme и его платы</li><li>все клиенты и данные — ваши</li><li>нужно перенести записи</li></ul></div>
+    <div class="card"><span class="tag b">самое простое</span><h3>A · booqme внутри сайта</h3><p>Окно записи booqme открывается прямо на вашем сайте, клиент никуда не уходит.</p><ul><li>в работе ничего не меняется</li><li>приложение и напоминания booqme остаются</li></ul></div>
+    <div class="card"><span class="tag">оптимально</span><h3>B · Свой выбор + booqme</h3><p>Как в примере: филиал → услуга → барбер в вашем стиле, а время клиент выбирает уже в booqme с подставленными данными.</p><ul><li>выглядит премиально</li><li>календарь остаётся в booqme</li></ul></div>
+    <div class="card"><span class="tag b">полностью своё</span><h3>C · Своя система записи</h3><p>Как в примере целиком: календарь у каждого барбера, SMS-подтверждение, напоминание, ссылка на перенос и отмену.</p><ul><li>без booqme и его платы</li><li>все клиенты и данные ваши</li><li>нужно перенести текущие записи</li></ul></div>
   </div>
-  <p class="sub" style="margin-top:16px;font-size:14px">Важно: booqme иногда сам приводит новых клиентов из своего каталога, поэтому проще всего начать с A или B. Полностью своя запись имеет смысл, если booqme обходится дорого.</p>
+  <p class="sub" style="margin-top:16px;font-size:14px">Важно: booqme иногда сам приводит новых клиентов из своего каталога, поэтому проще начать с A или B. Своя система имеет смысл, если booqme обходится дорого.</p>
+  <div class="grid" style="margin-top:6px">
+    <div class="card"><h3>Ссылка на каждого барбера</h3><p>У каждого барбера своя страница и ссылка на запись именно к нему. Удобно ставить в личный Instagram барбера.</p></div>
+    <div class="card"><h3>Лист ожидания</h3><p>Если день забит, клиент оставляет номер, и при отмене ему сразу приходит SMS «освободилось время».</p></div>
+    <div class="card"><h3>Предоплата против неявок</h3><p>Для долгих услуг (Zlatý balík, окрашивание) небольшая предоплата по QR. Штраф 20 € тогда не нужно выбивать вручную.</p></div>
+  </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2><span>03</span> Что добавить</h2>
-  <p class="sub">Идеи, которые обычно хорошо работают у барбершопов.</p>
+<section id="s"><div class="wrap">
+  <h2><span>03</span> Сайт</h2>
+  <p class="sub">Что сделать с самим сайтом, чтобы он лучше продавал.</p>
   <div class="grid">
-    <div class="card"><h3>🎁 Подарочные сертификаты</h3><p>Покупают онлайн, платят по QR, сертификат с кодом сразу приходит на e-mail. Самое время — перед Рождеством.</p></div>
-    <div class="card"><h3>⭐ Больше отзывов в Google</h3><p>После визита клиенту приходит SMS с просьбой об отзыве + QR-код на стойке. Для обоих филиалов отдельно.</p></div>
-    <div class="card"><h3>🔁 «Пора на стрижку»</h3><p>Через 4–5 недель после визита — напоминание со ссылкой на запись. Больше повторных клиентов.</p></div>
-    <div class="card"><h3>🎟 Карта лояльности</h3><p>Каждая 10-я стрижка бесплатно — цифровая, без бумажных штампов.</p></div>
-    <div class="card"><h3>🇬🇧 Английская версия</h3><p>Полный перевод сайта на английский (+ украинский по желанию) для иностранцев.</p></div>
-    <div class="card"><h3>📍 Google-профили</h3><p>Заполнить оба профиля в Google Maps: фото, услуги, цены, ссылка на запись, чтобы находили по запросу «barber Bratislava».</p></div>
+    <div class="card"><h3>Английская и украинская версии</h3><p>Полный перевод, переключатель языка в шапке. Сейчас есть только SK и RU.</p></div>
+    <div class="card"><h3>Фото барберов и работ</h3><p>Портрет каждого барбера и галерея «до/после». Люди выбирают барбера по работам.</p></div>
+    <div class="card"><h3>Instagram на сайте</h3><p>Лента последних постов прямо на сайте, обновляется сама.</p></div>
+    <div class="card"><h3>Кнопка WhatsApp / звонок</h3><p>Плавающая кнопка на телефоне: позвонить или написать в один клик.</p></div>
+    <div class="card"><h3>Частые вопросы</h3><p>Нужно ли приложение, как отменить запись, стригут ли детей, говорят ли по-английски.</p></div>
+    <div class="card"><h3>Скорость</h3><p>Облегчить эффекты и картинки, чтобы сайт открывался за 1–2 секунды даже на мобильном интернете.</p></div>
   </div>
 </div></section>
 
+<section id="c"><div class="wrap">
+  <h2><span>04</span> Чтобы клиенты возвращались</h2>
+  <p class="sub">Повторный клиент — самый дешёвый клиент.</p>
+  <div class="grid">
+    <div class="card"><h3>«Пора на стрижку»</h3><p>Через 4–5 недель после визита приходит SMS со ссылкой на запись к тому же барберу.</p></div>
+    <div class="card"><h3>Карта лояльности</h3><p>Каждая 10-я стрижка бесплатно. Цифровая, можно добавить в Apple / Google Wallet в телефоне.</p></div>
+    <div class="card"><h3>Абонемент</h3><p>Месячная подписка: например, 2 стрижки + уход за бородой в месяц по фиксированной цене. Стабильный доход каждый месяц.</p></div>
+    <div class="card"><h3>Поздравление с днём рождения</h3><p>Автоматическое SMS со скидкой или бесплатным уходом за бородой в месяц рождения.</p></div>
+    <div class="card"><h3>«Приведи друга»</h3><p>Клиент получает ссылку: другу скидка на первый визит, ему бонус. Мужчины часто стригутся там же, где друзья.</p></div>
+    <div class="card"><h3>Рассылка</h3><p>Раз в месяц короткое письмо или SMS: новые услуги, свободные окна, акции.</p></div>
+  </div>
+</div></section>
 
+<section id="r"><div class="wrap">
+  <h2><span>05</span> Отзывы и Google</h2>
+  <p class="sub">Большинство новых клиентов находят барбершоп через Google Maps.</p>
+  <div class="grid">
+    <div class="card"><h3>Автоматическая просьба об отзыве</h3><p>Через пару часов после визита SMS «Как вам у нас?» со ссылкой на отзыв. Для каждого филиала своя ссылка.</p></div>
+    <div class="card"><h3>QR-код на стойке и у зеркала</h3><p>Сканируешь и сразу попадаешь на отзыв в Google.</p></div>
+    <div class="card"><h3>Отзывы на сайте</h3><p>Рейтинг и свежие отзывы из Google прямо на сайте, обновляются сами.</p></div>
+    <div class="card"><h3>Профили в Google Maps</h3><p>Оба филиала заполнены полностью: фото, услуги с ценами, часы, кнопка «Записаться».</p></div>
+    <div class="card"><h3>Ответы на отзывы</h3><p>Отвечать на каждый отзыв, Google за это поднимает выше в поиске.</p></div>
+    <div class="card"><h3>Посты в Google</h3><p>Раз в неделю фото работы или новость в профиле Google, это тоже поднимает в поиске.</p></div>
+  </div>
+</div></section>
+
+<section id="m"><div class="wrap">
+  <h2><span>06</span> Дополнительные продажи</h2>
+  <p class="sub">Деньги сверх обычных стрижек.</p>
+  <div class="grid">
+    <div class="card"><h3>Подарочные сертификаты онлайн</h3><p>Покупают на сайте, платят по QR, сертификат с кодом сразу приходит на e-mail. Перед Рождеством и на 14 февраля разлетаются лучше всего.</p></div>
+    <div class="card"><h3>Сертификаты для фирм</h3><p>Предложить офисам рядом сертификаты для сотрудников к Рождеству. Одна фирма может взять сразу 10–20 штук.</p></div>
+    <div class="card"><h3>Косметика онлайн</h3><p>Масло и воск для бороды, которыми вы пользуетесь: заказ на сайте, забрать в барбершопе.</p></div>
+    <div class="card"><h3>Пакеты к событиям</h3><p>Свадьба, мальчишник, выпускной: стрижка жениха и друзей, запись группы одной заявкой.</p></div>
+    <div class="card"><h3>Допродажа при записи</h3><p>При записи на стрижку предложить «+ уход за бородой» или «+ маска» одной галочкой.</p></div>
+    <div class="card"><h3>Детский день</h3><p>Отдельные окна для детских стрижек (от 10 лет), удобно для пап, которые стригутся вместе с сыном.</p></div>
+  </div>
+</div></section>
+
+<section id="n"><div class="wrap">
+  <h2><span>07</span> Новые клиенты</h2>
+  <p class="sub">Где ещё вас могут найти.</p>
+  <div class="grid">
+    <div class="card"><h3>Страницы под поиск</h3><p>«Barber Staré Mesto», «holenie britvou Bratislava», «barber English speaking Bratislava»: отдельные страницы, чтобы Google показывал вас по этим запросам.</p></div>
+    <div class="card"><h3>Короткие видео</h3><p>Reels и TikTok: процесс стрижки, бритьё опасной бритвой, «до/после». Это лучше всего работает для барберов.</p></div>
+    <div class="card"><h3>Свободные окна в сторис</h3><p>Утром публиковать свободные окна на сегодня со ссылкой на запись.</p></div>
+    <div class="card"><h3>Партнёрства рядом</h3><p>Спортзалы, коворкинги, офисы и отели рядом с филиалами: скидка для их людей или клиентов.</p></div>
+    <div class="card"><h3>Иностранцы</h3><p>Группы экспатов в Братиславе, английская версия сайта и Google-профиль на английском.</p></div>
+    <div class="card"><h3>Реклама в Google Maps</h3><p>Если захотите быстрее: показ в Google Maps по запросу «barber» рядом с филиалом.</p></div>
+  </div>
+</div></section>
+
+<section id="o"><div class="wrap">
+  <h2><span>08</span> Удобство для команды</h2>
+  <p class="sub">Чтобы меньше времени уходило на телефон и переписку.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Ответы на вопросы 24/7</h3><p>Бот на сайте и в Instagram отвечает на типичные вопросы (цены, адрес, время, «есть ли места сегодня») на SK, EN, UA и RU и даёт ссылку на запись.</p></div>
+    <div class="card"><h3>Уведомления барберу</h3><p>Новая запись, отмена или перенос сразу приходят барберу в телефон, без звонков администратору.</p></div>
+    <div class="card"><h3>Статистика</h3><p>Раз в месяц простой отчёт: сколько записей, откуда пришли клиенты, какие услуги популярнее, сколько неявок.</p></div>
+    <div class="card"><h3>Единая база клиентов</h3><p>История визитов каждого клиента: у кого стригся, что делал. Удобно предлагать «как в прошлый раз».</p></div>
+  </div>
+</div></section>
 
 <footer><div class="wrap">Пример сайта: <a href="../" style="color:var(--g)">demo.foxflow.sk/the-razors</a></div></footer>
 </body>
