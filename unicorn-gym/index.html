@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNICORN GYM Košice – rezervácia trénera online</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="UNICORN GYM Košice – rezervácia trénera online">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--bg2:#0D0D0F;--card:#131316;--line:#232328;--t:#F2F2F4;--mut:#8E8E96;--acc:#D7FF3A;--acc2:#C4EE1C;--chrome:linear-gradient(180deg,#fff 0%,#C9CBD1 45%,#7C7F87 55%,#E9EAEE 100%);--r:18px;
+--t2:#d5d5da;--in:#0f0f12;--line2:#2a2a30;--line3:#3a3a40;--card2:#18181c;--accS:rgba(215,255,58,.08);--accG:rgba(215,255,58,.18);--avbg:linear-gradient(145deg,#2c2c32,#141417);--hdr:rgba(7,7,8,.88);--on:#000;--ob:rgba(255,255,255,.28);--obg:rgba(255,255,255,.04);--heroEnd:var(--bg)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.H{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;line-height:.92}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.k.a{color:var(--acc)}
+.demo{background:var(--acc);color:var(--on);text-align:center;font-size:13px;font-weight:700;padding:7px 12px;position:relative;z-index:60}
+header{position:fixed;left:0;right:0;top:33px;z-index:50;transition:.3s}
+header.s{top:0;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Archivo;font-weight:900;font-style:italic;font-size:38px;letter-spacing:-2px}
+.logo span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--t2);font-weight:700;line-height:1.2}
+.menu{display:flex;gap:26px;align-items:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:600;color:var(--t2)}.menu a:hover{color:var(--t)}.menu a.btn-a{color:var(--on)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:800 14px Archivo,sans-serif;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;border-radius:12px;padding:16px 26px;transition:.2s}
+.btn-a{background:var(--acc);color:var(--on);box-shadow:0 8px 30px var(--accG)}.btn-a:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn-o{border:1.5px solid var(--ob);color:var(--t);background:var(--obg);backdrop-filter:blur(6px)}.btn-o:hover{border-color:var(--t)}
+.btn-sm{padding:10px 16px;font-size:12px}
+/* hero */
+.hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym1.jpg') center 35%/cover;transform:scale(1.06);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.55) 0%,rgba(7,7,8,.25) 35%,rgba(7,7,8,.85) 78%,var(--heroEnd) 100%),linear-gradient(90deg,rgba(7,7,8,.75),transparent 70%)}
+.hero .in{position:relative;width:100%;padding:150px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(54px,8.4vw,124px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:18px;color:var(--t2);max-width:560px;margin:22px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;gap:12px}
+.st{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 20px;background:rgba(14,14,16,.55);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center}
+.st b{font-family:Archivo;font-weight:900;font-size:32px}
+.st span{color:var(--t2);font-size:13px;text-align:right}
+.st .y{color:var(--acc)}
+/* ticker */
+.tick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:16px 0;animation:mq 30s linear infinite}
+.tick span{font:900 italic 20px Archivo;text-transform:uppercase;margin:0 26px;color:var(--mut)}
+.tick span i{font-style:normal;color:var(--acc);margin-right:26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:42px;flex-wrap:wrap}
+.head h2{font-size:clamp(40px,5.8vw,76px);margin-top:10px}
+.head p{color:var(--mut);max-width:440px}
+/* offer cards */
+.of{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.oc{position:relative;border-radius:22px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;border:1px solid var(--line);cursor:pointer;isolation:isolate}
+.oc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.oc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(7,7,8,.92) 85%);z-index:-1}
+.oc:hover img{transform:scale(1.06)}
+.oc .c{padding:26px}
+.oc h3{font:900 30px/1 Archivo;text-transform:uppercase;margin:8px 0 10px}
+.oc p{color:var(--t2);font-size:14px;margin-bottom:18px}
+.oc .n{position:absolute;top:18px;left:20px;font:900 italic 15px Archivo;color:var(--on);background:var(--acc);border-radius:8px;padding:3px 9px}
+/* wizard */
+.bk{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.wz{display:grid;grid-template-columns:1.3fr .7fr;gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;min-height:420px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.steps{display:flex;gap:6px;margin-bottom:22px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line2);transition:.3s}.steps i.on{background:var(--acc)}
+.q{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:28px;margin-bottom:4px}
+.qs{color:var(--mut);font-size:14px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--in);border-radius:14px;padding:18px;cursor:pointer;text-align:left;color:var(--t);font:600 14px Inter;transition:.15s}
+.opt b{display:block;font-family:Archivo;font-weight:800;font-size:18px;text-transform:uppercase}
+.opt small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:4px}
+.opt:hover{border-color:var(--line3);transform:translateY(-2px)}.opt.on{border-color:var(--acc);background:var(--accS)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--in);border-radius:99px;padding:7px 14px;cursor:pointer;font:600 13px Inter;color:var(--t2)}
+.chip.on{background:var(--t);color:var(--bg);border-color:var(--t)}
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-height:420px;overflow:auto;padding-right:4px}
+.tc{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--in);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--t);transition:.15s}
+.tc:hover{border-color:var(--line3)}
+.tc.on{border-color:var(--acc);background:var(--accS)}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:900 16px Archivo;background:var(--avbg);border:1.5px solid var(--line3);color:var(--t2)}
+.tc.on .av,.tc:hover .av{border-color:var(--acc)}
+.tc b{display:block;font-size:14px}.tc small{color:var(--mut);font-size:12px}
+.lead{font-size:10px;font-weight:800;color:var(--on);background:var(--acc);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:middle}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{min-width:72px;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;cursor:pointer;background:var(--in);color:var(--t);font:600 12px Inter}
+.day b{display:block;font:900 24px Archivo}
+.day.on{border-color:var(--acc);background:var(--accS)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:14px}
+.time{border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:var(--in);color:var(--t);font:600 14px Inter}
+.time.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.time.x{opacity:.22;pointer-events:none;text-decoration:line-through}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-top:16px}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--t2)}
+input,textarea{width:100%;font:15px Inter;border:1.5px solid var(--line);background:var(--in);border-radius:12px;padding:14px;color:var(--t);outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.done{text-align:center;padding:16px 4px}
+.done .ok{width:74px;height:74px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-size:34px;font-weight:900;margin:0 auto 16px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.sum{text-align:left;background:var(--in);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line2)}.sum div:last-child{border:0}.sum span{color:var(--mut)}
+.phone{background:#000;border:1px solid #2e2e33;border-radius:40px;padding:12px;position:sticky;top:100px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.scr{background:var(--in);border-radius:30px;padding:18px 14px;min-height:480px;position:relative;overflow:hidden}
+.scr:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#000;border-radius:20px}
+.top{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:18px 0 14px}
+.ph-t{font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.msg{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px;font-size:13px;margin-bottom:10px;animation:pop .4s ease}
+.msg b{display:block}.msg small{color:var(--mut);font-size:11px}.msg.new{border-color:var(--acc)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--acc);color:var(--on);border-radius:5px;padding:1px 6px;margin-bottom:6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+/* classes */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:stretch}
+.ph{border-radius:22px;overflow:hidden;position:relative;min-height:420px;border:1px solid var(--line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .lbl{position:absolute;left:18px;bottom:18px;background:rgba(7,7,8,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:13px}
+.ph .lbl b{color:var(--acc)}
+.dtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.cls{display:grid;gap:10px}
+.cl{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center}
+.cl .tm{font:900 24px Archivo}
+.cl b{font-size:16px;display:block}.cl p{color:var(--mut);font-size:13px}
+.cap{height:5px;border-radius:6px;background:var(--line2);overflow:hidden;margin-top:8px;max-width:220px}.cap i{display:block;height:100%;background:var(--acc)}
+.cl small{color:var(--mut);font-size:12px}
+/* trainers */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tg .tc{cursor:default}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.gal div{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.gal div:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal div:hover img{transform:scale(1.05)}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+/* reviews */
+.rv{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:40px;background:radial-gradient(600px 200px at 0% 0%,var(--accS),transparent),var(--card)}
+.rv .big{font:900 96px/1 Archivo}
+.stars{color:var(--acc);font-size:24px;letter-spacing:4px}
+.rv p{color:var(--t2);max-width:520px}
+/* branches */
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.b{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.b .im{height:190px;overflow:hidden}.b .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.b:hover .im img{transform:scale(1.05)}
+.b .c{padding:24px;display:flex;flex-direction:column;flex:1}
+.b h3{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:28px;margin:6px 0}
+.b p{color:var(--mut);font-size:14px;margin-bottom:14px}
+.b ul{list-style:none;display:grid;gap:6px;font-size:14px;margin-bottom:20px}
+.b li:before{content:"✓ ";color:var(--acc);font-weight:800}
+.b .btn{margin-top:auto;align-self:flex-start}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wy{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+.wy .ic{width:44px;height:44px;border-radius:12px;background:var(--accS);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.wy b{font:900 21px Archivo;text-transform:uppercase;display:block}
+.wy p{color:var(--mut);font-size:14px;margin-top:6px}
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:800 19px Archivo;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:26px;line-height:1;transition:.2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px;max-width:680px}
+/* final cta */
+.fin{position:relative;border-radius:28px;overflow:hidden;padding:90px 50px;isolation:isolate;text-align:center}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fin:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,8,.9),rgba(7,7,8,.55));z-index:-1}
+.fin h2{font-size:clamp(40px,6vw,84px)}
+.fin p{color:var(--t2);margin:16px auto 28px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mut);font-size:13px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:28px}
+.fg b{display:block;color:var(--t);font:800 13px Archivo;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.fg a{display:block;text-decoration:none;margin:4px 0}.fg a:hover{color:var(--t)}
+.mbar{display:none}
+.rv-in{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv-in.vis{opacity:1;transform:none}
+@media(max-width:980px){
+ .menu a:not(.btn){display:none}
+ .hero .in,.wz,.split{grid-template-columns:1fr}
+ .hero .in{padding-top:130px}
+ .phone{position:static}
+ .of,.br,.why{grid-template-columns:1fr}
+ .oc{min-height:340px}
+ .tg{grid-template-columns:1fr 1fr}
+ .row2{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}.gal div:first-child{grid-column:span 2;grid-row:auto}
+ .rv{grid-template-columns:1fr;gap:16px;padding:28px}
+ .fg{grid-template-columns:1fr 1fr}
+ section{padding:76px 0}
+ .fin{padding:60px 24px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--hdr);border-top:1px solid var(--line);padding:10px 12px;gap:10px}.mbar a{flex:1}
+}
+@media(max-width:560px){.tg{grid-template-columns:1fr}.cl{grid-template-columns:56px 1fr}.cl .btn{grid-column:1/-1}.ph{min-height:300px}}
+/* style variants */
+[data-th=chrome]{--acc:#F1F1F3;--acc2:#fff;--on:#000;--accS:rgba(255,255,255,.07);--accG:rgba(255,255,255,.1)}
+[data-th=red]{--acc:#FF3B30;--acc2:#ff5a50;--on:#fff;--accS:rgba(255,59,48,.1);--accG:rgba(255,59,48,.25)}
+[data-th=gold]{--bg:#0B0A08;--bg2:#12100C;--card:#17140F;--line:#2A251C;--line2:#2F2A20;--line3:#4a4232;--in:#100E0A;--card2:#1c1812;--acc:#D4AF6A;--acc2:#e2c286;--on:#000;--accS:rgba(212,175,106,.1);--accG:rgba(212,175,106,.22);--mut:#9b9282;--t:#F4EFE6;--t2:#d9d1c3;--hdr:rgba(11,10,8,.9);--avbg:linear-gradient(145deg,#2a241a,#15120d)}
+[data-th=light]{--bg:#F5F5F3;--bg2:#ECECE8;--card:#fff;--line:#E0E0DA;--line2:#E6E6E0;--line3:#c9c9c2;--in:#F8F8F6;--card2:#f2f2ef;--t:#111113;--t2:#3a3a40;--mut:#6c6c73;--acc:#111113;--acc2:#2a2a2e;--on:#fff;--accS:rgba(0,0,0,.05);--accG:rgba(0,0,0,.15);--chrome:linear-gradient(180deg,#4a4a50,#111113);--avbg:linear-gradient(145deg,#f0f0ec,#e2e2dc);--hdr:rgba(245,245,243,.93);--ob:rgba(0,0,0,.2);--obg:rgba(0,0,0,.02);--heroEnd:#0b0b0d}
+[data-th=light] header{background:var(--hdr);border-bottom:1px solid var(--line)}
+[data-th=light] .hero,[data-th=light] .oc,[data-th=light] .fin,[data-th=light] .phone,[data-th=light] .ph{--t:#F2F2F4;--t2:#d5d5da;--mut:#a0a0a8;--in:#0f0f12;--line:#2a2a30;--line2:#2a2a30;--card2:#18181c;--chrome:linear-gradient(180deg,#fff 0%,#C9CBD1 45%,#7C7F87 55%,#E9EAEE 100%);--ob:rgba(255,255,255,.3);--obg:rgba(255,255,255,.05);--acc:#fff;--acc2:#eee;--on:#000;color:var(--t)}
+[data-th=light] .panel,[data-th=light] .wy,[data-th=light] .b,[data-th=light] .rv{box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.thm{position:fixed;left:16px;bottom:16px;z-index:70;background:rgba(18,18,20,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;color:#f2f2f4;box-shadow:0 12px 40px rgba(0,0,0,.4);font:600 12px Inter}
+.thm .tt{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a0a0a8;margin-bottom:8px}
+.thm .tt b{color:#f2f2f4}
+.thm .row{display:flex;gap:8px}
+.thm button{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#c9c9cf;font:600 11px Inter;cursor:pointer;padding:2px}
+.thm button i{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:block}
+.thm button.on{color:#fff}.thm button.on i{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+@media(max-width:980px){.thm{bottom:74px;left:10px;right:10px;padding:8px 10px}.thm .row{justify-content:space-between}}</style>
+</head>
+<body>
+<div class="demo">Ukážka od FoxFlow pre UNICORN GYM · Košice KVP · fotky, mená a termíny sú ilustračné</div>
+<header id="hdr"><div class="w nav">
+  <a class="logo" href="#"><b class="chrome" style="font-size:27px;letter-spacing:-1px">UNICORN</b><span>Gym<br>Košice</span></a>
+  <nav class="menu"><a href="#ponuka">Ponuka</a><a href="#rezervacia">Rezervácia</a><a href="#hodiny">Skupinové</a><a href="#treneri">Tréneri</a><a href="#pobocky">Kontakt</a>
+    <a class="btn btn-a btn-sm" href="#rezervacia">Rezervovať tréning</a></nav>
+</div></header>
+
+<section class="hero" style="padding:0"><div class="bg"></div><div class="sh"></div><div class="w in">
+  <div>
+    <div class="k a">Košice · KVP · Trieda KVP 1834/4</div>
+    <h1 class="H" style="margin-top:16px">Tvoj tréner.<br>Tvoj čas.<br><em>Jeden klik.</em></h1>
+    <p>Vyber si trénera a voľný termín – priamo z webu, aj o polnoci. Tréner dostane notifikáciu, ty deň vopred pripomienku.</p>
+    <div class="cta"><a class="btn btn-a" href="#rezervacia">Rezervovať tréning →</a><a class="btn btn-o" href="#rezervacia" onclick="setTimeout(()=>pick('bio'),50)">Úvodná konzultácia</a></div>
+  </div>
+  <div class="stats">
+    <div class="st"><b>5,0 <span class="y">★</span></b><span>24 recenzií<br>na Google</span></div>
+    <div class="st"><b>KVP</b><span>Košice<br>Trieda KVP 1834/4</span></div>
+    <div class="st"><b>30 s</b><span>rezervácia<br>trénera online</span></div>
+  </div>
+</div></section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section id="ponuka"><div class="w">
+  <div class="head rv-in"><div><div class="k a">Čo si rezervuješ</div><h2 class="H">Tri cesty<br><span class="chrome">k forme</span></h2></div><p>Každá karta otvorí rezerváciu rovno s predvoleným typom tréningu. Žiadne volanie na recepciu.</p></div>
+  <div class="of">
+    <div class="oc rv-in" onclick="pick('pt')"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym2.jpg" alt="" loading="lazy"><span class="n">01</span><div class="c"><div class="k">60 min · 1 na 1</div><h3>Osobný tréning</h3><p>Vyber si trénera a voľný termín. Vidíš jeho kalendár naživo, žiadne písanie do správ.</p><span class="btn btn-a btn-sm">Vybrať trénera →</span></div></div>
+    <div class="oc rv-in" onclick="pick('group')"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym9.jpg" alt="" loading="lazy"><span class="n">02</span><div class="c"><div class="k">kruhový · funkčný · mobility</div><h3>Skupinové tréningy</h3><p>Kapacita sa ukazuje naživo. Keď je plno, zapíšeš sa na čakaciu listinu a dáme ti vedieť.</p><span class="btn btn-a btn-sm">Rozvrh hodín →</span></div></div>
+    <div class="oc rv-in" onclick="pick('bio')"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym4.jpg" alt="" loading="lazy"><span class="n">03</span><div class="c"><div class="k">45 min · pre začiatočníkov</div><h3>Úvodná konzultácia</h3><p>Cieľ, meranie a plán na prvý mesiac s trénerom. Kontrolu po 4 týždňoch ti pripomenieme sami.</p><span class="btn btn-a btn-sm">Rezervovať úvod →</span></div></div>
+  </div>
+</div></section>
+
+<section class="bk" id="rezervacia"><div class="w">
+  <div class="head rv-in"><div><div class="k a">Vyskúšajte si to</div><h2 class="H">Rezervácia <span class="chrome">online</span></h2></div><p>Takto by si klient sám zarezervoval osobný tréning, úvodnú konzultáciu alebo miesto na skupinovom tréningu. Vpravo vidíte, čo v tej sekunde dostane tréner.</p></div>
+  <div class="wz">
+    <div class="panel" id="panel"></div>
+    <div class="phone"><div class="scr">
+      <div class="top"><span>9:41</span><span>Unicorn Gym · tréner</span></div>
+      <div class="ph-t">Čo dostane tréner</div>
+      <div id="feed">
+        <div class="msg"><b>Nová rezervácia · osobný tréning</b>zajtra 17:00 · KVP<br><small>klient: Martin · prvý tréning · pred 1 h</small></div>
+        <div class="msg"><b>Zrušené klientom</b>štvrtok 7:00 · termín sa uvoľnil<br><small>čakateľ dostal SMS · pred 3 h</small></div>
+        <div class="msg"><b>Pripomienky odoslané</b>4 klientom na zajtra<br><small>SMS · dnes 18:00</small></div>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-top:12px">Každý tréner má vlastný kalendár (aj v Google Kalendári v mobile). Recepcia vidí všetko na jednom mieste.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="hodiny"><div class="w">
+  <div class="head rv-in"><div><div class="k a">Malé skupiny</div><h2 class="H">Skupinové<br>tréningy</h2></div><p>Rezervácia je nutná, voľné miesta sa ukazujú naživo. Plná hodina = čakacia listina a SMS, keď sa miesto uvoľní.</p></div>
+  <div class="split">
+    <div class="ph rv-in"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym3.jpg" alt="" loading="lazy"><div class="lbl">Voľné miesta vidíš <b>naživo</b> – bez volania na recepciu</div></div>
+    <div class="rv-in"><div class="dtabs" id="dtabs"></div><div class="cls" id="cls"></div></div>
+  </div>
+</div></section>
+
+<section id="treneri" style="padding-top:0"><div class="w">
+  <div class="head rv-in"><div><div class="k a">Tvoj tím</div><h2 class="H">Tréneri</h2></div><p>Pri každom trénerovi tlačidlo „Rezervovať“ s jeho voľnými termínmi – namiesto telefónneho čísla. Mená a fotky trénerov doplníme od vás.</p></div>
+  <div class="tg rv-in" id="tg"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="gal rv-in">
+    <div><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym7.jpg" alt="" loading="lazy"></div>
+    <div><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym8.jpg" alt="" loading="lazy"></div>
+    <div><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym5.jpg" alt="" loading="lazy"></div>
+    <div><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym6.jpg" alt="" loading="lazy"></div>
+    <div><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym9.jpg" alt="" loading="lazy"></div>
+  </div>
+  <p class="note">Ilustračné fotky – v ostrej verzii vaše priestory a fotky z vášho Instagramu.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="rv rv-in">
+    <div class="big chrome">5,0</div>
+    <div><div class="stars">★★★★★</div><p style="margin-top:8px"><b style="color:var(--t)">24 hodnotení na Google – všetky na 5 hviezdičiek.</b> Recenzie sa na webe zobrazia automaticky a po každom tréningu príde klientovi jemná prosba o hodnotenie – viac recenzií, vyššie v Mapách.</p></div>
+    <a class="btn btn-o btn-sm" href="https://www.google.com/maps/search/UNICORN+GYM+Ko%C5%A1ice+KVP" target="_blank" rel="noopener">Recenzie na Google</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="why">
+    <div class="wy rv-in"><div class="ic">📞</div><b>Menej telefonátov</b><p>Nový klient si trénera nájde a zarezervuje sám, aj o polnoci. Tréneri nemusia dvíhať telefón počas tréningu.</p></div>
+    <div class="wy rv-in"><div class="ic">⏰</div><b>Menej neprídených</b><p>SMS pripomienka deň vopred a odkaz na zrušenie. Uvoľnený termín systém ponúkne čakateľom.</p></div>
+    <div class="wy rv-in"><div class="ic">📊</div><b>Prehľad</b><p>Koľko nových klientov prišlo cez web, ku ktorým trénerom a z ktorého kanála (Google, Instagram). Mesačný report.</p></div>
+  </div>
+</div></section>
+
+<section class="bk" id="pobocky"><div class="w">
+  <div class="head rv-in"><div><div class="k a">Košice · KVP</div><h2 class="H">Kde nás<br>nájdeš</h2></div><p>Trieda KVP 1834/4, 040 23 Košice. Rezervácia, cenník aj kontakt na jednom mieste – aj pre ľudí, ktorí nemajú Instagram.</p></div>
+  <div class="split">
+    <div class="b rv-in"><div class="im" style="height:240px"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym7.jpg" alt="" loading="lazy"></div><div class="c"><div class="k">Posilňovňa · osobné tréningy</div><h3>UNICORN GYM</h3><p>Trieda KVP 1834/4, Košice</p><ul><li>osobné tréningy s rezerváciou online</li><li>permanentky a vstupy (cenník doplníme)</li><li>5,0 ★ z 24 recenzií na Google</li></ul><div class="cta"><a class="btn btn-a btn-sm" href="#rezervacia" onclick="pick('pt')">Rezervovať tréning</a><a class="btn btn-o btn-sm" href="tel:0918905963">0918 905 963</a></div></div></div>
+    <div class="ph rv-in" style="min-height:440px"><iframe title="Mapa" src="https://www.google.com/maps?q=Trieda%20KVP%201834%2F4%2C%20Ko%C5%A1ice&output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.6) contrast(1.05)" loading="lazy"></iframe></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head rv-in"><div><div class="k a">Časté otázky</div><h2 class="H">FAQ</h2></div></div>
+  <div class="faq rv-in">
+    <details open><summary>Môžem rezerváciu zrušiť?</summary><p>Áno. V SMS pripomienke je odkaz na zrušenie – termín sa hneď uvoľní pre ďalších. Lehotu na zrušenie nastavíme podľa vašich pravidiel.</p></details>
+    <details><summary>Musím byť členom, aby som si rezervoval trénera?</summary><p>Nie – rezervácia funguje aj pre nových klientov. Pravidlá vstupov (permanentka, MultiSport, jednorazový vstup) doplníme presne podľa vás.</p></details>
+    <details><summary>Ako sa to dozvie tréner?</summary><p>Hneď mu príde notifikácia a termín sa zapíše do jeho kalendára v mobile. Recepcia vidí rezervácie všetkých trénerov na jednom mieste.</p></details>
+    <details><summary>Treba meniť náš súčasný web?</summary><p>Nie. Rezerváciu napojíme na váš existujúci web ako tlačidlo „Rezervovať“ – alebo ako novú stránku v rovnakom štýle.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="fin rv-in"><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/gym7.jpg" alt="" loading="lazy">
+    <div class="k a">Next level začína dnes</div>
+    <h2 class="H" style="margin-top:12px">Prvý tréning<br><span class="chrome">si rezervuj teraz</span></h2>
+    <p>Vyber trénera, deň a čas. Potvrdenie príde do pár sekúnd.</p>
+    <a class="btn btn-a" href="#rezervacia">Rezervovať tréning →</a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="logo" href="#"><b class="chrome" style="font-size:27px;letter-spacing:-1px">UNICORN</b><span>Gym<br>Košice</span></a><p style="margin-top:12px;max-width:280px">Posilňovňa na KVP v Košiciach. 5,0 ★ na Google.</p></div>
+    <div><b>Adresa</b><a href="#pobocky">Trieda KVP 1834/4</a><a href="#pobocky">040 23 Košice</a></div>
+    <div><b>Rezervácia</b><a href="#rezervacia" onclick="pick('pt')">Osobný tréning</a><a href="#rezervacia" onclick="pick('group')">Skupinové hodiny</a><a href="#rezervacia" onclick="pick('bio')">Úvodná konzultácia</a></div>
+    <div><b>Kontakt</b><a href="tel:0918905963">0918 905 963</a><a href="https://www.instagram.com/unicorn_gym_ke/" target="_blank" rel="noopener">@unicorn_gym_ke</a></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px"><span>© 2026 UNICORN GYM Košice</span><span>Ukážka rezervácie: <a href="https://foxflow.sk" target="_blank" rel="noopener">FoxFlow</a> · napojí sa na váš súčasný web</span></div>
+</div></footer>
+<div class="mbar"><a class="btn btn-o btn-sm" href="tel:0918905963">Zavolať</a><a class="btn btn-a btn-sm" href="#rezervacia">Rezervovať</a></div>
+
+<script>
+const TR=[["Tréner Marek","silový tréning · SK EN",1,"m"],["Trénerka Lucia","chudnutie · SK",0,"f"],["Tréner Tomáš","kulturistika · SK",0,"m"],["Trénerka Nina","mobility · SK EN",0,"f"],["Tréner Patrik","funkčný tréning · SK",0,"m"],["Tréner Adam","začiatočníci · SK UA",0,"m"]];
+const CL=[["7:00","Ranný full body","Sila a držanie tela",5,10],["17:00","Kruhový tréning","Kondícia, spaľovanie",7,10],["18:00","Funkčný tréning","Sila, rýchlosť, telo",10,10],["19:00","Mobility & strečing","Regenerácia, rozsah pohybu",3,10]];
+const S={t:null,s:0,d:{},fl:{lang:"",g:""}};
+const P=document.getElementById("panel");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>n.split(" ").pop().slice(0,2).toUpperCase();
+const bar=(n,t)=>'<div class="steps">'+Array.from({length:t},(_,i)=>'<i class="'+(i<=n?"on":"")+'"></i>').join("")+'</div>';
+const navs=(b,n,l)=>'<div class="nav2">'+(b?'<button class="btn btn-o btn-sm" onclick="go(-1)">← Späť</button>':'<span></span>')+(n?'<button class="btn btn-a btn-sm" onclick="go(1)">'+(l||"Ďalej →")+'</button>':'')+'</div>';
+function pick(t){S.t=t;S.s=(t==="pt"?2:1);S.d={branch:"KVP"};render();document.getElementById("rezervacia").scrollIntoView({behavior:"smooth"})}
+function preBranch(b){S.d={branch:b};S.t="pt";S.s=1;render()}
+function go(n){if(n>0&&!ok())return;S.s+=n;if(S.s<1||(S.t==="pt"&&S.s<2)){S.t=null;S.s=0}render()}
+function shake(){P.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:250})}
+function ok(){const d=S.d,s=S.s,t=S.t;let need=null;
+ if(t==="pt"){need=[null,"branch","trainer","time","contact"][s]}
+ if(t==="bio"){need=[null,"time","contact"][s]}
+ if(t==="group"){need=[null,"cls","contact"][s]}
+ if(need==="contact"&&(!d.name||!d.phone)){shake();return false}
+ if(need&&need!=="contact"&&!d[need]){shake();return false}return true}
+function days(){const o=[],dn=["Ne","Po","Ut","St","Št","Pi","So"],n=new Date();for(let i=1;i<=8;i++){const x=new Date(n);x.setDate(n.getDate()+i);o.push({k:x.toISOString().slice(0,10),dn:dn[x.getDay()],n:x.getDate()})}return o}
+function cal(slots){const d=S.d;return '<div class="days">'+days().map(x=>'<button type="button" class="day'+(d.day===x.k?" on":"")+'" data-day="'+x.k+'">'+x.dn+'<b>'+x.n+'</b></button>').join("")+'</div>'+(d.day?'<div class="times">'+slots.map((tm,i)=>{const busy=((d.day.charCodeAt(9)+i+(d.trainer||"").length)%3===0);return '<button type="button" class="time'+(busy?" x":"")+(d.time===tm?" on":"")+'" data-time="'+tm+'">'+tm+'</button>'}).join("")+'</div>':'<div class="qs" style="margin-top:12px">Vyber deň.</div>')}
+function contact(){const d=S.d;return '<div class="row2"><div class="f"><label>Meno</label><input data-in="name" value="'+esc(d.name||"")+'" placeholder="Tvoje meno"></div><div class="f"><label>Telefón</label><input data-in="phone" type="tel" value="'+esc(d.phone||"")+'" placeholder="09xx xxx xxx"></div></div><div class="f"><label>Cieľ / poznámka <span style="color:var(--mut);font-weight:400">(nepovinné)</span></label><input data-in="goal" value="'+esc(d.goal||"")+'" placeholder="napr. schudnúť, začínam, bolí ma chrbát…"></div>'}
+function trList(){const f=S.fl;return TR.filter(t=>(!f.lang||t[1].includes(f.lang))&&(!f.g||t[3]===f.g))}
+function render(){const t=S.t,s=S.s,d=S.d;let h="";
+ if(!t)h='<div class="q">Čo si chceš rezervovať?</div><div class="qs">Vyber typ tréningu – celé to trvá asi 30 sekúnd.</div><div class="opts">'+
+  '<button class="opt" onclick="pick(\'pt\')"><b>Osobný tréning</b><small>vyber si trénera a čas</small></button>'+
+  '<button class="opt" onclick="pick(\'bio\')"><b>Úvodná konzultácia</b><small>cieľ, meranie, plán · 45 min</small></button>'+
+  '<button class="opt" onclick="pick(\'group\')"><b>Skupinový tréning</b><small>kruhový, funkčný, mobility</small></button></div>';
+ else if(t==="pt"){
+  if(s===1)h=bar(0,5)+'<div class="q">Pobočka</div><div class="qs">Kde chceš trénovať?</div><div class="opts">'+["OC Tehelko","ePORT Mall","Sport Mall"].map(b=>'<button class="opt'+(d.branch===b?" on":"")+'" data-k="branch" data-v="'+b+'"><b>'+b+'</b></button>').join("")+'</div>'+navs(1,1);
+  if(s===2)h=bar(1,5)+'<div class="q">Tréner</div><div class="qs">Filtruj podľa jazyka. Mená, fotky a špecializácie trénerov doplníme podľa vás.</div><div class="flt">'+[["","Všetky jazyky"],["EN","English"],["RU","Русский"],["UA","Українська"]].map(x=>'<span class="chip'+(S.fl.lang===x[0]?" on":"")+'" data-fl="lang" data-v="'+x[0]+'">'+x[1]+'</span>').join("")+[["","Muž aj žena"],["m","Muž"],["f","Žena"]].map(x=>'<span class="chip'+(S.fl.g===x[0]?" on":"")+'" data-fl="g" data-v="'+x[0]+'">'+x[1]+'</span>').join("")+'</div><div class="tr">'+trList().map(x=>'<button type="button" class="tc'+(d.trainer===x[0]?" on":"")+'" data-k="trainer" data-v="'+esc(x[0])+'"><span class="av">'+ini(x[0])+'</span><span><b>'+esc(x[0])+(x[2]?'<span class="lead">HLAVNÝ</span>':'')+'</b><small>'+x[1]+'</small></span></button>').join("")+'</div>'+navs(1,1);
+  if(s===3)h=bar(2,5)+'<div class="q">Termín</div><div class="qs">'+esc(d.trainer)+' · '+esc(d.branch)+' · 60 min</div>'+cal(["6:00","7:00","8:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00"])+navs(1,1);
+  if(s===4)h=bar(3,5)+'<div class="q">Kontakt</div><div class="qs">Deň vopred ti príde SMS pripomienka s odkazom na zrušenie.</div>'+contact()+navs(1,1,"Potvrdiť rezerváciu");
+  if(s===5){const dt=new Date(d.day).toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"long"});h=bar(4,5)+done([["Tréning","Osobný · 60 min"],["Tréner",d.trainer],["Kde","Unicorn Gym · KVP"],["Kedy",dt+" o "+d.time],["Meno",d.name]]);feed("Nová rezervácia · osobný tréning",dt+" "+d.time+" · "+d.branch,"pre: "+d.trainer+" · klient: "+d.name+" · práve teraz")}
+ }
+ else if(t==="bio"){
+  if(s===1)h=bar(0,3)+'<div class="q">Úvodná konzultácia</div><div class="qs">45 min s trénerom · cieľ, meranie a plán na prvý mesiac. Kontrolu po 4 týždňoch ti pripomenieme.</div>'+cal(["8:00","9:00","10:00","11:00","14:00","15:00","16:00","17:00","18:00"])+navs(1,1);
+  if(s===2)h=bar(1,3)+'<div class="q">Kontakt</div>'+contact()+navs(1,1,"Potvrdiť");
+  if(s===3){const dt=new Date(d.day).toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"long"});h=bar(2,3)+done([["Stretnutie","Úvodná konzultácia · 45 min"],["Kde","Unicorn Gym · KVP"],["Kedy",dt+" o "+d.time],["Kontrola","o 4 týždne (pripomenieme)"],["Meno",d.name]]);feed("Úvodná konzultácia",dt+" "+d.time,"klient: "+d.name+" · práve teraz")}
+ }
+ else if(t==="group"){
+  if(s===1)h=bar(0,3)+'<div class="q">Skupinový tréning</div><div class="qs">Zajtra · Unicorn Gym KVP · max. 10 ľudí</div><div class="opts">'+CL.map(c=>{const full=c[3]>=c[4];return '<button class="opt'+(d.cls===c[1]?" on":"")+'" data-k="cls" data-v="'+esc(c[1])+'"><b>'+c[0]+'</b>'+esc(c[1])+'<small>'+(full?"plné · čakacia listina":(c[4]-c[3])+" voľných miest")+'</small></button>'}).join("")+'</div>'+navs(1,1);
+  if(s===2)h=bar(1,3)+'<div class="q">Kontakt</div><div class="qs">Vstup v rámci permanentky alebo jednorazového vstupu.</div>'+contact()+navs(1,1,"Rezervovať miesto");
+  if(s===3){const c=CL.find(x=>x[1]===d.cls),full=c[3]>=c[4];h=bar(2,3)+done([["Hodina",c[1]],["Kedy","zajtra o "+c[0]],["Kde","Unicorn Gym · KVP"],["Stav",full?"čakacia listina – dáme vedieť SMS":"miesto rezervované"],["Meno",d.name]]);feed(full?"Čakacia listina · "+c[1]:"Skupinová · "+c[1],"zajtra "+c[0]+" · KVP","klient: "+d.name+" · práve teraz")}
+ }
+ P.innerHTML=h}
+function done(rows){return '<div class="done"><div class="ok">✓</div><div class="q">Hotovo</div><div class="qs">Potvrdenie máš v SMS, deň vopred príde pripomienka.</div><div class="sum">'+rows.map(r=>'<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join("")+'</div><button class="btn btn-o btn-sm" style="margin-top:16px" onclick="S.t=null;S.s=0;S.d={};render()">Nová rezervácia</button></div>'}
+function feed(t,l,s){const f=document.getElementById("feed"),m=document.createElement("div");m.className="msg new";m.innerHTML='<span class="tag">Nové</span><b>'+esc(t)+'</b>'+esc(l)+'<br><small>'+esc(s)+'</small>';f.prepend(m)}
+P.addEventListener("click",e=>{const o=e.target.closest("[data-k]");if(o){S.d[o.dataset.k]=o.dataset.v;if(o.dataset.k==="trainer"){S.d.day=null;S.d.time=null}render();return}
+ const fl=e.target.closest("[data-fl]");if(fl){S.fl[fl.dataset.fl]=fl.dataset.v;render();return}
+ const dy=e.target.closest("[data-day]");if(dy){S.d.day=dy.dataset.day;S.d.time=null;render();return}
+ const tm=e.target.closest("[data-time]");if(tm){S.d.time=tm.dataset.time;render()}});
+P.addEventListener("input",e=>{const k=e.target.dataset.in;if(k)S.d[k]=e.target.value});
+/* group schedule with day tabs */
+let DI=0;
+function drawCls(){const ds=days().slice(0,6);document.getElementById("dtabs").innerHTML=ds.map((x,i)=>'<span class="chip'+(i===DI?" on":"")+'" data-di="'+i+'">'+x.dn+' '+x.n+'.</span>').join("");
+ document.getElementById("cls").innerHTML=CL.map((c,j)=>{const taken=Math.min(c[4],(c[3]+DI*3+j*2)%15);const full=taken>=c[4];return '<div class="cl"><div class="tm">'+c[0]+'</div><div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p><div class="cap"><i style="width:'+(taken/c[4]*100)+'%"></i></div><small>'+(full?"Plné · čakacia listina":(c[4]-taken)+" z "+c[4]+" miest voľných")+'</small></div><a class="btn '+(full?"btn-o":"btn-a")+' btn-sm" href="#rezervacia" onclick="pick(\'group\');S.d.cls=\''+c[1].replace(/\'/g,"")+'\';render()">'+(full?"Čakacia listina":"Rezervovať")+'</a></div>'}).join("")}
+document.getElementById("dtabs").addEventListener("click",e=>{const c=e.target.closest("[data-di]");if(c){DI=+c.dataset.di;drawCls()}});
+drawCls();
+document.getElementById("tg").innerHTML=TR.map(x=>'<div class="tc"><span class="av">'+ini(x[0])+'</span><span style="flex:1"><b>'+esc(x[0])+(x[2]?'<span class="lead">HLAVNÝ</span>':'')+'</b><small>'+x[1]+'</small></span><a class="btn btn-a btn-sm" style="padding:8px 10px" href="#rezervacia" onclick="S.t=\'pt\';S.s=3;S.d={branch:\'KVP\',trainer:\''+x[0]+'\'};render()">Rezervovať</a></div>').join("");
+/* ticker */
+const tw=["Osobný tréning","Silový tréning","Kruhový tréning","Permanentky","Úvodná konzultácia","Košice KVP","5,0 ★ na Google"].map(x=>'<span><i>✦</i>'+x+'</span>').join("");
+document.getElementById("tk").innerHTML=tw+tw;
+/* header + reveal */
+const hd=document.getElementById("hdr");addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv-in").forEach(el=>io.observe(el));
+render();
+</script>
+<div class="thm" id="thm"><div class="tt">Vyberte si <b>štýl webu</b></div><div class="row">
+ <button data-t="chrome"><i style="background:linear-gradient(135deg,#fff,#7c7f87 60%,#111)"></i>Chróm</button>
+ <button data-t="neon"><i style="background:linear-gradient(135deg,#D7FF3A 50%,#070708 50%)"></i>Neón</button>
+ <button data-t="red"><i style="background:linear-gradient(135deg,#FF3B30 50%,#070708 50%)"></i>Power</button>
+ <button data-t="gold"><i style="background:linear-gradient(135deg,#D4AF6A 50%,#0B0A08 50%)"></i>Premium</button>
+ <button data-t="light"><i style="background:linear-gradient(135deg,#F5F5F3 50%,#111113 50%)"></i>Svetlý</button>
+</div></div>
+<script>
+(function(){const ok=["chrome","neon","red","gold","light"];const q=new URLSearchParams(location.search).get("styl");let t=ok.includes(q)?q:"red";
+function set(x){t=x;document.documentElement.dataset.th=x;document.querySelectorAll("#thm button").forEach(b=>b.classList.toggle("on",b.dataset.t===x));const u=new URL(location.href);u.searchParams.set("styl",x);history.replaceState(null,"",u)}
+document.getElementById("thm").addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.t)});set(t)})();
+</script><script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
