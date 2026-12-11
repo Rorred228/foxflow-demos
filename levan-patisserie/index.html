@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levan Pâtisserie Café – torty na objednávku, Trnava</title>
+<meta name="description" content="Levan Pâtisserie Café v Trnave – torty na objednávku, zákusky a káva. Dopyt na tortu online za 1 minútu.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6F0;--paper:#FFFDFA;--blush:#E9C9C1;--rose:#B9776B;--rose2:#9E5E53;--ink:#2B211D;--mut:#7A6A63;--line:#EADFD5;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.demo{background:var(--ink);color:#f3e7df;text-align:center;font-size:13px;padding:7px 12px}
+.demo b{color:var(--blush)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.logo b{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:6px;font-weight:600}
+.logo span{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink)}
+.menu a:hover{color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;text-decoration:none;border-radius:99px;padding:14px 26px;transition:.2s}
+.btn-p{background:var(--rose);color:#fff}.btn-p:hover{background:var(--rose2)}
+.btn-o{border:1.5px solid var(--ink);color:var(--ink);background:transparent}.btn-o:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 18px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 80px}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,6vw,78px);line-height:1;margin:16px 0 20px}
+.hero h1 i{color:var(--rose)}
+.hero p{font-size:18px;color:var(--mut);max-width:480px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stars{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:14px;color:var(--mut)}
+.stars b{color:#C9962E;letter-spacing:2px;font-size:16px}
+.heroimg{position:relative}
+.heroimg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px var(--r) var(--r)}
+.badge{position:absolute;left:-28px;bottom:42px;background:var(--paper);border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px rgba(43,33,29,.12);max-width:230px}
+.badge small{display:block;color:var(--mut);font-size:12px}
+.badge strong{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+/* sections */
+section{padding:90px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 48px}
+.head h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4.4vw,54px);line-height:1.05;margin-top:10px}
+.head p{color:var(--mut);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.step em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:46px;color:var(--blush);line-height:1}
+.step h3{font-size:18px;margin:10px 0 6px}
+.step p{color:var(--mut);font-size:15px}
+/* form */
+.order{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.formwrap{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+.side img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.side ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.side li{display:flex;gap:10px;color:var(--mut);font-size:15px}
+.side li:before{content:"✓";color:var(--rose);font-weight:700}
+form{display:grid;gap:22px}
+.f label.t{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
+.f label.t small{font-weight:400;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font:500 14px Inter;cursor:pointer;transition:.15s;color:var(--ink)}
+.chip:hover{border-color:var(--blush)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input,textarea,select{width:100%;font:15px Inter;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+textarea{min-height:84px;resize:vertical}
+.range{display:flex;align-items:center;gap:16px}
+.range input{padding:0;border:0;accent-color:var(--rose)}
+.range output{font-family:'Cormorant Garamond',serif;font-size:30px;min-width:120px}
+.drop{display:block;border:1.5px dashed var(--blush);border-radius:14px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;background:#fff;font-size:14px}
+.drop:hover{border-color:var(--rose)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.note{font-size:13px;color:var(--mut)}
+.done{display:none;text-align:center;padding:50px 30px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 18px}
+.done h3{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:500}
+.done p{color:var(--mut);margin-top:8px}
+.summary{margin:22px auto 0;text-align:left;max-width:420px;background:var(--cream);border-radius:14px;padding:16px 20px;font-size:14px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.summary div:last-child{border:0}
+.summary span{color:var(--mut)}
+.owner{margin-top:18px;font-size:13px;background:#F4EAE3;border-radius:12px;padding:12px 16px;color:var(--rose2)}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.gal figure{position:relative;overflow:hidden;border-radius:var(--r)}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,253,250,.92);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.ig{text-align:center;margin-top:26px}
+/* cafe */
+.cafe{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cafe img{border-radius:var(--r);aspect-ratio:5/4;object-fit:cover;width:100%}
+.cafe h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4.4vw,54px);line-height:1.05;margin:10px 0 16px}
+.cafe p{color:var(--mut)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.list div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;font-size:15px}
+.list small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+/* reviews */
+.rev{background:var(--ink);color:#f6ece5}
+.rev .head p{color:#c8b8af}
+.score{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:34px}
+.score b{font-family:'Cormorant Garamond',serif;font-size:84px;font-weight:500;line-height:1}
+.score span{color:#E3B65A;font-size:24px;letter-spacing:4px;display:block}
+.score small{color:#c8b8af}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{border:1px dashed #5a4b45;border-radius:var(--r);padding:26px;color:#c8b8af;font-size:15px;text-align:center}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--rose);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.cc h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin-bottom:8px}
+.cc p{color:var(--mut);font-size:15px}
+.cc a{color:var(--rose);font-weight:600;text-decoration:none}
+footer{padding:40px 0 110px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.mbar{display:none}
+@media(max-width:900px){
+ .menu a:not(.btn){display:none}
+ .hero,.formwrap,.cafe{grid-template-columns:1fr;gap:36px}
+ .hero{padding-top:36px}
+ .badge{left:12px;bottom:18px}
+ .steps,.rgrid,.contact{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+ .gal figure:first-child{grid-column:span 2;grid-row:auto}
+ .side img{aspect-ratio:16/10}
+ .row2{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px;gap:10px}
+ .mbar a{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukážka webu od <b>FoxFlow</b> pre Levan Pâtisserie Café · fotky sú ilustračné, nahradia sa vašimi</div>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><b>LEVAN</b><span>Pâtisserie · Café</span></a>
+  <nav class="menu">
+    <a href="#ako">Ako objednať</a><a href="#ponuka">Torty</a><a href="#kaviaren">Kaviareň</a><a href="#kontakt">Kontakt</a>
+    <a class="btn btn-p btn-sm" href="#objednavka">Objednať tortu</a>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <div class="kick">Cukráreň a kaviareň · Trnava</div>
+    <h1>Torty, na ktoré sa <i>nezabúda</i></h1>
+    <p>Pečieme torty na narodeniny, svadby aj krstiny presne podľa vašich predstáv. Dopyt pošlete online za minútu, detaily doladíme osobne.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#objednavka">Objednať tortu</a>
+      <a class="btn btn-o" href="tel:+421911483406">Zavolať</a>
+    </div>
+    <div class="stars"><b>★★★★★</b> 4,9 z 40 recenzií na Google</div>
+  </div>
+  <div class="heroimg">
+    <img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake2.jpg" alt="Ovocná torta Levan">
+    <div class="badge"><small>Torty na objednávku</small><strong>od návrhu až po vyzdvihnutie</strong></div>
+  </div>
+</div>
+
+<section id="ako"><div class="wrap">
+  <div class="head"><div class="kick">Ako to funguje</div><h2>Vaša torta v troch krokoch</h2><p>Žiadne zdĺhavé vypisovanie správ. Pošlete základ a my sa vám ozveme.</p></div>
+  <div class="steps">
+    <div class="step"><em>01</em><h3>Pošlete dopyt</h3><p>Vyberiete príležitosť, dátum, počet osôb a príchuť. Môžete priložiť fotku inšpirácie.</p></div>
+    <div class="step"><em>02</em><h3>Zavoláme vám</h3><p>Ozveme sa do 24 hodín, spolu doladíme dizajn, chuť aj cenu. Osobne, ako ste u nás zvyknutí.</p></div>
+    <div class="step"><em>03</em><h3>Vyzdvihnete si tortu</h3><p>Deň pred vyzdvihnutím vám príde pripomienka s časom a adresou.</p></div>
+  </div>
+</div></section>
+
+<section class="order" id="objednavka"><div class="wrap formwrap">
+  <div class="side">
+    <div class="kick">Dopyt na tortu</div>
+    <div class="head" style="text-align:left;margin:10px 0 24px"><h2>Povedzte nám, akú tortu si predstavujete</h2></div>
+    <img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake4.jpg" alt="Zdobenie torty">
+    <ul>
+      <li>Trvá to asi minútu</li>
+      <li>Nič neplatíte vopred, cenu dohodneme po telefóne</li>
+      <li>Torty odporúčame objednať aspoň 3 dni vopred</li>
+    </ul>
+  </div>
+
+  <div>
+    <form id="cakeForm" novalidate>
+      <div class="f"><label class="t">Príležitosť</label>
+        <div class="chips" data-name="occasion" data-single>
+          <button type="button" class="chip on">Narodeniny</button><button type="button" class="chip">Svadba</button><button type="button" class="chip">Krstiny</button><button type="button" class="chip">Výročie</button><button type="button" class="chip">Firemná akcia</button><button type="button" class="chip">Iné</button>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="f"><label class="t" for="date">Dátum vyzdvihnutia</label><input type="date" id="date" required></div>
+        <div class="f"><label class="t" for="time">Približný čas</label>
+          <select id="time"><option>Dopoludnia</option><option>Popoludní</option><option>Je mi to jedno</option></select></div>
+      </div>
+      <div class="f"><label class="t">Počet osôb</label>
+        <div class="range"><input type="range" id="people" min="6" max="60" step="2" value="12"><output id="pout">12 osôb</output></div>
+      </div>
+      <div class="f"><label class="t">Príchuť <small>(môžete vybrať viac)</small></label>
+        <div class="chips" data-name="flavour">
+          <button type="button" class="chip">Vanilka</button><button type="button" class="chip">Čokoláda</button><button type="button" class="chip">Lesné ovocie</button><button type="button" class="chip">Pistácia</button><button type="button" class="chip">Slaný karamel</button><button type="button" class="chip">Nechám na vás</button>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="f"><label class="t" for="text">Nápis na torte <small>(nepovinné)</small></label><input id="text" placeholder="napr. Všetko najlepšie, Ema"></div>
+        <div class="f"><label class="t" for="diet">Alergie, bez lepku… <small>(nepovinné)</small></label><input id="diet" placeholder="napr. bez orechov"></div>
+      </div>
+      <div class="f"><label class="t">Fotka inšpirácie <small>(nepovinné)</small></label>
+        <label class="drop" for="file">📷 Kliknite a nahrajte fotku torty, ktorá sa vám páči</label>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label class="t" for="name">Meno</label><input id="name" required placeholder="Vaše meno"></div>
+        <div class="f"><label class="t" for="phone">Telefón</label><input id="phone" type="tel" required placeholder="09xx xxx xxx"></div>
+      </div>
+      <div class="f"><label class="t">Kedy vám môžeme zavolať?</label>
+        <div class="chips" data-name="call" data-single>
+          <button type="button" class="chip on">Kedykoľvek</button><button type="button" class="chip">Dopoludnia</button><button type="button" class="chip">Popoludní</button><button type="button" class="chip">Po 17:00</button>
+        </div>
+      </div>
+      <button class="btn btn-p" type="submit" style="justify-content:center">Odoslať dopyt</button>
+      <p class="note">Odoslaním súhlasíte so spracovaním údajov za účelom vybavenia objednávky.</p>
+    </form>
+
+    <div class="done" id="done">
+      <div class="ok">✓</div>
+      <h3>Ďakujeme, dopyt máme</h3>
+      <p>Ozveme sa vám do 24 hodín a všetko doladíme.</p>
+      <div class="summary" id="summary"></div>
+      <div class="owner">Ukážka: v ostrej verzii by vám tento dopyt prišiel hneď na e-mail aj ako SMS / WhatsApp správa so všetkými údajmi a fotkou. Zákazník dostane potvrdenie a deň pred vyzdvihnutím pripomienku.</div>
+      <button class="btn btn-o btn-sm" style="margin-top:18px" onclick="resetForm()">Poslať ďalší dopyt</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="ponuka"><div class="wrap">
+  <div class="head"><div class="kick">Naše torty</div><h2>Inšpirácia z našej dielne</h2><p>Tu bude galéria vašich tort z Instagramu, rozdelená podľa príležitostí.</p></div>
+  <div class="gal">
+    <figure><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake1.jpg" alt=""><figcaption>Ovocné torty</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake3.jpg" alt=""><figcaption>Ručná práca</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake4.jpg" alt=""><figcaption>Detské torty</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cake2.jpg" alt=""><figcaption>Narodeninové</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cafe3.jpg" alt=""><figcaption>Zákusky ku káve</figcaption></figure>
+  </div>
+  <div class="ig"><a class="btn btn-o btn-sm" href="https://www.instagram.com/levan_patisserie_cafe/" target="_blank" rel="noopener">Viac na Instagrame @levan_patisserie_cafe</a></div>
+</div></section>
+
+<section id="kaviaren" style="background:var(--paper);border-top:1px solid var(--line)"><div class="wrap cafe">
+  <img src="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/cafe1.jpg" alt="Káva v Levan">
+  <div>
+    <div class="kick">Kaviareň</div>
+    <h2>Zastavte sa na kávu a niečo sladké</h2>
+    <p>Každý deň čerstvé zákusky z vlastnej výroby, výberová káva a pokojné miesto na stretnutie.</p>
+    <div class="list">
+      <div>Výberová káva<small>espresso, cappuccino, flat white</small></div>
+      <div>Zákusky dňa<small>čerstvé každé ráno</small></div>
+      <div>Torty na kúsky<small>ochutnajte pred objednávkou</small></div>
+      <div>Darčekové poukážky<small>pre blízkych aj firmy</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+  <div class="score"><b>4,9</b><div><span>★★★★★</span><small>40 recenzií na Google</small></div></div>
+  <div class="rgrid">
+    <div class="rc">Tu sa automaticky zobrazia vaše najnovšie recenzie z Google.</div>
+    <div class="rc">Bez vymýšľania, len skutočné hodnotenia vašich zákazníkov.</div>
+    <div class="rc">Po každej objednávke torty môže zákazníkovi prísť prosba o recenziu.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div class="kick">Časté otázky</div><h2>Než si objednáte</h2></div>
+  <div class="faq">
+    <details open><summary>Ako dlho vopred mám tortu objednať?</summary><p>Ideálne aspoň 3 dni vopred, pri svadobných a poschodových tortách 2–3 týždne. Ak je to súrne, zavolajte, skúsime to.</p></details>
+    <details><summary>Koľko torta stojí?</summary><p>Cena závisí od veľkosti, príchute a zdobenia. Po odoslaní dopytu vám zavoláme a cenu dohodneme vopred.</p></details>
+    <details><summary>Robíte aj torty bez lepku alebo bez laktózy?</summary><p>Napíšte nám to do dopytu a povieme vám, čo je možné.</p></details>
+    <details><summary>Môžem poslať fotku torty, ktorá sa mi páči?</summary><p>Áno, priamo vo formulári. Podľa nej navrhneme vlastnú verziu.</p></details>
+  </div>
+</div></section>
+
+<section id="kontakt" style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <div class="cc"><h3>Navštívte nás</h3><p>Trnava<br><span style="font-size:13px">(sem príde presná adresa a mapa)</span></p></div>
+    <div class="cc"><h3>Zavolajte</h3><p><a href="tel:+421911483406">0911 483 406</a><br>torty a objednávky</p></div>
+    <div class="cc"><h3>Otváracie hodiny</h3><p>Po – Ne<br><span style="font-size:13px">(doplníme podľa vás)</span></p></div>
+  </div>
+</div></section>
+
+<footer>© 2026 Levan Pâtisserie Café · Trnava<br>Ukážka webu vytvorená <a href="https://foxflow.sk" target="_blank" rel="noopener">FoxFlow</a></footer>
+
+<div class="mbar"><a class="btn btn-o btn-sm" href="tel:+421911483406">Zavolať</a><a class="btn btn-p btn-sm" href="#objednavka">Objednať tortu</a></div>
+
+<script>
+document.querySelectorAll('.chips').forEach(g=>{
+  const single=g.hasAttribute('data-single');
+  g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(single){g.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on')}else b.classList.toggle('on')});
+});
+const d=document.getElementById('date'),min=new Date();min.setDate(min.getDate()+3);
+d.min=min.toISOString().slice(0,10);d.value=d.min;
+const p=document.getElementById('people'),po=document.getElementById('pout');
+const pf=()=>po.textContent=p.value+(p.value>=60?'+':'')+' osôb';p.oninput=pf;pf();
+document.getElementById('file').onchange=e=>{const t=document.getElementById('thumbs');t.innerHTML='';
+  [...e.target.files].slice(0,4).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);t.appendChild(i)})};
+const pick=n=>[...document.querySelectorAll('[data-name="'+n+'"] .chip.on')].map(c=>c.textContent).join(', ')||'—';
+document.getElementById('cakeForm').onsubmit=e=>{e.preventDefault();
+  const n=document.getElementById('name'),ph=document.getElementById('phone');
+  let ok=true;[n,ph].forEach(x=>{if(!x.value.trim()){x.style.borderColor='#c0392b';ok=false}else x.style.borderColor=''});
+  if(!ok)return;
+  const dt=new Date(d.value).toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'long'});
+  const rows=[['Príležitosť',pick('occasion')],['Dátum',dt+', '+document.getElementById('time').value.toLowerCase()],['Počet osôb',p.value],['Príchuť',pick('flavour')],['Nápis',document.getElementById('text').value||'—'],['Telefón',ph.value],['Zavolať',pick('call')]];
+  document.getElementById('summary').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1].replace(/</g,'&lt;')+'</b></div>').join('');
+  e.target.style.display='none';document.getElementById('done').style.display='block';
+  document.getElementById('objednavka').scrollIntoView({behavior:'smooth'});
+};
+function resetForm(){document.getElementById('cakeForm').reset();document.getElementById('cakeForm').style.display='grid';document.getElementById('done').style.display='none';d.value=d.min;pf();document.getElementById('thumbs').innerHTML=''}
+</script>
+</body>
+</html>
