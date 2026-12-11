@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>77 Next Level Fitness – rezervácia trénera online</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--bg2:#0E0E10;--card:#141417;--line:#26262B;--t:#F2F2F4;--mut:#8E8E96;--acc:#D7FF3A;--acc2:#B8E000;--chrome:linear-gradient(180deg,#fff 0%,#C9CBD1 45%,#7C7F87 55%,#E9EAEE 100%);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.H{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;line-height:.95}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.demo{background:var(--acc);color:#000;text-align:center;font-size:13px;font-weight:700;padding:7px 12px}
+header{position:sticky;top:0;z-index:40;background:rgba(7,7,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Archivo;font-weight:900;font-style:italic;font-size:34px;letter-spacing:-2px}
+.logo span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:700;line-height:1.2}
+.menu{display:flex;gap:24px;align-items:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:600;color:#c9c9cf}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:800 14px Archivo,sans-serif;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;border-radius:12px;padding:15px 24px;transition:.2s}
+.btn-a{background:var(--acc);color:#000}.btn-a:hover{background:var(--acc2)}
+.btn-o{border:1.5px solid #3a3a40;color:var(--t);background:transparent}.btn-o:hover{border-color:var(--t)}
+.btn-sm{padding:10px 16px;font-size:12px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"77";position:absolute;right:-40px;top:-60px;font:900 italic 560px/1 Archivo;letter-spacing:-40px;background:var(--chrome);-webkit-background-clip:text;color:transparent;opacity:.08}
+.hero .in{position:relative;padding:90px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,112px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:18px;color:#c9c9cf;max-width:560px;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;gap:14px}
+.st{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(20,20,23,.7);display:flex;justify-content:space-between;align-items:center}
+.st b{font-family:Archivo;font-weight:900;font-size:30px}
+.st span{color:var(--mut);font-size:13px;text-align:right}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+.head h2{font-size:clamp(38px,5.5vw,70px)}
+.head p{color:var(--mut);max-width:440px}
+/* wizard */
+.bk{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wz{display:grid;grid-template-columns:1.3fr .7fr;gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.steps{display:flex;gap:6px;margin-bottom:22px}.steps i{flex:1;height:4px;border-radius:4px;background:#2a2a30}.steps i.on{background:var(--acc)}
+.q{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:26px;margin-bottom:4px}
+.qs{color:var(--mut);font-size:14px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:#101013;border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:var(--t);font:600 14px Inter;transition:.15s}
+.opt b{display:block;font-family:Archivo;font-weight:800;font-size:17px;text-transform:uppercase}
+.opt small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:4px}
+.opt:hover{border-color:#55555c}.opt.on{border-color:var(--acc);background:rgba(215,255,58,.07)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:#101013;border-radius:99px;padding:7px 14px;cursor:pointer;font:600 13px Inter;color:#c9c9cf}
+.chip.on{background:var(--t);color:#000;border-color:var(--t)}
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;max-height:420px;overflow:auto;padding-right:4px}
+.tc{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:#101013;border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:var(--t)}
+.tc.on{border-color:var(--acc);background:rgba(215,255,58,.07)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 16px Archivo;background:linear-gradient(145deg,#2c2c32,#141417);border:1px solid #3a3a40}
+.tc b{display:block;font-size:14px}.tc small{color:var(--mut);font-size:12px}
+.tc .lead{font-size:10px;font-weight:800;color:#000;background:var(--acc);border-radius:4px;padding:0 5px;margin-left:4px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{min-width:70px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;background:#101013;color:var(--t);font:600 12px Inter}
+.day b{display:block;font:900 22px Archivo}
+.day.on{border-color:var(--acc);background:rgba(215,255,58,.08)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.time{border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:#101013;color:var(--t);font:600 14px Inter}
+.time.on{background:var(--acc);border-color:var(--acc);color:#000}
+.time.x{opacity:.22;pointer-events:none;text-decoration:line-through}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-top:16px}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#d5d5da}
+input,textarea{width:100%;font:15px Inter;border:1.5px solid var(--line);background:#0c0c0e;border-radius:10px;padding:13px 14px;color:var(--t);outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.done{text-align:center;padding:16px 4px}
+.done .ok{width:70px;height:70px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 16px}
+.sum{text-align:left;background:#0c0c0e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #2a2a30}.sum div:last-child{border:0}.sum span{color:var(--mut)}
+.phone{background:#000;border:1px solid #2e2e33;border-radius:34px;padding:14px;position:sticky;top:96px}
+.scr{background:#0f0f12;border-radius:24px;padding:16px 14px;min-height:470px}
+.top{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:14px}
+.ph-t{font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.msg{background:#18181c;border:1px solid #2a2a30;border-radius:14px;padding:12px;font-size:13px;margin-bottom:10px;animation:pop .4s ease}
+.msg b{display:block}.msg small{color:var(--mut);font-size:11px}.msg.new{border-color:var(--acc)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--acc);color:#000;border-radius:5px;padding:1px 6px;margin-bottom:6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+/* classes */
+.cls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cl{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.cl .tm{font:900 26px Archivo}
+.cl b{font-size:16px}.cl p{color:var(--mut);font-size:13px}
+.cap{height:6px;border-radius:6px;background:#2a2a30;overflow:hidden;margin-top:auto}.cap i{display:block;height:100%;background:var(--acc)}
+.cl small{color:var(--mut);font-size:12px}
+/* trainers */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tg .tc{cursor:default}
+/* branches */
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.b{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:26px}
+.b h3{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:26px;margin:6px 0}
+.b p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.b ul{list-style:none;display:grid;gap:6px;font-size:14px;margin-bottom:18px}
+.b li:before{content:"✓ ";color:var(--acc);font-weight:800}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wy{border-top:2px solid var(--acc);padding-top:16px}
+.wy b{font:900 20px Archivo;text-transform:uppercase;display:block}
+.wy p{color:var(--mut);font-size:14px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--mut);font-size:13px}
+.mbar{display:none}
+@media(max-width:980px){
+ .menu a:not(.btn){display:none}
+ .hero .in,.wz{grid-template-columns:1fr}
+ .phone{position:static}
+ .cls,.tg{grid-template-columns:1fr 1fr}
+ .br,.why{grid-template-columns:1fr}
+ .row2{grid-template-columns:1fr}
+ section{padding:70px 0}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,7,8,.95);border-top:1px solid var(--line);padding:10px 12px;gap:10px}.mbar a{flex:1}
+}
+@media(max-width:560px){.cls,.tg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Ukážka od FoxFlow pre 77 Next Level Fitness · online rezervácia trénerov · termíny sú ilustračné</div>
+<header><div class="w nav">
+  <a class="logo" href="#"><b class="chrome">77</b><span>Next Level<br>Fitness</span></a>
+  <nav class="menu"><a href="#rezervacia">Rezervácia</a><a href="#hodiny">Skupinové</a><a href="#treneri">Tréneri</a><a href="#pobocky">Pobočky</a>
+    <a class="btn btn-a btn-sm" href="#rezervacia">Rezervovať tréning</a></nav>
+</div></header>
+
+<section class="hero" style="padding:0"><div class="w in">
+  <div>
+    <div class="k">OC Tehelko · ePORT Mall · Sport Mall</div>
+    <h1 class="H" style="margin-top:14px">Nájdi trénera.<br><em>Rezervuj</em> za 30&nbsp;sekúnd.</h1>
+    <p>Vyber si pobočku, trénera podľa jazyka a voľný termín. Žiadne obvolávanie, tréner dostane notifikáciu a ty deň vopred pripomienku.</p>
+    <div class="cta"><a class="btn btn-a" href="#rezervacia">Rezervovať tréning</a><a class="btn btn-o" href="#rezervacia" onclick="setTimeout(()=>pick('bio'),50)">BioCircuit úvodné stretnutie</a></div>
+  </div>
+  <div class="stats">
+    <div class="st"><b>4,8 ★</b><span>733 recenzií<br>na Google</span></div>
+    <div class="st"><b>3</b><span>pobočky<br>v Bratislave</span></div>
+    <div class="st"><b>24/7</b><span>nočný vstup<br>pre členov</span></div>
+  </div>
+</div></section>
+
+<section class="bk" id="rezervacia"><div class="w">
+  <div class="head"><h2 class="H">Rezervácia <span class="chrome">online</span></h2><p>Takto by si klient sám zarezervoval osobný tréning, úvodné stretnutie BioCircuit alebo miesto na skupinovej hodine. Vyskúšajte si to.</p></div>
+  <div class="wz">
+    <div class="panel" id="panel"></div>
+    <div class="phone"><div class="scr">
+      <div class="top"><span>9:41</span><span>77fitness · tréner</span></div>
+      <div class="ph-t">Čo dostane tréner</div>
+      <div id="feed">
+        <div class="msg"><b>Nová rezervácia · osobný tréning</b>zajtra 17:00 · ePORT Mall<br><small>klient: Martin · prvý tréning · pred 1 h</small></div>
+        <div class="msg"><b>Zrušené klientom</b>štvrtok 7:00 · termín sa uvoľnil<br><small>čakateľ dostal SMS · pred 3 h</small></div>
+        <div class="msg"><b>Pripomienky odoslané</b>4 klientom na zajtra<br><small>SMS · dnes 18:00</small></div>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-top:12px">Každý tréner má vlastný kalendár (aj v Google Kalendári v mobile). Recepcia vidí všetko na jednom mieste.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="hodiny"><div class="w">
+  <div class="head"><h2 class="H">Skupinové tréningy</h2><p>Rezervácia je nutná, kapacita sa ukazuje naživo. Keď je hodina plná, klient sa zapíše na čakaciu listinu. ePORT Mall.</p></div>
+  <div class="cls" id="cls"></div>
+</div></section>
+
+<section id="treneri" style="padding-top:0"><div class="w">
+  <div class="head"><h2 class="H">Tréneri</h2><p>Pri každom trénerovi tlačidlo „Rezervovať“ s jeho voľnými termínmi namiesto telefónneho čísla.</p></div>
+  <div class="tg" id="tg"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="why">
+    <div class="wy"><b>Menej telefonátov</b><p>Nový klient si trénera nájde a zarezervuje sám, aj o polnoci. Tréneri nemusia dvíhať telefón počas tréningu.</p></div>
+    <div class="wy"><b>Menej neprídených</b><p>SMS pripomienka deň vopred a odkaz na zrušenie. Uvoľnený termín ponúkne systém čakateľom.</p></div>
+    <div class="wy"><b>Prehľad</b><p>Koľko nových klientov prišlo cez web, ku ktorým trénerom a z ktorej pobočky. Mesačný report.</p></div>
+  </div>
+</div></section>
+
+<section class="bk" id="pobocky"><div class="w">
+  <div class="head"><h2 class="H">Pobočky</h2></div>
+  <div class="br">
+    <div class="b"><div class="k">Bratislava</div><h3>OC Tehelko</h3><p>Moderné stroje, sauna, LED prostredie.</p><ul><li>osobné tréningy</li><li>nočný vstup 24/7</li><li>MultiSport, Upbalansea</li></ul><a class="btn btn-a btn-sm" href="#rezervacia" onclick="preBranch('OC Tehelko')">Rezervovať tu</a></div>
+    <div class="b"><div class="k">Bratislava</div><h3>ePORT Mall</h3><p>Skupinové tréningy a BioCircuit zóna Technogym.</p><ul><li>skupinové hodiny</li><li>BioCircuit</li><li>osobné tréningy</li></ul><a class="btn btn-a btn-sm" href="#rezervacia" onclick="preBranch('ePORT Mall')">Rezervovať tu</a></div>
+    <div class="b"><div class="k">Bratislava</div><h3>Sport Mall</h3><p>Priestranná posilňovňa a sauna.</p><ul><li>osobné tréningy</li><li>nočný vstup 24/7</li><li>MultiSport, Upbalansea</li></ul><a class="btn btn-a btn-sm" href="#rezervacia" onclick="preBranch('Sport Mall')">Rezervovať tu</a></div>
+  </div>
+</div></section>
+
+<footer><div class="w" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>© 2026 77 Next Level Fitness · 0800 777 999 · info@77fitness.sk</span><span>Ukážka rezervácie: <a href="https://foxflow.sk" target="_blank" rel="noopener">FoxFlow</a> · napojí sa na váš súčasný web</span></div></footer>
+<div class="mbar"><a class="btn btn-o btn-sm" href="tel:0800777999">Zavolať</a><a class="btn btn-a btn-sm" href="#rezervacia">Rezervovať</a></div>
+
+<script>
+const TR=[["Ján Ostraczký","SK EN",1,"m"],["Eliška Lukešová","SK EN",0,"f"],["Peter Semanco","SK EN",0,"m"],["Olha Zubak","SK RU UA",0,"f"],["Danny Frankovich","SK EN",0,"m"],["Alexander Antol","SK EN",0,"m"],["Juraj Pavlík","SK EN",0,"m"],["Patrik Buchanec","SK EN",0,"m"],["Michal Vincek","SK",0,"m"],["Artzem Kruhliak","RU UA",0,"m"],["Adam Suja","SK EN",0,"m"],["Emily Zimovets","EN RU UA",0,"f"],["Jana Korpáš","SK EN",0,"f"],["Karina Antovská","SK EN",0,"f"],["Jakub Jäger","SK EN",0,"m"],["Lenka Kinčoková","SK EN",0,"f"],["Patrick Barducci","SK EN",0,"m"],["Dávid Vengri","SK EN",0,"m"]];
+const CL=[["7:00","Full body","Sila a držanie tela",9,14],["9:00","Joga / Vinyasa flow","Sila, rovnováha, telo",11,14],["17:00","LesMills Bodypump Classic","Sila, kondícia, energia",14,14],["18:00","HIIT 45´","Kondícia, intenzita",6,14]];
+const S={t:null,s:0,d:{},fl:{lang:"",g:""}};
+const P=document.getElementById("panel");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2);
+const bar=(n,t)=>'<div class="steps">'+Array.from({length:t},(_,i)=>'<i class="'+(i<=n?"on":"")+'"></i>').join("")+'</div>';
+const navs=(b,n,l)=>'<div class="nav2">'+(b?'<button class="btn btn-o btn-sm" onclick="go(-1)">← Späť</button>':'<span></span>')+(n?'<button class="btn btn-a btn-sm" onclick="go(1)">'+(l||"Ďalej →")+'</button>':'')+'</div>';
+function pick(t){S.t=t;S.s=1;const b=S.d.branch;S.d={};if(b)S.d.branch=b;if(t==="bio")S.d.branch="ePORT Mall";if(t==="group")S.d.branch="ePORT Mall";render();document.getElementById("rezervacia").scrollIntoView({behavior:"smooth"})}
+function preBranch(b){S.d={branch:b};S.t="pt";S.s=1;render()}
+function go(n){if(n>0&&!ok())return;S.s+=n;if(S.s<1){S.t=null;S.s=0}render()}
+function shake(){P.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:250})}
+function ok(){const d=S.d,s=S.s,t=S.t;let need=null;
+ if(t==="pt"){need=[null,"branch","trainer","time","contact"][s]}
+ if(t==="bio"){need=[null,"time","contact"][s]}
+ if(t==="group"){need=[null,"cls","contact"][s]}
+ if(need==="contact"&&(!d.name||!d.phone)){shake();return false}
+ if(need&&need!=="contact"&&!d[need]){shake();return false}return true}
+function days(){const o=[],dn=["Ne","Po","Ut","St","Št","Pi","So"],n=new Date();for(let i=1;i<=8;i++){const x=new Date(n);x.setDate(n.getDate()+i);o.push({k:x.toISOString().slice(0,10),dn:dn[x.getDay()],n:x.getDate()})}return o}
+function cal(slots){const d=S.d;return '<div class="days">'+days().map(x=>'<button type="button" class="day'+(d.day===x.k?" on":"")+'" data-day="'+x.k+'">'+x.dn+'<b>'+x.n+'</b></button>').join("")+'</div>'+(d.day?'<div class="times">'+slots.map((tm,i)=>{const busy=((d.day.charCodeAt(9)+i+(d.trainer||"").length)%3===0);return '<button type="button" class="time'+(busy?" x":"")+(d.time===tm?" on":"")+'" data-time="'+tm+'">'+tm+'</button>'}).join("")+'</div>':'<div class="qs" style="margin-top:12px">Vyber deň.</div>')}
+function contact(){const d=S.d;return '<div class="row2"><div class="f"><label>Meno</label><input data-in="name" value="'+esc(d.name||"")+'" placeholder="Tvoje meno"></div><div class="f"><label>Telefón</label><input data-in="phone" type="tel" value="'+esc(d.phone||"")+'" placeholder="09xx xxx xxx"></div></div><div class="f"><label>Cieľ / poznámka <span style="color:var(--mut);font-weight:400">(nepovinné)</span></label><input data-in="goal" value="'+esc(d.goal||"")+'" placeholder="napr. schudnúť, začínam, bolí ma chrbát…"></div>'}
+function trList(){const f=S.fl;return TR.filter(t=>(!f.lang||t[1].includes(f.lang))&&(!f.g||t[3]===f.g))}
+function render(){const t=S.t,s=S.s,d=S.d;let h="";
+ if(!t)h='<div class="q">Čo si chceš rezervovať?</div><div class="qs">Vyber typ tréningu.</div><div class="opts">'+
+  '<button class="opt" onclick="pick(\'pt\')"><b>Osobný tréning</b><small>vyber si trénera a čas</small></button>'+
+  '<button class="opt" onclick="pick(\'bio\')"><b>BioCircuit</b><small>úvodné stretnutie · 45 min</small></button>'+
+  '<button class="opt" onclick="pick(\'group\')"><b>Skupinová hodina</b><small>Bodypump, joga, HIIT…</small></button></div>';
+ else if(t==="pt"){
+  if(s===1)h=bar(0,5)+'<div class="q">Pobočka</div><div class="qs">Kde chceš trénovať?</div><div class="opts">'+["OC Tehelko","ePORT Mall","Sport Mall"].map(b=>'<button class="opt'+(d.branch===b?" on":"")+'" data-k="branch" data-v="'+b+'"><b>'+b+'</b></button>').join("")+'</div>'+navs(1,1);
+  if(s===2)h=bar(1,5)+'<div class="q">Tréner</div><div class="qs">Filtruj podľa jazyka. Rozdelenie trénerov podľa pobočiek doplníme podľa vás.</div><div class="flt">'+[["","Všetky jazyky"],["EN","English"],["RU","Русский"],["UA","Українська"]].map(x=>'<span class="chip'+(S.fl.lang===x[0]?" on":"")+'" data-fl="lang" data-v="'+x[0]+'">'+x[1]+'</span>').join("")+[["","Muž aj žena"],["m","Muž"],["f","Žena"]].map(x=>'<span class="chip'+(S.fl.g===x[0]?" on":"")+'" data-fl="g" data-v="'+x[0]+'">'+x[1]+'</span>').join("")+'</div><div class="tr">'+trList().map(x=>'<button type="button" class="tc'+(d.trainer===x[0]?" on":"")+'" data-k="trainer" data-v="'+esc(x[0])+'"><span class="av">'+ini(x[0])+'</span><span><b>'+esc(x[0])+(x[2]?'<span class="lead">HLAVNÝ</span>':'')+'</b><small>'+x[1].split(" ").join(" · ")+'</small></span></button>').join("")+'</div>'+navs(1,1);
+  if(s===3)h=bar(2,5)+'<div class="q">Termín</div><div class="qs">'+esc(d.trainer)+' · '+esc(d.branch)+' · 60 min</div>'+cal(["6:00","7:00","8:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00"])+navs(1,1);
+  if(s===4)h=bar(3,5)+'<div class="q">Kontakt</div><div class="qs">Deň vopred ti príde SMS pripomienka s odkazom na zrušenie.</div>'+contact()+navs(1,1,"Potvrdiť rezerváciu");
+  if(s===5){const dt=new Date(d.day).toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"long"});h=bar(4,5)+done([["Tréning","Osobný · 60 min"],["Tréner",d.trainer],["Pobočka",d.branch],["Kedy",dt+" o "+d.time],["Meno",d.name]]);feed("Nová rezervácia · osobný tréning",dt+" "+d.time+" · "+d.branch,"pre: "+d.trainer+" · klient: "+d.name+" · práve teraz")}
+ }
+ else if(t==="bio"){
+  if(s===1)h=bar(0,3)+'<div class="q">BioCircuit · úvodné stretnutie</div><div class="qs">Check-up + BioCircuit · 45 min s poradkyňou · ePORT Mall. Po 77 dňoch kontrolné meranie, pripomenieme ti ho.</div>'+cal(["8:00","9:00","10:00","11:00","14:00","15:00","16:00","17:00","18:00"])+navs(1,1);
+  if(s===2)h=bar(1,3)+'<div class="q">Kontakt</div>'+contact()+navs(1,1,"Potvrdiť");
+  if(s===3){const dt=new Date(d.day).toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"long"});h=bar(2,3)+done([["Stretnutie","BioCircuit · 45 min"],["Pobočka","ePORT Mall"],["Kedy",dt+" o "+d.time],["Kontrolné meranie","o 77 dní (pripomenieme)"],["Meno",d.name]]);feed("BioCircuit · úvodné stretnutie",dt+" "+d.time,"klient: "+d.name+" · práve teraz")}
+ }
+ else if(t==="group"){
+  if(s===1)h=bar(0,3)+'<div class="q">Skupinová hodina</div><div class="qs">Zajtra · ePORT Mall</div><div class="opts">'+CL.map(c=>{const full=c[3]>=c[4];return '<button class="opt'+(d.cls===c[1]?" on":"")+'" data-k="cls" data-v="'+esc(c[1])+'"><b>'+c[0]+'</b>'+esc(c[1])+'<small>'+(full?"plné · čakacia listina":(c[4]-c[3])+" voľných miest")+'</small></button>'}).join("")+'</div>'+navs(1,1);
+  if(s===2)h=bar(1,3)+'<div class="q">Kontakt</div><div class="qs">Vstup v rámci permanentky, MultiSport alebo jednorazového vstupu.</div>'+contact()+navs(1,1,"Rezervovať miesto");
+  if(s===3){const c=CL.find(x=>x[1]===d.cls),full=c[3]>=c[4];h=bar(2,3)+done([["Hodina",c[1]],["Kedy","zajtra o "+c[0]],["Pobočka","ePORT Mall"],["Stav",full?"čakacia listina – dáme vedieť SMS":"miesto rezervované"],["Meno",d.name]]);feed(full?"Čakacia listina · "+c[1]:"Skupinová · "+c[1],"zajtra "+c[0]+" · ePORT Mall","klient: "+d.name+" · práve teraz")}
+ }
+ P.innerHTML=h}
+function done(rows){return '<div class="done"><div class="ok">✓</div><div class="q">Hotovo</div><div class="qs">Potvrdenie máš v SMS, deň vopred príde pripomienka.</div><div class="sum">'+rows.map(r=>'<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join("")+'</div><button class="btn btn-o btn-sm" style="margin-top:16px" onclick="S.t=null;S.s=0;S.d={};render()">Nová rezervácia</button></div>'}
+function feed(t,l,s){const f=document.getElementById("feed"),m=document.createElement("div");m.className="msg new";m.innerHTML='<span class="tag">Nové</span><b>'+esc(t)+'</b>'+esc(l)+'<br><small>'+esc(s)+'</small>';f.prepend(m)}
+P.addEventListener("click",e=>{const o=e.target.closest("[data-k]");if(o){S.d[o.dataset.k]=o.dataset.v;if(o.dataset.k==="trainer"){S.d.day=null;S.d.time=null}render();return}
+ const fl=e.target.closest("[data-fl]");if(fl){S.fl[fl.dataset.fl]=fl.dataset.v;render();return}
+ const dy=e.target.closest("[data-day]");if(dy){S.d.day=dy.dataset.day;S.d.time=null;render();return}
+ const tm=e.target.closest("[data-time]");if(tm){S.d.time=tm.dataset.time;render()}});
+P.addEventListener("input",e=>{const k=e.target.dataset.in;if(k)S.d[k]=e.target.value});
+document.getElementById("cls").innerHTML=CL.map(c=>{const full=c[3]>=c[4];return '<div class="cl"><div class="tm">'+c[0]+'</div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p><div class="cap"><i style="width:'+(c[3]/c[4]*100)+'%"></i></div><small>'+(full?"Plné · čakacia listina":c[3]+" / "+c[4]+" miest obsadených")+'</small><a class="btn '+(full?"btn-o":"btn-a")+' btn-sm" href="#rezervacia" onclick="pick(\'group\');S.d.cls=\''+c[1].replace(/\'/g,"")+'\';render()">'+(full?"Čakacia listina":"Rezervovať miesto")+'</a></div>'}).join("");
+document.getElementById("tg").innerHTML=TR.map(x=>'<div class="tc"><span class="av">'+ini(x[0])+'</span><span style="flex:1"><b>'+esc(x[0])+(x[2]?'<span class="lead">HLAVNÝ</span>':'')+'</b><small>'+x[1].split(" ").join(" · ")+'</small></span><a class="btn btn-a btn-sm" style="padding:8px 10px" href="#rezervacia" onclick="S.t=\'pt\';S.s=3;S.d={branch:\'ePORT Mall\',trainer:\''+x[0]+'\'};render()">Rezervovať</a></div>').join("");
+render();
+</script>
+</body>
+</html>
