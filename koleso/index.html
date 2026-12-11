@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koleso šťastia – Valentínska výhra</title>
+<meta property="og:title" content="Zatoč kolesom a vyhraj valentínsky darček">
+<style>
+:root{--c:#d6336c;--c2:#ffd6e3;--bg:#fff7f9;--ink:#2b1a22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.demo{width:100%;background:#1b1f2e;color:#fff;font-size:13px;text-align:center;padding:7px 10px}
+.demo a{color:#ffb38a}
+header{text-align:center;padding:28px 18px 6px}
+.brand{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-size:14px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:8px 0}
+.sub{color:#6b5560;max-width:460px;margin:0 auto}
+.wrap{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:22px auto 8px}
+canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 12px 40px rgba(214,51,108,.25);transition:transform 5s cubic-bezier(.12,.75,.1,1)}
+.pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+form,.res{width:min(92vw,420px);background:#fff;border-radius:18px;padding:20px;margin:10px auto 30px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input{width:100%;padding:12px;border:1.5px solid #e6d3da;border-radius:10px;font-size:16px}
+input:focus{outline:none;border-color:var(--c)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#6b5560;margin-top:12px;font-weight:400}
+.chk input{width:auto;margin-top:2px}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--c);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.res{display:none;text-align:center}
+.res h2{font-size:24px;margin-bottom:6px}
+.prize{font-size:28px;font-weight:800;color:var(--c);margin:10px 0}
+.code{display:inline-block;border:2px dashed var(--c);border-radius:10px;padding:8px 16px;font-weight:800;letter-spacing:.12em;margin:8px 0}
+.small{font-size:13px;color:#6b5560;margin-top:8px}
+.how{max-width:560px;margin:0 auto 40px;padding:0 18px;color:#6b5560;font-size:14px}
+.how h3{color:var(--ink);font-size:16px;margin:16px 0 6px}
+.how li{margin:4px 0 4px 18px}
+</style>
+</head>
+<body>
+<div class="demo">Ukážka od <a href="https://foxflow.sk">FoxFlow</a> · fiktívna firma · názov, farby a výhry upravíme pre váš podnik</div>
+<header>
+  <div class="brand" id="brand">Salón Bella</div>
+  <h1 id="title">Zatoč a vyhraj valentínsky darček 💝</h1>
+  <p class="sub" id="sub">Každé zatočenie vyhráva. Zadaj meno a telefón, zatoč kolesom a výhru si uplatni pri ďalšej návšteve do 28. 2.</p>
+</header>
+<div class="wrap"><div class="pin"></div><canvas id="w" width="800" height="800"></canvas><div class="hub">🎁</div></div>
+<form id="f">
+  <label for="nm">Meno</label><input id="nm" required autocomplete="given-name" placeholder="Napr. Lucia">
+  <label for="ph">Telefón alebo e-mail</label><input id="ph" required placeholder="0900 123 456">
+  <label class="chk"><input type="checkbox" id="ok" required> Súhlasím so zaslaním výhry a občasných ponúk (max. 1× mesačne, odhlásenie kedykoľvek).</label>
+  <button id="go" type="submit">Zatočiť kolesom</button>
+</form>
+<div class="res" id="res">
+  <h2 id="hi">Gratulujeme!</h2>
+  <div>Vyhrali ste:</div>
+  <div class="prize" id="pz"></div>
+  <div class="code" id="cd"></div>
+  <p class="small">Kód sme vám poslali aj SMS-kou / e-mailom. Ukážte ho pri platbe. Platí do 28. 2.</p>
+</div>
+<section class="how">
+  <h3>Prečo to podniky používajú</h3>
+  <ul>
+    <li>Zbiera kontakty zákazníkov – na ďalšie akcie už nepotrebujete reklamu.</li>
+    <li>Priláka ich späť: výhra sa uplatňuje pri <b>ďalšej</b> návšteve.</li>
+    <li>Odkaz dáte do Instagramu, na QR kód pri pokladni alebo do Google profilu.</li>
+    <li>Všetky kontakty a výhry vidíte v jednej tabuľke.</li>
+  </ul>
+</section>
+<script>
+const q=new URLSearchParams(location.search);
+const BRAND=q.get("n")||"Salón Bella";
+const COLOR=q.get("c")?"#"+q.get("c").replace("#",""):null;
+const PRIZES=(q.get("p")||"-10 % na ďalšiu návštevu|Darček k ošetreniu|-15 % pre dvoch|Masáž rúk zadarmo|-10 % na ďalšiu návštevu|Valentínska poukážka 10 €").split("|");
+if(COLOR)document.documentElement.style.setProperty("--c",COLOR);
+document.getElementById("brand").textContent=BRAND;
+document.title="Koleso šťastia – "+BRAND;
+const cv=document.getElementById("w"),x=cv.getContext("2d"),N=PRIZES.length,R=400;
+const base=getComputedStyle(document.documentElement).getPropertyValue("--c").trim();
+function shade(i){return i%2?"#ffffff":base}
+function wrapText(t,max){const w=t.split(" "),L=[];let s="";w.forEach(k=>{if((s+" "+k).trim().length>max){L.push(s.trim());s=k}else s+=" "+k});L.push(s.trim());return L}
+function draw(){for(let i=0;i<N;i++){const a0=i*2*Math.PI/N-Math.PI/2,a1=a0+2*Math.PI/N;x.beginPath();x.moveTo(R,R);x.arc(R,R,R-6,a0,a1);x.closePath();x.fillStyle=shade(i);x.fill();x.strokeStyle="#f1d0dc";x.lineWidth=4;x.stroke();
+x.save();x.translate(R,R);x.rotate(a0+Math.PI/N);x.textAlign="right";x.fillStyle=i%2?base:"#fff";x.font="bold 30px system-ui,sans-serif";const L=wrapText(PRIZES[i],16);L.forEach((l,j)=>x.fillText(l,R-40,10+(j-(L.length-1)/2)*34));x.restore()}
+x.beginPath();x.arc(R,R,R-4,0,2*Math.PI);x.lineWidth=10;x.strokeStyle=base;x.stroke()}
+draw();
+let rot=0;
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const b=document.getElementById("go");b.disabled=true;b.textContent="Točí sa…";
+const k=Math.floor(Math.random()*N);const seg=360/N;const target=360-(k*seg+seg/2);rot+=360*6+((target-rot%360)+360)%360;cv.style.transform="rotate("+rot+"deg)";
+setTimeout(()=>{document.getElementById("f").style.display="none";const r=document.getElementById("res");r.style.display="block";
+document.getElementById("hi").textContent="Gratulujeme, "+document.getElementById("nm").value.trim()+"!";document.getElementById("pz").textContent=PRIZES[k];
+document.getElementById("cd").textContent="VAL-"+Math.random().toString(36).slice(2,7).toUpperCase();r.scrollIntoView({behavior:"smooth"})},5200)};
+</script>
+</body>
+</html>
