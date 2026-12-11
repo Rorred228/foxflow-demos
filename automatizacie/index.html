@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatizácie v praxi – ukážka | FoxFlow</title>
+<meta name="description" content="Vyskúšajte si, ako fungujú automatizácie pre malé firmy: SMS po zmeškanom hovore, okamžitá odpoveď na dopyt, prosba o recenziu, pripomienka „čas prísť znova“.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13151D;--mut:#5E6475;--bg:#F5F6FA;--fox:#FF6A1A;--line:#E3E6EE;--ok:#1E9E5A}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+.demo b{color:var(--fox)}
+header{max-width:1100px;margin:0 auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo b{color:var(--fox)}
+header a.btn{font-size:14px}
+.btn{display:inline-block;background:var(--fox);color:#fff;text-decoration:none;border:0;border-radius:99px;padding:12px 20px;font:700 15px Inter;cursor:pointer}
+.btn.gh{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+h1{font-family:"Bricolage Grotesque";font-size:46px;line-height:1.05;letter-spacing:-1px;max-width:760px}
+h1 em{font-style:normal;color:var(--fox)}
+.intro{max-width:1100px;margin:10px auto 0;padding:0 20px}
+.intro p{color:var(--mut);font-size:18px;max-width:640px;margin-top:14px}
+.tabs{max-width:1100px;margin:28px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px;font:700 14px Inter;cursor:pointer;color:var(--ink)}
+.tabs button.on{border-color:var(--fox);background:#FFF1E8}
+.stage{max-width:1100px;margin:22px auto 40px;padding:0 20px;display:grid;grid-template-columns:1fr 330px 330px;gap:26px;align-items:start}
+.info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.info h2{font-family:"Bricolage Grotesque";font-size:28px;line-height:1.1}
+.info .price{display:inline-block;margin:10px 0 12px;color:var(--fox);font-weight:800}
+.info p{color:var(--mut)}
+.info ol{margin:16px 0 18px 18px;color:var(--ink)}.info li{margin:6px 0}
+.info .gain{background:#EEF9F2;border-radius:14px;padding:12px 14px;color:#145C37;font-weight:600;font-size:15px;margin-top:6px}
+.phone{background:#0E1019;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(19,21,29,.25)}
+.scr{background:#F2F3F7;border-radius:32px;height:600px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:12px;font-weight:700}
+.who{text-align:center;font-size:12px;color:var(--mut);padding:4px 0 8px;border-bottom:1px solid var(--line);background:#fff}
+.who b{display:block;color:var(--ink);font-size:14px}
+.feed{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.it{opacity:0;transform:translateY(10px);transition:.35s}
+.it.in{opacity:1;transform:none}
+.b{max-width:86%;padding:10px 13px;border-radius:18px;font-size:14px;line-height:1.35}
+.b.l{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.b.r{background:var(--fox);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:#E6E8EF;border-radius:99px;padding:4px 12px;text-align:center}
+.call{background:#fff;border-radius:20px;padding:18px;text-align:center;border:1px solid var(--line)}
+.call .ic{font-size:34px}.call b{display:block;font-size:16px;margin-top:4px}.call span{font-size:13px;color:#C0392B;font-weight:700}
+.nt{background:#fff;border-radius:16px;padding:10px 12px;border:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.nt i{font-style:normal;font-size:20px}.nt b{display:block;font-size:13px}.nt small{color:var(--mut)}
+.card{background:#fff;border-radius:16px;padding:12px;border:1px solid var(--line);font-size:13px}
+.card .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F0F1F5}.card .row:last-child{border:0}
+.ok{color:var(--ok);font-weight:700}
+.stars{font-size:26px;letter-spacing:2px;color:#F5B301;text-align:center}
+.big{font-family:"Bricolage Grotesque";font-size:40px;font-weight:800;text-align:center}
+.lbl{text-align:center;font-weight:700;font-size:13px;color:var(--mut);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.run{margin-top:18px;width:100%}
+.cta{max-width:1100px;margin:0 auto 50px;padding:28px 20px;text-align:center}
+.cta h3{font-family:"Bricolage Grotesque";font-size:30px}
+.cta p{color:var(--mut);margin:8px 0 18px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}footer a{color:var(--fox)}
+@media(max-width:1020px){.stage{grid-template-columns:1fr 1fr}.info{grid-column:1/-1}}
+@media(max-width:700px){h1{font-size:34px}.stage{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto;width:100%}.scr{height:540px}}
+.shot .it{opacity:1!important;transform:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div class="demo"><b>UKÁŽKA od FoxFlow</b> – fiktívna firma „Salón Bella“, aby ste videli, ako to funguje. U vás to nastavíme s vaším menom a textami.</div>
+<header><a class="logo" href="https://foxflow.sk/">Fox<b>Flow</b></a><a class="btn" href="https://foxflow.sk/automatizacie/">Ceny a balíky →</a></header>
+<section class="intro">
+  <h1>Automatizácie, ktoré <em>pracujú za vás</em> – vyskúšajte si to</h1>
+  <p>Vyberte situáciu a stlačte „Prehrať“. Vľavo telefón zákazníka, vpravo váš telefón.</p>
+</section>
+<div class="tabs" id="tabs">
+  <button data-s="missed" class="on">📞 Zmeškaný hovor</button>
+  <button data-s="lead">⚡ Okamžitá odpoveď</button>
+  <button data-s="review">⭐ Recenzie</button>
+  <button data-s="back">🔁 Čas prísť znova</button>
+</div>
+<div class="stage">
+  <div class="info" id="info"></div>
+  <div><div class="lbl">Zákazník</div><div class="phone"><div class="scr"><div class="bar"><span>9:41</span><span>📶 🔋</span></div><div class="who" id="whoC"></div><div class="feed" id="fc"></div></div></div></div>
+  <div><div class="lbl">Vy (majiteľ)</div><div class="phone"><div class="scr"><div class="bar"><span>9:41</span><span>📶 🔋</span></div><div class="who"><b>Salón Bella</b>váš telefón</div><div class="feed" id="fo"></div></div></div></div>
+</div>
+<section class="cta">
+  <h3>Čo z toho by vám ušetrilo najviac času?</h3>
+  <p>Nastavíme to s vaším menom do 3 dní. Pevná cena od 49 €, platíte až keď to funguje.</p>
+  <a class="btn" href="https://foxflow.sk/kontakt/">Chcem to u seba →</a> <a class="btn gh" href="https://ig.me/m/foxflow.sk">Napísať na Instagram</a>
+</section>
+<footer>Ukážku pripravil <a href="https://foxflow.sk/">FoxFlow</a> · foxflow.sk/automatizacie</footer>
+<script>
+const S={
+ missed:{who:"<b>Salón Bella</b>0905 123 456",title:"Zmeškaný hovor → SMS",price:"49 € jednorazovo",
+  text:"Keď práve strihate, šoférujete alebo máte klienta, hovor nezdvihnete. Zákazník zvyčajne zavolá ďalšiemu v zozname.",
+  steps:["Zákazník volá, nikto nezdvihne","Do pár sekúnd mu príde SMS s odkazom na rezerváciu","Zarezervuje sa sám – vám príde notifikácia"],
+  gain:"Zachytíte ľudí, ktorí by inak volali konkurencii.",
+  c:[["call","📞","Volám Salón Bella…","nikto nezdvíha"],["sys","Hovor ukončený · 0:24"],["b l","Dobrý deň, prepáčte, práve mám klientku 🙂 Termín si môžete vybrať tu: bella.sk/termin – alebo vám zavolám späť do hodiny. Salón Bella"],["b r","Super, beriem piatok 14:00 👍"],["sys","✓ Rezervácia potvrdená · Pi 14:00"]],
+  o:[["nt","📞","Zmeškaný hovor","0911 *** 482 · práve teraz"],["nt","💬","SMS odoslaná automaticky","s odkazom na rezerváciu ✓"],["nt","📅","Nová rezervácia","Pi 14:00 · Strih + fúkanie · Jana K."],["card",[["Dnes zachytené","3 hovory"],["Z toho rezervácie","2"]]]]},
+ lead:{who:"<b>bella.sk</b>formulár na webe",title:"Okamžitá odpoveď na dopyt",price:"69 € jednorazovo",
+  text:"Ľudia píšu večer, cez víkend, keď nemáte čas. Kto odpovie prvý, ten zákazku väčšinou dostane.",
+  steps:["Zákazník pošle dopyt z webu, Instagramu alebo e-mailu","Okamžite dostane odpoveď s cenníkom a ďalším krokom","Vám príde notifikácia a dopyt sa uloží do tabuľky"],
+  gain:"Žiadny dopyt sa nestratí a zákazník nečaká do rána.",
+  c:[["b r","Dobrý deň, koľko stojí balayage na dlhé vlasy? Mám čas budúci týždeň."],["sys","Odoslané 22:47"],["b l","Dobrý deň, ďakujeme za správu! 🙂 Balayage na dlhé vlasy: 95–130 € podľa dĺžky. Voľné termíny: bella.sk/termin. Ak máte otázku, zajtra od 9:00 sa vám ozveme osobne."],["b r","Ďakujem, už som si vybrala 🙌"]],
+  o:[["nt","⚡","Nový dopyt – odpoveď odoslaná","Balayage · Mária S. · 22:47"],["card",[["Dopyty tento týždeň","14"],["Priemerná odpoveď","do 1 min"],["Čaká na vás","1"]]],["nt","📅","Nová rezervácia","Ut 10:00 · Balayage · Mária S."]]},
+ review:{who:"<b>Salón Bella</b>SMS",title:"Automatické recenzie",price:"69 € + 9 €/mes.",
+  text:"Spokojní klienti recenziu radi napíšu – len si na to nespomenú. Viac recenzií znamená vyššie miesto v Google Mapách.",
+  steps:["Pár hodín po návšteve príde klientovi slušná prosba","Jedným ťuknutím otvorí Google hodnotenie","Recenzie pribúdajú bez toho, aby ste na to mysleli"],
+  gain:"Viac recenzií = viac nových zákazníkov z Google.",
+  c:[["sys","Dnes 18:30 · po návšteve"],["b l","Ďakujeme, že ste boli dnes u nás, Jana! 💇‍♀️ Ak ste boli spokojná, veľmi nám pomôže krátke hodnotenie: g.page/bella/review"],["stars","★★★★★"],["b r","Napísané! Ďakujem, vlasy sú super 😍"]],
+  o:[["nt","⭐","Nová Google recenzia","Jana K. · 5 hviezdičiek"],["big","43 → 44"],["card",[["Recenzie tento mesiac","+9"],["Priemer","4,9 ★"]]]]},
+ back:{who:"<b>Salón Bella</b>SMS",title:"„Čas prísť znova“",price:"79 € + 9 €/mes.",
+  text:"Doplnenie mihalníc, strih, STK, prezutie – klient by prišiel znova, len to odkladá. Pripomienka v správnej chvíli ho privedie späť.",
+  steps:["Systém si pamätá, kedy bol klient naposledy","Po nastavenom čase mu pošle milú pripomienku s voľnými termínmi","Klient sa objedná – vy nemusíte nikomu písať"],
+  gain:"Stáli klienti chodia pravidelne, menej prázdnych okienok.",
+  c:[["sys","O 4 týždne neskôr"],["b l","Ahoj Lucia 🙂 Od posledného strihu ubehli 4 týždne. Voľné termíny tento týždeň: St 15:00, Pi 11:30. Rezervácia: bella.sk/termin"],["b r","Piatok 11:30 prosím!"],["sys","✓ Rezervácia potvrdená · Pi 11:30"]],
+  o:[["nt","🔁","Pripomienka odoslaná","Lucia M. · 4 týždne od návštevy"],["nt","📅","Klientka sa vrátila","Pi 11:30 · Strih"],["card",[["Pripomienky tento mesiac","38"],["Vrátilo sa","15 klientov"]]]]}
+};
+const $=id=>document.getElementById(id);
+let timers=[],cur="missed";
+function el(x){const d=document.createElement("div");const t=x[0];
+ if(t==="call"){d.className="call it";d.innerHTML=`<div class="ic">${x[1]}</div><b>${x[2]}</b><span>${x[3]}</span>`}
+ else if(t==="nt"){d.className="nt it";d.innerHTML=`<i>${x[1]}</i><div><b>${x[2]}</b><small>${x[3]}</small></div>`}
+ else if(t==="card"){d.className="card it";d.innerHTML=x[1].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
+ else if(t==="stars"){d.className="stars it";d.textContent=x[1]}
+ else if(t==="big"){d.className="big it";d.textContent=x[1]}
+ else {d.className=t+" it";d.textContent=x[1]}
+ return d}
+function show(k,play){cur=k;timers.forEach(clearTimeout);timers=[];const s=S[k];
+ $("info").innerHTML=`<h2>${s.title}</h2><span class="price">${s.price}</span><p>${s.text}</p><ol>${s.steps.map(x=>"<li>"+x+"</li>").join("")}</ol><div class="gain">✓ ${s.gain}</div><button class="btn run" id="run">▶ Prehrať znova</button>`;
+ $("run").onclick=()=>show(cur,true);
+ $("whoC").innerHTML=s.who;
+ const fc=$("fc"),fo=$("fo");fc.innerHTML="";fo.innerHTML="";
+ const items=[];const n=Math.max(s.c.length,s.o.length);
+ for(let i=0;i<n;i++){if(s.c[i])items.push([fc,s.c[i]]);if(s.o[i])items.push([fo,s.o[i]])}
+ items.forEach((p,i)=>{const d=el(p[1]);p[0].appendChild(d);
+  if(play)timers.push(setTimeout(()=>d.classList.add("in"),400+i*900));else d.classList.add("in")});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");show(b.dataset.s,true)});
+const shot=/[?&]shot/.test(location.search);if(shot)document.documentElement.classList.add("shot");
+const q=new URLSearchParams(location.search).get("s");
+if(q&&S[q]){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.s===q));}
+show(q&&S[q]?q:"missed",!shot);
+</script>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
