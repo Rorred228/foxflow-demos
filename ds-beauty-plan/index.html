@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS BEAUTY × FoxFlow – plán spolupráce</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100E;--bg2:#1B1815;--card:#211D19;--line:#3A332B;--ink:#F3EDE4;--mut:#B3A797;--gold:#D1AE6C;--gold2:#E9CF98;--ok:#7FC79B}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.top b{color:var(--gold)}
+.hero{padding:64px 0 40px}
+.kick{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:var(--gold);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:36px;height:1px;background:var(--gold)}
+h1{font:700 52px/1.08 "Playfair Display",serif;margin:18px 0 18px;letter-spacing:-.5px}
+h1 em{color:var(--gold);font-style:italic}
+.lead{font-size:19px;color:var(--mut);max-width:680px}
+h2{font:700 34px/1.15 "Playfair Display",serif;margin-bottom:10px}
+h2 em{color:var(--gold);font-style:italic}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mut);max-width:720px;margin-bottom:26px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font:600 20px/1.25 "Playfair Display",serif;margin-bottom:6px}
+.card p,.card li{color:var(--mut);font-size:15px}
+.num{font:700 44px/1 "Playfair Display",serif;color:var(--gold2)}
+.num small{font:500 15px Inter;color:var(--mut);margin-left:6px}
+.math{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;text-align:center}
+.math .op{font:700 30px "Playfair Display",serif;color:var(--gold)}
+.math .card p{margin-top:6px}
+.camp{display:flex;flex-direction:column;gap:10px}
+.camp .tag{align-self:flex-start;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:99px;padding:3px 10px;font-weight:700}
+.camp .tag.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink);background:var(--bg2)}
+.price{font-size:13px;color:var(--gold2)}
+.bar{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.split{display:grid;gap:12px}
+.split .r{display:grid;grid-template-columns:170px 1fr 54px;gap:12px;align-items:center;font-size:15px}
+.split .r b{text-align:right;color:var(--gold2)}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
+.funnel div{background:var(--card);border:1px solid var(--line);padding:20px 18px;position:relative}
+.funnel div:first-child{border-radius:18px 0 0 18px}.funnel div:last-child{border-radius:0 18px 18px 0}
+.funnel div+div{border-left:0}
+.funnel b{display:block;font:600 18px "Playfair Display",serif;margin:6px 0 4px}
+.funnel span{font-size:14px;color:var(--mut)}
+.funnel i{font-style:normal;font-size:12px;letter-spacing:2px;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+td.n{text-align:right;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step .d{color:var(--gold);font-weight:600}
+.step h3{font:600 19px "Playfair Display",serif;margin-bottom:4px}
+.step p{color:var(--mut);font-size:15px}
+.fix li{margin:10px 0 10px 20px;color:var(--mut)}
+.fix li b{color:var(--ink)}
+ul.clean{padding-left:20px}
+ul.clean li{margin:6px 0}
+.need{counter-reset:n}
+.need li{list-style:none;position:relative;padding-left:44px;margin:14px 0}
+.need li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px}
+.sum{background:linear-gradient(135deg,#2A2219,#1B1713);border:1px solid var(--gold);border-radius:22px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.sum .big{font:700 48px/1 "Playfair Display",serif;color:var(--gold2)}
+.sum .big small{font:500 16px Inter;color:var(--mut)}
+footer{padding:40px 0 60px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--gold)}
+@media(max-width:860px){h1{font-size:38px}h2{font-size:28px}.g3,.g2,.sum{grid-template-columns:1fr}.math{grid-template-columns:1fr}.math .op{display:none}.funnel{grid-template-columns:1fr 1fr}.funnel div{border-radius:0!important;border-left:1px solid var(--line)!important}.step{grid-template-columns:1fr;gap:4px}.split .r{grid-template-columns:110px 1fr 46px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span><b>DS BEAUTY</b> × FoxFlow · plán spolupráce</span><span>Pripravené 13. 12. 2026 · dôverné</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kick">Luxury Academy Nitra</div>
+  <h1>Viac <em>zaplatených kurzov</em><br>z celého Slovenska</h1>
+  <p class="lead">Plán správy webu, SEO a Google Ads s jedným cieľom: nie kliky ani návštevnosť, ale reálne nastúpení a zaplatení absolventi akreditovaných a certifikovaných kurzov.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Prečo sa to <em>oplatí</em></h2>
+  <p class="sub">Vaše akreditované kurzy stoja 990 – 1 800 €. Reklama sa teda nemusí „vyplatiť stovkami prihlášok“ – stačí málo správnych ľudí.</p>
+  <div class="math">
+    <div class="card"><div class="num">~300 €</div><p>odporúčaný mesačný rozpočet na reklamu (platíte priamo Googlu)</p></div>
+    <div class="op">vs</div>
+    <div class="card"><div class="num">990 €</div><p>najlacnejší akreditovaný kurz (Manikér/ka)</p></div>
+    <div class="op">→</div>
+    <div class="card"><div class="num">1 kurz</div><p>pokryje rozpočet na reklamu na viac ako 3 mesiace</p></div>
+  </div>
+  <p class="note">Ide o jednoduchý výpočet z vašich cien na webe, nie o sľub počtu prihlášok. Reálne čísla uvidíte v mesačnom reporte.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Štruktúra <em>kampaní</em></h2>
+  <p class="sub">Každá oblasť má vlastnú kampaň, aby ste presne videli, o ktorý program je záujem. Reklama sa zobrazuje ľuďom na celom Slovensku, ktorí kurz práve hľadajú v Google – s dôrazom na západ (Bratislavský, Trnavský, Nitriansky a Trenčiansky kraj).</p>
+  <div class="grid g3">
+    <div class="card camp"><span class="tag">Akreditovaný</span><h3>Kozmetika</h3><div class="price">Kozmetik/čka · 1 300 € denný · 1 800 € poobedno-víkendový</div><div class="kw"><span>kurz kozmetičky</span><span>akreditovaný kurz kozmetiky</span><span>rekvalifikačný kurz kozmetika</span><span>kurz kozmetiky popri práci</span></div></div>
+    <div class="card camp"><span class="tag">Akreditovaný</span><h3>Manikúra</h3><div class="price">Manikér/ka · 990 €</div><div class="kw"><span>kurz manikúry</span><span>akreditovaný kurz manikúry</span><span>kurz gélových nechtov</span><span>rekvalifikácia manikérka</span></div></div>
+    <div class="card camp"><span class="tag">Akreditovaný</span><h3>Pedikúra</h3><div class="price">Pedikér/ka kombinovaná · 1 150 €</div><div class="kw"><span>kurz pedikúry</span><span>akreditovaný kurz pedikúry</span><span>kurz prístrojovej pedikúry</span></div></div>
+    <div class="card camp"><span class="tag">Akreditovaný</span><h3>Kaderníctvo a Barber</h3><div class="price">Kaderník/čka · 1 380 € · Barber · 1 800 €</div><div class="kw"><span>kadernícky kurz</span><span>rekvalifikácia kaderníčka</span><span>barber kurz</span><span>kurz barbera s osvedčením</span></div></div>
+    <div class="card camp"><span class="tag alt">Certifikované</span><h3>Doplnkové kurzy</h3><div class="price">Wellness pracovník (akreditovaný, 1 050 €) + certifikované: mihalnice, obočie, Head spa, predlžovanie vlasov…</div><div class="kw"><span>kurz mihalníc</span><span>lash lifting kurz</span><span>head spa kurz</span><span>kurz predlžovania vlasov</span></div></div>
+    <div class="card camp"><span class="tag">Úrad práce</span><h3>Preplatenie kurzu</h3><div class="price">Samostatná kampaň pre REPAS+ – málo konkurencie</div><div class="kw"><span>kurz preplatený úradom práce</span><span>REPAS kurz kozmetika</span><span>rekvalifikačný kurz zadarmo</span><span>REPAS manikúra</span></div></div>
+  </div>
+  <p class="note">Kľúčové slová sú prvý návrh. Pred spustením ich doladíme podľa skutočného počtu vyhľadávaní a vašich priorít.</p>
+
+  <div class="card" style="margin-top:22px">
+    <h3>Návrh rozdelenia rozpočtu (300 €/mes)</h3>
+    <p style="margin-bottom:14px">Začneme takto a každý týždeň presúvame peniaze tam, kde prichádzajú zaplatené kurzy.</p>
+    <div class="split">
+      <div class="r"><span>Úrad práce (REPAS+)</span><div class="bar"><i style="width:25%"></i></div><b>75 €</b></div>
+      <div class="r"><span>Kozmetika</span><div class="bar"><i style="width:20%"></i></div><b>60 €</b></div>
+      <div class="r"><span>Manikúra</span><div class="bar"><i style="width:15%"></i></div><b>45 €</b></div>
+      <div class="r"><span>Pedikúra</span><div class="bar"><i style="width:15%"></i></div><b>45 €</b></div>
+      <div class="r"><span>Kaderníctvo + Barber</span><div class="bar"><i style="width:15%"></i></div><b>45 €</b></div>
+      <div class="r"><span>Doplnkové kurzy</span><div class="bar"><i style="width:10%"></i></div><b>30 €</b></div>
+    </div>
+    <p class="note">Ak chcete začať s nižším rozpočtom, spustíme najprv 2–3 najdôležitejšie kampane a ostatné pridáme po prvých výsledkoch.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Meriame to, čo <em>prináša peniaze</em></h2>
+  <p class="sub">Každá prihláška má pri sebe informáciu, odkiaľ prišla. Vy len zakliknete, kto nastúpil a zaplatil – a Google Ads sa podľa toho učí hľadať ďalších takých ľudí.</p>
+  <div class="funnel">
+    <div><i>01</i><b>Prihláška</b><span>formulár, telefón, WhatsApp – každá sa zaznamená</span></div>
+    <div><i>02</i><b>Financovanie</b><span>vo formulári voľba úrad práce / samoplatca</span></div>
+    <div><i>03</i><b>Nastúpil</b><span>zakliknete v jednoduchej tabuľke</span></div>
+    <div><i>04</i><b>Zaplatil</b><span>údaj sa vráti do Google Ads ako cieľ kampane</span></div>
+  </div>
+
+  <div class="card" style="margin-top:22px;overflow-x:auto">
+    <h3>Ako bude vyzerať mesačný report</h3>
+    <p style="margin-bottom:12px">Ukážka štruktúry – čísla doplníme po prvom mesiaci.</p>
+    <table>
+      <tr><th>Kampaň</th><th>Prihlášky</th><th>Úrad práce</th><th>Samoplatci</th><th>Nastúpili</th><th>Zaplatili</th><th>Cena za zaplatený kurz</th></tr>
+      <tr><td>Kozmetika</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Manikúra</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Pedikúra</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Kaderníctvo + Barber</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Doplnkové kurzy</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>Úrad práce (REPAS+)</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+    </table>
+    <p class="note">Plus: útrata za reklamu, cena za prihlášku, návštevnosť z Google vyhľadávania (SEO), zoznam úprav webu a čo zlepšíme ďalší mesiac.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>SEO pre <em>celé Slovensko</em></h2>
+  <p class="sub">Reklama prináša záujemcov hneď, SEO postupne a zadarmo. Zameriame sa na kurzy, nie iba na salón v Nitre.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Obsah</h3><ul class="clean"><li>samostatná, dobre popísaná podstránka pre každý akreditovaný kurz</li><li>stránka „Preplatenie kurzu úradom práce (REPAS+)“ s postupom a častými otázkami</li><li>texty, ktoré odpovedajú na to, čo ľudia naozaj hľadajú</li></ul></div>
+    <div class="card"><h3>Technika a Google</h3><ul class="clean"><li>štruktúrované dáta pre kurzy (Google im rozumie lepšie)</li><li>rýchlosť a mobilná verzia, náhľady pri zdieľaní</li><li>Google profil: kurzy ako služby, pravidelné príspevky</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Rýchle opravy, ktoré som <em>už našiel</em></h2>
+  <p class="sub">Drobnosti, ktoré urobím hneď v prvý deň – web pôsobí ešte profesionálnejšie.</p>
+  <ul class="fix">
+    <li><b>Náhľad pri zdieľaní bez obrázka.</b> Keď niekto pošle odkaz na web cez Instagram, WhatsApp alebo Facebook, zobrazí sa bez fotky. Doplním elegantný náhľad s logom.</li>
+    <li><b>Text „DOČASNÝ LINK“ pri kurze Barber.</b> Na stránke Akreditované kurzy je pri Barberovi viditeľný pracovný popis namiesto štítku.</li>
+    <li><b>Odkaz na Facebook.</b> Vedie na stránku „interbeautyDH“ – overím s vami, či je to správny profil.</li>
+    <li><b>Formulár prihlášky.</b> Doplním výber kurzu a financovania, aby každá prihláška mala všetky údaje pre report.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Harmonogram</h2>
+  <div class="steps">
+    <div class="step"><div class="d">Pondelok 15. 12.</div><div><h3>Prístupy</h3><p>Web (WordPress), Google Ads a Google Analytics – postup máte v e-maile, zaberie asi 10 minút. Všetky účty zostávajú vaše.</p></div></div>
+    <div class="step"><div class="d">Streda 17. 12.</div><div><h3>Štart</h3><p>Záloha celého webu, aktualizácie, rýchle opravy vyššie a nastavenie merania prihlášok.</p></div></div>
+    <div class="step"><div class="d">Do piatku 19. 12.</div><div><h3>Kampane na odsúhlasenie</h3><p>Pošlem vám hotové kampane, texty reklám a kľúčové slová. Nič sa nespustí bez vášho súhlasu.</p></div></div>
+    <div class="step"><div class="d">Po odsúhlasení</div><div><h3>Spustenie reklamy</h3><p>Prvé dva týždne sledujem kampane denne, potom každý týždeň optimalizujem.</p></div></div>
+    <div class="step"><div class="d">Mesačne</div><div><h3>Report a ďalšie kroky</h3><p>Prehľad prihlášok, nastúpených a zaplatených kurzov a návrh, kam presunúť rozpočet.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Čo potrebujem <em>od vás</em></h2>
+  <ul class="need">
+    <li><b>Prístupy</b> podľa e-mailu (web, Google Ads, Analytics) a platobnú kartu v Google Ads.</li>
+    <li><b>Priority:</b> ktoré kurzy chcete naplniť ako prvé a aký mesačný rozpočet na reklamu vám sedí.</li>
+    <li><b>Termíny</b> najbližších kurzov (január–marec) – reklama tak môže ukazovať konkrétne dátumy.</li>
+    <li><b>Ako dnes evidujete prihlášky</b> – e-mail, tabuľka, papier? Podľa toho nastavím tabuľku, aby vám ušetrila čas.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sum">
+    <div>
+      <h2 style="margin-bottom:12px">Zhrnutie</h2>
+      <ul class="clean" style="color:var(--mut)">
+        <li>správa webu, bežné úpravy a nové kurzy bez obmedzenia</li>
+        <li>zálohy, aktualizácie, bezpečnosť</li>
+        <li>SEO pre celé Slovensko</li>
+        <li>Google Ads: 6 kampaní, meranie až po zaplatený kurz</li>
+        <li>týždenná optimalizácia a mesačný report</li>
+      </ul>
+    </div>
+    <div>
+      <div class="big">99 € <small>/ mesiac</small></div>
+      <p style="color:var(--mut);margin:10px 0 0">+ 79 € jednorazové nastavenie kampaní<br>faktúra na konci mesiaca · bez viazanosti<br>rozpočet na reklamu platíte priamo Googlu</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Pripravil Alex · <a href="https://foxflow.sk/" target="_blank" rel="noopener">FoxFlow</a> · foxflow.com@gmail.com</div></footer>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
