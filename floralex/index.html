@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlorAleX – kvetinárstvo Košice Nad jazerom · kytice s doručením</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kvetinárstvo FlorAleX, Bukovecká 4, Košice – Nad jazerom. Kytice na každú príležitosť, objednávka online, doručenie po Košiciach. Otvorené aj v nedeľu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F7F2EA;--ink:#24231F;--muted:#6B665C;--line:#E4DCCD;--card:#fff;--gold:#A8864B;--gold2:#8C6D36;--green:#2F3A2E;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.demo{background:var(--green);color:#EDE6D6;font-size:13px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:40;background:rgba(247,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.logo{font-size:30px;color:var(--gold2);letter-spacing:.02em}.logo span{color:var(--ink)}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{border:0;background:none;padding:6px 10px;font:700 12px Manrope;cursor:pointer;color:var(--muted)}.lang button.on{background:var(--gold);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding:60px 0 80px}
+.k{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold2)}
+.hero h1{font-size:clamp(48px,7vw,88px);margin:14px 0 0}
+.hero p{font-size:19px;color:var(--muted);max-width:44ch;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.ph{aspect-ratio:4/5;border-radius:240px 240px 26px 26px;background:#ddd center/cover;position:relative;box-shadow:0 30px 60px -30px rgba(60,40,10,.45)}
+.ph .tag{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(255,255,255,.95);border-radius:18px;padding:14px 16px;font-size:14px}.ph .tag b{display:block;font-size:16px}
+section{padding:80px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}.sh h2{font-size:clamp(38px,5vw,54px)}.sh p{color:var(--muted);margin:0;max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:1;background:#eee center/cover}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:26px}.card small{color:var(--muted)}.card .pr{font-weight:700;margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.card button{border:0;background:var(--bg);border-radius:999px;padding:8px 14px;font:700 13px Manrope;cursor:pointer;color:var(--gold2)}
+.card button:hover{background:var(--gold);color:#fff}
+.band{background:var(--green);color:#EFE8D8}
+.band .w{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.band b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;color:#E3C88F;margin-bottom:4px}
+.order{background:var(--card);border-block:1px solid var(--line)}
+.of{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:28px}
+.steps{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}.steps span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--card);color:var(--muted)}.steps span.on{background:var(--gold);color:#fff}.steps span.done{color:var(--gold2)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer;font:500 15px Manrope;color:var(--ink)}
+.opt b{display:block;font-size:16px}.opt small{color:var(--muted)}.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.lbl{font-weight:700;margin:18px 0 8px;font-size:15px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.days .opt{min-width:74px;text-align:center;padding:10px}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.times .opt{text-align:center;padding:10px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:16px Manrope;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+.back{background:none;border:0;font:700 15px Manrope;color:var(--muted);cursor:pointer}
+.sum{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted);margin-top:14px}
+.done{text-align:center;padding:20px 0}.done .ck{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.done h3{font-size:36px}.note{font-size:13px;color:var(--muted);margin-top:10px}
+.promo{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 28px}
+.promo .big{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--gold2);line-height:1}
+.contact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.contact>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.contact h3{font-size:28px;margin-bottom:8px}.contact p{margin:0;color:var(--muted)}.contact a{font-weight:700;color:var(--gold2);text-decoration:none}
+.hrs{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;color:var(--muted)}.hrs b{color:var(--ink)}
+.today{color:var(--gold2)!important}
+.map{margin-top:18px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:320px}.map iframe{width:100%;height:100%;border:0}
+footer{padding:34px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{display:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:26px 0 50px;gap:28px}.ph{aspect-ratio:4/4;border-radius:26px;order:-1}.cards{grid-template-columns:1fr 1fr}.band .w{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}nav a{display:none}.promo{grid-template-columns:1fr;text-align:center}
+.sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:50;gap:10px}.sticky a{flex:1;height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}.sticky .o{background:var(--gold);color:#fff}.sticky .c{background:#fff;color:var(--ink);flex:0 0 54px}}
+@media(max-width:520px){.opts,.f2{grid-template-columns:1fr}.times{grid-template-columns:repeat(3,1fr)}section{padding:56px 0}.of{padding:20px}}
+</style>
+</head>
+<body>
+<div class="demo" data-sk="Návrh webu pre FlorAleX od FoxFlow · ceny a fotky sú zatiaľ orientačné – doplníme vaše" data-uk="Чернетка сайту для FlorAleX від FoxFlow · ціни й фото поки орієнтовні – замінимо на ваші"></div>
+<header><div class="w">
+  <a class="logo" href="#" style="text-decoration:none">Flor<span>A</span>leX</a>
+  <nav><a href="#kytice" data-sk="Kytice" data-uk="Букети"></a><a href="#objednavka" data-sk="Objednávka" data-uk="Замовлення"></a><a href="#kontakt" data-sk="Kontakt" data-uk="Контакт"></a>
+  <div class="lang"><button data-l="sk" class="on">SK</button><button data-l="uk">UA</button></div></nav>
+</div></header>
+
+<main class="w">
+  <div class="hero">
+    <div>
+      <div class="k" data-sk="Kvetinárstvo · Košice – Nad jazerom" data-uk="Квіткова крамниця · Košice – Nad jazerom"></div>
+      <h1 data-sk="Kytice, ktoré povedia všetko za vás." data-uk="Букети, які скажуть усе за вас."></h1>
+      <p data-sk="Čerstvé kytice na každú príležitosť – narodeniny, rande, ospravedlnenie aj Vianoce. Objednajte online za minútu, vyzdvihnite na Bukoveckej alebo vám ju doručíme." data-uk="Свіжі букети на будь-яку нагоду – день народження, побачення, вибачення чи Різдво. Замовте онлайн за хвилину, заберіть на вул. Bukovecká або ми доставимо."></p>
+      <div class="cta"><a class="btn" href="#objednavka" data-sk="Objednať kyticu" data-uk="Замовити букет"></a><a class="btn ghost" href="tel:+421951990146" data-sk="Zavolať" data-uk="Зателефонувати"></a></div>
+      <div class="chips"><span class="chip" data-sk="🚚 Doručenie po Košiciach" data-uk="🚚 Доставка по Košiciach"></span><span class="chip" data-sk="🕗 Otvorené aj v nedeľu" data-uk="🕗 Працюємо й у неділю"></span><span class="chip" data-sk="📸 −5 % za označenie v Story" data-uk="📸 −5 % за позначку в Story"></span></div>
+    </div>
+    <div class="ph" style="background-image:url('https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/flower2.jpg')"><div class="tag"><b id="todayTag"></b><span data-sk="Objednávka online aj v noci – ráno ju máme pripravenú" data-uk="Замовлення онлайн навіть уночі – зранку буде готове"></span></div></div>
+  </div>
+</main>
+
+<section id="kytice" style="padding-top:20px"><div class="w">
+  <div class="sh"><h2 data-sk="Obľúbené kytice" data-uk="Популярні букети"></h2><p data-sk="Každá kytica je originál – viažeme ju v deň vyzdvihnutia. Nevidíte, čo hľadáte? Napíšte rozpočet a pripravíme kyticu na mieru." data-uk="Кожен букет – оригінал, збираємо в день видачі. Не бачите потрібного? Напишіть бюджет – зберемо букет під вас."></p></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<div class="band"><div class="w" style="padding:44px 20px">
+  <div><b data-sk="Čerstvé" data-uk="Свіжі"></b><span data-sk="Kvety viažeme v deň objednávky" data-uk="Збираємо в день замовлення"></span></div>
+  <div><b data-sk="Doručenie" data-uk="Доставка"></b><span data-sk="Prekvapenie priamo k dverám" data-uk="Сюрприз прямо до дверей"></span></div>
+  <div><b data-sk="7 dní v týždni" data-uk="7 днів на тиждень"></b><span data-sk="Aj v nedeľu 8:00 – 15:00" data-uk="Навіть у неділю 8:00 – 15:00"></span></div>
+  <div><b data-sk="Bolt Food" data-uk="Bolt Food"></b><span data-sk="Kytice nájdete aj v aplikácii" data-uk="Букети є і в застосунку"></span></div>
+</div></div>
+
+<section class="order" id="objednavka"><div class="w">
+  <div class="sh" style="justify-content:center;text-align:center"><div><h2 data-sk="Objednajte online" data-uk="Замовте онлайн"></h2><p style="margin:10px auto 0" data-sk="4 kroky, žiadne telefonovanie. Potvrdenie vám pošleme SMS alebo zavoláme." data-uk="4 кроки, без дзвінків. Підтвердження надішлемо SMS або зателефонуємо."></p></div></div>
+  <div class="of" id="of"></div>
+</div></section>
+
+<section><div class="w">
+  <div class="promo"><div class="big">−5 %</div><div><h3 style="font-size:30px" data-sk="Zľava za označenie v Story" data-uk="Знижка за позначку в Story"></h3><p style="margin:6px 0 0;color:var(--muted)" data-sk="Odfoťte kyticu, označte @floralex_kosice v Instagram Story a pri ďalšom nákupe máte 5 % zľavu." data-uk="Сфотографуйте букет, позначте @floralex_kosice в Instagram Story – і на наступну покупку знижка 5 %."></p></div><a class="btn ghost" href="https://www.instagram.com/floralex_kosice/" target="_blank" rel="noopener">Instagram</a></div>
+</div></section>
+
+<section id="kontakt" style="padding-top:0"><div class="w">
+  <div class="sh"><h2 data-sk="Kde nás nájdete" data-uk="Де нас знайти"></h2></div>
+  <div class="contact">
+    <div><h3 data-sk="Adresa" data-uk="Адреса"></h3><p>Bukovecká 1368/4<br>040 12 Košice – Nad jazerom</p><p style="margin-top:12px"><a href="https://maps.google.com/?q=Kvetin%C3%A1rstvo%20FlorAleX,%20Bukoveck%C3%A1%201368/4,%20Ko%C5%A1ice" target="_blank" rel="noopener" data-sk="Navigovať →" data-uk="Маршрут →"></a></p></div>
+    <div><h3 data-sk="Otváracie hodiny" data-uk="Години роботи"></h3>
+      <div class="hrs" data-d="1,2,3,4,5"><span data-sk="Po – Pi" data-uk="Пн – Пт"></span><b>8:00 – 19:00</b></div>
+      <div class="hrs" data-d="6"><span data-sk="Sobota" data-uk="Субота"></span><b>8:00 – 17:00</b></div>
+      <div class="hrs" data-d="0"><span data-sk="Nedeľa" data-uk="Неділя"></span><b>8:00 – 15:00</b></div></div>
+    <div><h3 data-sk="Kontakt" data-uk="Контакт"></h3><p><a href="tel:+421951990146">+421 951 990 146</a></p><p style="margin-top:8px"><a href="https://www.instagram.com/floralex_kosice/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570687862611" target="_blank" rel="noopener">Facebook</a> · <a href="https://food.bolt.eu/sk-sk/401/p/4762565-kvetinarstvo-floralex" target="_blank" rel="noopener">Bolt Food</a></p></div>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Bukovecká%201368/4,%20Košice&z=15&output=embed"></iframe></div>
+</div></section>
+
+<div class="sticky"><a class="o" href="#objednavka" data-sk="Objednať kyticu" data-uk="Замовити букет"></a><a class="c" href="tel:+421951990146" aria-label="Zavolať">📞</a></div>
+<footer><div class="w"><span>© FlorAleX · Kvetinárstvo Košice</span><span data-sk="Návrh webu: FoxFlow" data-uk="Чернетка сайту: FoxFlow"></span></div></footer>
+
+<script>
+var IMG="https://cdn.jsdelivr.net/gh/Rorred228/foxflow-demos@main/img/";
+var P=[
+ {img:"https://images.bolt.eu/store/2026/2026-10-05/390a42d7-b22a-43a4-980d-4fbceafe7ef8.png",sk:["Červená vášeň","Veľká kytica červených ruží"],uk:["Червона пристрасть","Великий букет червоних троянд"],p:"166,90 €"},
+ {img:"flower1.jpg",sk:["Kytica podľa sezóny","Malá / stredná / veľká"],uk:["Сезонний букет","Малий / середній / великий"],p:"od 25 €"},
+ {img:"flower3.jpg",sk:["Ružové pivonkové ruže","Jemná kytica na rande"],uk:["Рожеві півонієві троянди","Ніжний букет на побачення"],p:"od 45 €"},
+ {img:"flower4.jpg",sk:["Kytica na mieru","Napíšte rozpočet a príležitosť"],uk:["Букет під вас","Напишіть бюджет і нагоду"],p:"podľa vás"}
+];
+var L=localStorage.getItem("flx-l")||"sk";
+var DN={sk:["Ne","Po","Ut","St","Št","Pi","So"],uk:["Нд","Пн","Вт","Ср","Чт","Пт","Сб"]};
+var T={sk:{s:["Kytica","Doručenie","Termín","Kontakt"],next:"Pokračovať →",back:"← Späť",send:"Odoslať objednávku",pick:"Vyzdvihnem si sám/sama",pickd:"Bukovecká 4, Nad jazerom",del:"Doručiť na adresu",deld:"po Košiciach, cenu potvrdíme",addr:"Adresa doručenia",day:"Deň",time:"Čas",card:"Text na kartičku (nepovinné)",name:"Meno",phone:"Telefón",budget:"Rozpočet / poznámka",done:"Ďakujeme",doneT:"Objednávku sme prijali. Do 30 minút vám ju potvrdíme SMS alebo telefonicky.",demo:"Toto je ukážka – objednávka sa nikam neodoslala.",again:"Nová objednávka",today:"Dnes otvorené do ",closed:"Dnes už zatvorené – objednajte na zajtra",choose:"Vybrať"},
+       uk:{s:["Букет","Доставка","Час","Контакт"],next:"Далі →",back:"← Назад",send:"Надіслати замовлення",pick:"Заберу сам(а)",pickd:"Bukovecká 4, Nad jazerom",del:"Доставка за адресою",deld:"по Košiciach, ціну підтвердимо",addr:"Адреса доставки",day:"День",time:"Час",card:"Текст листівки (необов'язково)",name:"Ім'я",phone:"Телефон",budget:"Бюджет / примітка",done:"Дякуємо",doneT:"Замовлення прийнято. Протягом 30 хвилин підтвердимо його SMS або дзвінком.",demo:"Це демо – замовлення нікуди не надіслано.",again:"Нове замовлення",today:"Сьогодні працюємо до ",closed:"Сьогодні вже зачинено – замовте на завтра",choose:"Обрати"}};
+var HRS={0:[8,15],6:[8,17]};function hrs(d){return HRS[d]||[8,19]}
+var st={step:0,b:null,how:null,addr:"",day:null,time:null,card:"",name:"",phone:"",note:""};
+var days=[],now=new Date();for(var i=0;i<8;i++){var x=new Date(now);x.setDate(now.getDate()+i);days.push(x)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function slots(di){var d=days[di],h=hrs(d.getDay()),r=[];for(var t=h[0]+1;t<h[1];t+=2){if(di===0&&t<=now.getHours()+1)continue;r.push(t+":00")}return r}
+function cards(){document.getElementById("cards").innerHTML=P.map(function(x,i){var t=x[L];return '<div class="card"><div class="im" style="background-image:url('+(x.img.indexOf('http')===0?x.img:IMG+x.img)+')"></div><div class="bd"><h3>'+t[0]+'</h3><small>'+t[1]+'</small><div class="pr"><span>'+(L==="uk"?x.p.replace("od","від").replace("podľa vás","на ваш вибір"):x.p)+'</span><button data-pick="'+i+'">'+T[L].choose+'</button></div></div></div>'}).join("")}
+function of(){var t=T[L],h='<div class="steps">'+t.s.map(function(s,i){return '<span class="'+(i===st.step?"on":i<st.step?"done":"")+'">'+(i+1)+". "+s+"</span>"}).join("")+"</div>";
+ if(st.step===0){h+='<div class="opts">'+P.map(function(x,i){return '<button class="opt'+(st.b===i?" sel":"")+'" data-b="'+i+'"><b>'+x[L][0]+"</b><small>"+(L==="uk"?x.p.replace("od","від").replace("podľa vás","на ваш вибір"):x.p)+"</small></button>"}).join("")+'</div><div class="lbl">'+t.budget+'</div><input id="note" value="'+esc(st.note)+'" placeholder="'+(L==="uk"?"напр. 50 €, біло-рожеві":"napr. 50 €, bielo-ružová")+'">'}
+ if(st.step===1){h+='<div class="opts"><button class="opt'+(st.how==="p"?" sel":"")+'" data-how="p"><b>'+t.pick+"</b><small>"+t.pickd+'</small></button><button class="opt'+(st.how==="d"?" sel":"")+'" data-how="d"><b>'+t.del+"</b><small>"+t.deld+"</small></button></div>";if(st.how==="d")h+='<div class="lbl">'+t.addr+'</div><input id="addr" value="'+esc(st.addr)+'" autocomplete="street-address">'}
+ if(st.step===2){h+='<div class="lbl">'+t.day+'</div><div class="days">'+days.map(function(d,i){var ok=slots(i).length>0;return '<button class="opt'+(st.day===i?" sel":"")+'" data-day="'+i+'"'+(ok?"":" disabled")+"><small>"+DN[L][d.getDay()]+"</small><b>"+d.getDate()+"."+(d.getMonth()+1)+".</b></button>"}).join("")+"</div>";if(st.day!==null)h+='<div class="lbl">'+t.time+'</div><div class="times">'+slots(st.day).map(function(s){return '<button class="opt'+(st.time===s?" sel":"")+'" data-time="'+s+'">'+s+"</button>"}).join("")+"</div>";h+='<div class="lbl">'+t.card+'</div><textarea id="card">'+esc(st.card)+"</textarea>"}
+ if(st.step===3){h+='<div class="f2"><div><div class="lbl">'+t.name+'</div><input id="nm" value="'+esc(st.name)+'" autocomplete="name"></div><div><div class="lbl">'+t.phone+'</div><input id="ph" value="'+esc(st.phone)+'" inputmode="tel" autocomplete="tel" placeholder="+421"></div></div><div class="sum">'+P[st.b][L][0]+" · "+(st.how==="d"?t.del:t.pick)+" · "+DN[L][days[st.day].getDay()]+" "+days[st.day].getDate()+"."+(days[st.day].getMonth()+1)+". "+st.time+"</div>"}
+ if(st.step===4){h='<div class="done"><div class="ck">✓</div><h3>'+t.done+(st.name?", "+esc(st.name):"")+'!</h3><p>'+t.doneT+'</p><p class="note">'+t.demo+'</p><button class="btn" data-reset="1">'+t.again+"</button></div>"}
+ else{var can=st.step===0?st.b!==null:st.step===1?st.how!==null:st.step===2?st.time!==null:true;h+='<div class="nav2">'+(st.step>0?'<button class="back" data-back="1">'+t.back+"</button>":"<span></span>")+'<button class="btn" data-next="1"'+(can?"":" disabled style=\"opacity:.45\"")+">"+(st.step===3?t.send:t.next)+"</button></div>"}
+ document.getElementById("of").innerHTML=h}
+function save(){["note","addr","card"].forEach(function(k){var e=document.getElementById(k);if(e)st[k]=e.value});var n=document.getElementById("nm");if(n){st.name=n.value.trim();st.phone=document.getElementById("ph").value.trim()}}
+document.getElementById("of").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var d=b.dataset;save();
+ if(d.b!=null)st.b=+d.b;else if(d.how)st.how=d.how;else if(d.day!=null){st.day=+d.day;st.time=null}else if(d.time)st.time=d.time;else if(d.next)st.step++;else if(d.back)st.step--;else if(d.reset){st={step:0,b:null,how:null,addr:"",day:null,time:null,card:"",name:"",phone:"",note:""}}of()});
+document.getElementById("cards").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;st.b=+b.dataset.pick;st.step=1;of();document.getElementById("objednavka").scrollIntoView()});
+function lang(l){L=l;localStorage.setItem("flx-l",l);document.documentElement.lang=l==="uk"?"uk":"sk";document.querySelectorAll("[data-sk]").forEach(function(e){e.textContent=e.dataset[l]||e.dataset.sk});document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});
+ var d=now.getDay(),h=hrs(d);document.getElementById("todayTag").textContent=now.getHours()<h[1]?T[l].today+h[1]+":00":T[l].closed;
+ document.querySelectorAll(".hrs").forEach(function(r){r.classList.toggle("today",r.dataset.d.split(",").indexOf(String(d))>-1)});cards();of()}
+document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)lang(b.dataset.l)});
+lang(L);
+</script>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
