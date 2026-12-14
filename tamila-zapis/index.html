@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-запис · Тамила Бойко · Bratislava · Nitra · Malacky</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FBF5F6;--ink:#2A1E22;--mut:#7A6669;--line:#EEDCE0;--card:#fff;--ac:#C2185B;--ac2:#9C1449;--soft:#FCE4EC;--r:20px}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.demo{background:var(--ink);color:#F3DDE3;font-size:13px;text-align:center;padding:8px 12px}
+header{background:rgba(251,245,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px;gap:10px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600}.logo span{color:var(--ac)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{border:0;background:none;padding:6px 11px;font:700 12px Manrope;color:var(--mut);cursor:pointer}.lang .on{background:var(--ac);color:#fff}
+.hero{padding:46px 0 26px;text-align:center}
+.k{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--ac)}
+.hero h1{font-size:clamp(40px,6vw,66px);margin:12px 0}
+.hero p{color:var(--mut);max-width:52ch;margin:0 auto 18px;font-size:18px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.box{max-width:720px;margin:20px auto 60px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 30px 60px -40px rgba(120,20,60,.35)}
+.steps{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}.steps span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--bg);color:var(--mut)}.steps .on{background:var(--ac);color:#fff}.steps .dn{color:var(--ac2)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left;cursor:pointer;font:500 15px Manrope;color:var(--ink)}
+.opt b{display:block;font-size:16px}.opt small{color:var(--mut)}.opt.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset;background:var(--soft)}
+.opt:disabled{opacity:.35;cursor:not-allowed}
+.city{text-align:center;padding:18px 10px}.city .ic{font-size:26px;display:block}
+.lbl{font-weight:700;margin:18px 0 8px;font-size:15px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.days .opt{min-width:72px;text-align:center;padding:10px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.times .opt{text-align:center;padding:10px}
+input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:16px Manrope}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.btn{height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--ac);color:#fff;font:700 16px Manrope;cursor:pointer}.btn:hover{background:var(--ac2)}
+.back{background:none;border:0;font:700 15px Manrope;color:var(--mut);cursor:pointer}
+.sum{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut);margin-top:14px}
+.done{text-align:center;padding:14px 0}.ck{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
+.done h3{font-size:34px}.note{font-size:13px;color:var(--mut)}
+.inbox{max-width:720px;margin:-30px auto 60px;background:var(--ink);color:#F6E8EC;border-radius:22px;padding:20px 22px}
+.inbox h3{font-size:24px;margin-bottom:8px;color:#fff}.inbox p{margin:0;color:#D9BFC6;font-size:15px}
+.msg{background:#3A2A2F;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;line-height:1.5}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:60px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}.why b{font-family:"Cormorant Garamond",serif;font-size:22px;display:block;color:var(--ac2)}.why span{color:var(--mut);font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:640px){.opts{grid-template-columns:1fr 1fr}.opts.two,.f2,.why{grid-template-columns:1fr}.times{grid-template-columns:repeat(3,1fr)}.box{padding:18px}}
+</style>
+</head>
+<body>
+<div class="demo" data-uk="Демо від FoxFlow для Тамили Бойко · процедури й ціни – приклад, замінимо на ваші" data-sk="Ukážka od FoxFlow pre Tamilu Boiko · procedúry a ceny sú príklad – doplníme vaše"></div>
+<header><div class="w"><div class="logo">Тамила <span>Бойко</span></div><div class="lang"><button data-l="uk" class="on">UA</button><button data-l="sk">SK</button></div></div></header>
+
+<div class="w">
+  <div class="hero">
+    <div class="k" data-uk="Косметологія · Bratislava · Nitra · Malacky" data-sk="Kozmetológia · Bratislava · Nitra · Malacky"></div>
+    <h1 data-uk="Запишіться онлайн за хвилину" data-sk="Objednajte sa online za minútu"></h1>
+    <p data-uk="Оберіть місто, процедуру й вільний час – без переписки. Підтвердження прийде на телефон." data-sk="Vyberte mesto, procedúru a voľný čas – bez dopisovania. Potvrdenie príde na telefón."></p>
+    <div class="chips"><span class="chip">📍 Bratislava</span><span class="chip">📍 Nitra</span><span class="chip">📍 Malacky</span><span class="chip" data-uk="🇺🇦 🇸🇰 Говоримо українською й словацькою" data-sk="🇺🇦 🇸🇰 Hovoríme po ukrajinsky aj slovensky"></span></div>
+  </div>
+  <div class="box" id="box"></div>
+  <div class="inbox">
+    <h3 data-uk="А так виглядає запис у вас на телефоні" data-sk="A takto príde rezervácia vám"></h3>
+    <p data-uk="Кожен запис приходить одним повідомленням – місто, процедура, час і контакт. Нічого не губиться в Messenger." data-sk="Každá rezervácia príde v jednej správe – mesto, procedúra, čas a kontakt. Nič sa nestratí v Messengeri."></p>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="why">
+    <div><b data-uk="Ваша сторінка" data-sk="Vaša stránka"></b><span data-uk="Тільки ваші процедури й ваш стиль – поруч немає конкурентів, як у каталогах." data-sk="Len vaše procedúry a váš štýl – vedľa nie sú konkurenti ako v katalógoch."></span></div>
+    <div><b data-uk="Для вашої реклами" data-sk="Pre vašu reklamu"></b><span data-uk="Посилання з реклами веде одразу на запис – клієнтка не пише «скільки коштує?», а записується." data-sk="Odkaz z reklamy vedie rovno na rezerváciu – klientka nepíše „koľko to stojí?“, ale sa objedná."></span></div>
+    <div><b data-uk="Три міста" data-sk="Tri mestá"></b><span data-uk="Для кожного міста свої дні й години – клієнтка бачить лише реальні вільні терміни." data-sk="Pre každé mesto vlastné dni a hodiny – klientka vidí len skutočné voľné termíny."></span></div>
+  </div>
+</div>
+<footer data-uk="Демо сайту: FoxFlow · foxflow.sk" data-sk="Ukážka webu: FoxFlow · foxflow.sk"></footer>
+
+<script>
+var L=localStorage.getItem("tb-l")||"uk";
+var C=[{id:"ba",n:"Bratislava",d:[1,2,3,5]},{id:"nr",n:"Nitra",d:[4]},{id:"ma",n:"Malacky",d:[6]}];
+var P=[{uk:["Чистка обличчя","60 хв"],sk:["Čistenie pleti","60 min"],p:"від 45 €"},{uk:["Пілінг","45 хв"],sk:["Peeling","45 min"],p:"від 40 €"},{uk:["Мезотерапія","45 хв"],sk:["Mezoterapia","45 min"],p:"від 60 €"},{uk:["Догляд за обличчям","75 хв"],sk:["Ošetrenie pleti","75 min"],p:"від 50 €"},{uk:["Консультація","30 хв"],sk:["Konzultácia","30 min"],p:"20 €"},{uk:["Інша процедура","уточнимо"],sk:["Iná procedúra","upresníme"],p:"—"}];
+var DN={uk:["Нд","Пн","Вт","Ср","Чт","Пт","Сб"],sk:["Ne","Po","Ut","St","Št","Pi","So"]};
+var T={uk:{s:["Місто","Процедура","Час","Контакт"],nx:"Далі →",bk:"← Назад",send:"Записатися",day:"День",time:"Час",name:"Ім'я",ph:"Телефон",none:"У цьому місті найближчим часом немає вільних днів",dt:"Дякуємо",dtx:"Запис прийнято. Підтвердження прийде SMS або в Messenger.",demo:"Це демо – запис нікуди не надіслано.",again:"Новий запис",inbox:"🔔 Новий запис"},
+sk:{s:["Mesto","Procedúra","Čas","Kontakt"],nx:"Ďalej →",bk:"← Späť",send:"Objednať sa",day:"Deň",time:"Čas",name:"Meno",ph:"Telefón",none:"V tomto meste nie sú najbližšie voľné dni",dt:"Ďakujeme",dtx:"Rezervácia je prijatá. Potvrdenie príde SMS alebo v Messengeri.",demo:"Toto je ukážka – rezervácia sa nikam neodoslala.",again:"Nová rezervácia",inbox:"🔔 Nová rezervácia"}};
+var st={s:0,c:null,p:null,d:null,t:null,n:"",ph:""};
+var now=new Date(),days=[];for(var i=1;i<=14;i++){var x=new Date(now);x.setDate(now.getDate()+i);days.push(x)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cd(){return days.filter(function(d){return C[st.c].d.indexOf(d.getDay())>-1})}
+function slots(di){var r=["9:00","10:30","12:00","14:00","15:30","17:00"];return r.filter(function(_,k){return (di*7+k*3)%5!==0})}
+function dstr(d){return DN[L][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
+function render(){var t=T[L],h='<div class="steps">'+t.s.map(function(s,i){return '<span class="'+(i===st.s?"on":i<st.s?"dn":"")+'">'+(i+1)+". "+s+"</span>"}).join("")+"</div>";
+ if(st.s===0)h+='<div class="opts">'+C.map(function(c,i){return '<button class="opt city'+(st.c===i?" sel":"")+'" data-c="'+i+'"><span class="ic">📍</span><b>'+c.n+'</b><small>'+c.d.map(function(x){return DN[L][x]}).join(", ")+"</small></button>"}).join("")+"</div>";
+ if(st.s===1)h+='<div class="opts two">'+P.map(function(p,i){return '<button class="opt'+(st.p===i?" sel":"")+'" data-p="'+i+'"><b>'+p[L][0]+"</b><small>"+p[L][1]+" · "+(L==="sk"?p.p.replace("від","od"):p.p)+"</small></button>"}).join("")+"</div>";
+ if(st.s===2){var ds=cd();h+='<div class="lbl">'+t.day+" · "+C[st.c].n+'</div><div class="days">'+(ds.length?ds.map(function(d,i){return '<button class="opt'+(st.d===i?" sel":"")+'" data-d="'+i+'"><small>'+DN[L][d.getDay()]+"</small><b>"+d.getDate()+"."+(d.getMonth()+1)+".</b></button>"}).join(""):"<p>"+t.none+"</p>")+"</div>";if(st.d!==null)h+='<div class="lbl">'+t.time+'</div><div class="times">'+slots(st.d).map(function(s){return '<button class="opt'+(st.t===s?" sel":"")+'" data-t="'+s+'">'+s+"</button>"}).join("")+"</div>"}
+ if(st.s===3)h+='<div class="f2"><div><div class="lbl">'+t.name+'</div><input id="n" value="'+esc(st.n)+'" autocomplete="name"></div><div><div class="lbl">'+t.ph+'</div><input id="ph" value="'+esc(st.ph)+'" inputmode="tel" placeholder="+421" autocomplete="tel"></div></div><div class="sum">📍 '+C[st.c].n+" · "+P[st.p][L][0]+" · "+dstr(cd()[st.d])+" "+st.t+"</div>";
+ if(st.s===4)h='<div class="done"><div class="ck">✓</div><h3>'+t.dt+(st.n?", "+esc(st.n):"")+'!</h3><p>'+t.dtx+'</p><p class="note">'+t.demo+'</p><button class="btn" data-r="1">'+t.again+"</button></div>";
+ else{var ok=st.s===0?st.c!==null:st.s===1?st.p!==null:st.s===2?st.t!==null:true;h+='<div class="nav">'+(st.s?'<button class="back" data-b="1">'+t.bk+"</button>":"<span></span>")+'<button class="btn" data-x="1"'+(ok?"":' disabled style="opacity:.45"')+">"+(st.s===3?t.send:t.nx)+"</button></div>"}
+ document.getElementById("box").innerHTML=h;inbox()}
+function inbox(){var t=T[L],c=st.c!==null?C[st.c].n:"Nitra",p=st.p!==null?P[st.p][L][0]:P[0][L][0],d=(st.c!==null&&st.d!==null)?dstr(cd()[st.d])+" "+(st.t||""):DN[L][4]+" 18.12. 14:00";document.getElementById("msg").innerHTML="<b>"+t.inbox+"</b><br>📍 "+esc(c)+" · "+esc(p)+"<br>🗓 "+esc(d)+"<br>👤 "+esc(st.n||"Olena")+" · "+esc(st.ph||"+421 9xx xxx xxx")}
+function save(){var n=document.getElementById("n");if(n){st.n=n.value.trim();st.ph=document.getElementById("ph").value.trim()}}
+document.getElementById("box").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var d=b.dataset;save();
+ if(d.c!=null){st.c=+d.c;st.d=null;st.t=null}else if(d.p!=null)st.p=+d.p;else if(d.d!=null){st.d=+d.d;st.t=null}else if(d.t)st.t=d.t;else if(d.x)st.s++;else if(d.b)st.s--;else if(d.r)st={s:0,c:null,p:null,d:null,t:null,n:"",ph:""};render()});
+function lang(l){L=l;localStorage.setItem("tb-l",l);document.documentElement.lang=l==="sk"?"sk":"uk";document.querySelectorAll("[data-uk]").forEach(function(e){e.textContent=e.dataset[l]});document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});render()}
+document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)lang(b.dataset.l)});
+lang(L);
+</script>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
