@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS BEAUTY × FoxFlow – pripravené pred štartom</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100E;--bg2:#1B1815;--card:#211D19;--line:#3A332B;--ink:#F3EDE4;--mut:#B3A797;--gold:#D1AE6C;--gold2:#E9CF98;--ok:#7FC79B;--warn:#E8A86B;--bad:#E07A6B}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.top b{color:var(--gold)}
+.hero{padding:56px 0 36px}
+.kick{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h1{font:700 46px/1.1 "Playfair Display",serif;margin:16px 0}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+.lead{font-size:18px;color:var(--mut);max-width:680px}
+h2{font:700 30px/1.2 "Playfair Display",serif;margin-bottom:8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mut);max-width:720px;margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font:600 18px/1.3 "Playfair Display",serif;margin-bottom:6px}
+.card p,.card li{color:var(--mut);font-size:15px}
+.st{display:flex;align-items:center;gap:10px;font-size:15px}
+.st i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none}
+.st .y{background:rgba(127,199,155,.15);color:var(--ok)}
+.st .w{background:rgba(209,174,108,.15);color:var(--gold)}
+.find{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.pr{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pr.h{background:var(--bad);color:#1a0f0c}.pr.m{background:var(--warn);color:#1a120a}.pr.l{border:1px solid var(--line);color:var(--mut)}
+.find b{display:block;margin-bottom:2px}
+.find p{color:var(--mut);font-size:15px}
+.find .fix{color:var(--ok);font-size:14px;margin-top:4px}
+.good{border-color:rgba(127,199,155,.35)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+td small{display:block;color:var(--mut);margin-top:3px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.old{color:var(--bad);text-decoration:line-through;opacity:.8}
+.new{color:var(--ink)}
+.cnt{color:var(--mut);font-size:12px}
+.og img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.mock{background:#fff;color:#1d1d1f;border-radius:14px;padding:16px;max-width:420px;font-size:14px}
+.mock .bx{border:1px solid #ddd;border-radius:10px;overflow:hidden}
+.mock .bx img{width:100%;display:block}
+.mock .bx div{padding:10px 12px;background:#f4f4f5}
+.mock .bx small{color:#666;font-size:12px}
+.form{display:grid;gap:10px}
+.form label{font-size:13px;color:var(--mut)}
+.form .f{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.form .f.n{border-color:var(--gold)}
+.form .tag{font-size:11px;color:var(--gold);margin-left:6px}
+.doc{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.doc h3{font:700 22px "Playfair Display",serif;margin:0 0 10px}
+.doc h4{color:var(--gold2);font-size:15px;margin:16px 0 4px}
+.doc p,.doc li{color:var(--mut);font-size:15px}
+.doc ol{padding-left:20px}
+.camp h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.camp h3 span{font:600 13px Inter;color:var(--gold2)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--bg2)}
+.ad{background:#fff;color:#202124;border-radius:12px;padding:14px 16px;margin-top:10px;font-family:Arial,sans-serif}
+.ad .sp{font-size:12px;font-weight:700}
+.ad .u{font-size:12px;color:#4d5156}
+.ad .t{color:#1a0dab;font-size:18px;line-height:1.3;margin:4px 0}
+.ad .d{font-size:13.5px;color:#4d5156}
+.need{display:grid;gap:12px}
+.need .card{display:flex;gap:14px;align-items:flex-start}
+.need .n{font:700 28px "Playfair Display",serif;color:var(--gold);line-height:1}
+.foot{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+a{color:var(--gold2)}
+@media(max-width:760px){h1{font-size:34px}h2{font-size:25px}.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><b>DS BEAUTY</b> × FoxFlow</span><span>Stav k 14. 12. 2026 · štart v stredu 17. 12.</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kick">Luxury Academy · Google Ads + SEO + správa webu</div>
+  <h1>Čo je <em>pripravené</em> pred štartom</h1>
+  <p class="lead">Kým čakáme na prístupy, pripravil som všetko, čo sa dalo urobiť zvonka: audit webu, nové SEO texty pre kurzy, náhľadový obrázok, úpravu formulára, text stránky o preplatení a návrh kampaní. Po prístupoch to už len nasadím – nič sa nespustí bez vášho súhlasu.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Stav</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card grid">
+      <div class="st"><i class="y">✓</i>Plán spolupráce (<a href="https://demo.foxflow.sk/ds-beauty-plan/">otvoriť</a>)</div>
+      <div class="st"><i class="y">✓</i>Audit webu – 9 zistení, poradie opráv</div>
+      <div class="st"><i class="y">✓</i>Nové titulky a popisy pre 9 stránok kurzov</div>
+      <div class="st"><i class="y">✓</i>Náhľadový obrázok pre zdieľanie linku</div>
+    </div>
+    <div class="card grid">
+      <div class="st"><i class="y">✓</i>Nové polia formulára (úrad práce / samoplatca, zdroj)</div>
+      <div class="st"><i class="y">✓</i>Text stránky „Preplatenie kurzu cez úrad práce“</div>
+      <div class="st"><i class="y">✓</i>6 kampaní Google Ads – kľúčové slová a reklamy</div>
+      <div class="st"><i class="w">…</i>Čaká na vás: prístupy + 3 krátke odpovede (dole)</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Audit webu <em>dsbeautynitra.eu</em></h2>
+  <p class="sub">Kontrolované 14. 12. 2026. Najprv to dobré: web je <b style="color:var(--ink)">veľmi rýchly</b> (stránky sa načítajú za 0,05–0,7 s), má HTTPS, sitemap a na každom kurze formulár. Toto opravím ako prvé:</p>
+  <div class="grid">
+    <div class="card find"><span class="pr h">Vysoká</span><div><b>Stránky akreditovaných kurzov nemajú hlavný nadpis (H1)</b><p>Kozmetik, kozmetik víkend, manikér, pedikér, kaderník, wellness – Google nemá jasný signál, o akom kurze stránka je. Pre reklamy aj SEO sú to najdôležitejšie stránky.</p><div class="fix">→ doplním H1 „Akreditovaný kurz …“ (bez zmeny dizajnu)</div></div></div>
+    <div class="card find"><span class="pr h">Vysoká</span><div><b>Všetky kurzy majú rovnaký popis vo vyhľadávaní</b><p>„Luxury Academy · Akreditovaný kurz“ – v Google vyzerajú všetky výsledky rovnako a nič nepredávajú.</p><div class="fix">→ hotové nové texty nižšie</div></div></div>
+    <div class="card find"><span class="pr h">Vysoká</span><div><b>Formulár nerozlišuje úrad práce vs. samoplatca a nevie zdroj</b><p>Bez toho nevieme v reporte ukázať, koľko prihlášok prinesie reklama a koľko je cez úrad práce.</p><div class="fix">→ návrh polí nižšie</div></div></div>
+    <div class="card find"><span class="pr m">Stredná</span><div><b>Duplicitné stránky kurzov s „-2“</b><p>Napr. <i>kurz-hlbkova-manikura</i> a <i>kurz-hlbkova-manikura-2</i> – najmenej 9 dvojíc (manikúra, prerábanie vlasov…), plus dvojice pedikér / akreditovaný pedikér. Google ich berie ako kópie a delí medzi ne pozíciu.</p><div class="fix">→ starú verziu presmerujem na platnú (301), nič sa nestratí</div></div></div>
+    <div class="card find"><span class="pr m">Stredná</span><div><b>Hlavná stránka nemá náhľadový obrázok</b><p>Keď niekto pošle link na web cez Facebook, WhatsApp alebo Messenger, zobrazí sa bez fotky.</p><div class="fix">→ hotový obrázok nižšie</div></div></div>
+    <div class="card find"><span class="pr m">Stredná</span><div><b>Barber v zozname akreditovaných kurzov ukazuje „DOČASNÝ LINK“</b><p>Návštevník vidí pracovný text namiesto ceny alebo tlačidla.</p><div class="fix">→ prepojím na stránku kurzu Barber (alebo doplníte cenu)</div></div></div>
+    <div class="card find"><span class="pr l">Nízka</span><div><b>„Ukážková stránka“ z WordPressu je verejná a v sitemape</b><p>Predvolená stránka po inštalácii – Google ju môže zaindexovať.</p><div class="fix">→ skryjem / odstránim</div></div></div>
+    <div class="card find"><span class="pr l">Nízka</span><div><b>Odkaz na Facebook vedie na stránku „interbeautyDH“</b><p>Ak je to stará stránka, návštevník skončí inde. Prosím potvrďte správny Facebook.</p></div></div>
+    <div class="card find"><span class="pr l">Nízka</span><div><b>Chýbajú dáta „Kurz“ pre Google (schema Course)</b><p>Pomáha Googlu zobraziť kurzy s detailmi. Doplním pri úprave stránok kurzov.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Nové <em>titulky a popisy</em> pre Google</h2>
+  <p class="sub">Toto ľudia uvidia vo výsledkoch vyhľadávania. Každý kurz má vlastný text s cenou, akreditáciou a preplatením. Ceny sú z vášho webu – ak sa niečo zmenilo, opravím.</p>
+  <div class="tw"><table>
+    <tr><th>Stránka</th><th>Teraz</th><th>Nové</th></tr>
+    <tr><td>Akreditované kurzy</td><td class="old">Akreditované kurzy - DS beauty<small>Všetky naše kurzy sú oficiálne akreditované</small></td><td class="new">Akreditované kurzy krásy s osvedčením | Luxury Academy<small>Akreditované kurzy kozmetiky, manikúry, pedikúry, kaderníctva a wellness s osvedčením MŠVVaR SR. Možnosť preplatenia úradom práce. Nitra.</small></td></tr>
+    <tr><td>Kozmetik</td><td class="old">Akreditovaný kurz kozmetik - DS beauty<small>Luxury Academy · Akreditovaný kurz</small></td><td class="new">Akreditovaný kurz kozmetiky Nitra | Luxury Academy<small>Kurz kozmetiky s akreditáciou MŠVVaR SR a osvedčením platným v SR aj EÚ. Cena 1 300 €, možnosť preplatenia úradom práce.</small></td></tr>
+    <tr><td>Kozmetik víkend</td><td class="old">Akreditovaný kurz kozmetik víkend - DS beauty<small>Luxury Academy · Akreditovaný kurz</small></td><td class="new">Víkendový kurz kozmetiky popri práci | Luxury Academy<small>Poobedno-víkendový akreditovaný kurz kozmetiky – rovnaký obsah ako denný, prispôsobený vášmu rozvrhu. 1 800 €, osvedčenie platné v SR aj EÚ.</small></td></tr>
+    <tr><td>Manikér</td><td class="old">Kurz manikér - DS beauty<small>Luxury Academy · Akreditovaný kurz</small></td><td class="new">Akreditovaný kurz manikúry | Luxury Academy Nitra<small>Klasická aj gélová manikúra s oficiálnym osvedčením MŠVVaR SR. Cena 990 €, možnosť preplatenia úradom práce.</small></td></tr>
+    <tr><td>Pedikér kombinovaná</td><td class="old">Akreditovaný kurz pedikér kombinovaná - DS beauty<small>Luxury Academy · Kombinovaný akreditovaný kurz</small></td><td class="new">Akreditovaný kurz pedikúry – kombinovaná | Luxury Academy<small>Klasická aj prístrojová pedikúra v jednom akreditovanom kurze. Osvedčenie platné v SR aj EÚ, 1 150 €, možnosť preplatenia úradom práce.</small></td></tr>
+    <tr><td>Kaderník</td><td class="old">Akreditovaný kurz kaderník - DS beauty<small>Luxury Academy · Akreditovaný kurz</small></td><td class="new">Akreditovaný kurz kaderníctva | Luxury Academy Nitra<small>Strih, farbenie, styling a starostlivosť o vlasy. Akreditovaný kurz s osvedčením platným v SR aj EÚ, 1 380 €, možnosť preplatenia ÚP.</small></td></tr>
+    <tr><td>Wellness</td><td class="old">Kurz wellness - DS beauty<small>Luxury Academy · Akreditovaný kurz</small></td><td class="new">Akreditovaný kurz wellness pracovník | Luxury Academy<small>Masážne techniky a starostlivosť o telo na profesionálnej úrovni. Akreditovaný kurz 1 050 € s možnosťou preplatenia úradom práce.</small></td></tr>
+    <tr><td>Certifikované kurzy</td><td class="old">Certifikované kurzy - DS beauty<small>Luxury Academy Nitra</small></td><td class="new">Certifikované kurzy pre kozmetičky a kaderníčky | Luxury Academy<small>Viac ako 60 krátkych certifikovaných kurzov – mihalnice, obočie, maderoterapia, head spa, manikúra aj vlasy. Luxury Academy Nitra.</small></td></tr>
+    <tr><td>Akreditácie</td><td class="old">Akreditácie MŠVVaR SR - DS beauty<small>DS Beauty Nitra</small></td><td class="new">Akreditácie MŠVVaR SR | Luxury Academy Nitra<small>Registračné čísla a akreditácie našich kurzov od Ministerstva školstva SR. Overte si, že vaše osvedčenie bude platné v SR aj EÚ.</small></td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Náhľadový <em>obrázok</em></h2>
+  <p class="sub">Takto bude vyzerať link na váš web, keď ho niekto pošle v Messengeri alebo WhatsAppe. Použil som vašu fotku z kurzu a farby vášho loga.</p>
+  <div class="grid g2" style="align-items:center">
+    <div class="og"><img src="og-dsbeauty.png" alt="Náhľadový obrázok Luxury Academy"></div>
+    <div class="mock"><div class="bx"><img src="og-dsbeauty.png" alt=""><div><small>dsbeautynitra.eu</small><br><b>DS Beauty Nitra | Kozmetický salón a kurzy</b></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Formulár <em>prihlášky</em></h2>
+  <p class="sub">Váš formulár už má meno, kontakt a výber kurzu. Pridám 1 viditeľné pole a 2 skryté – klientky nič navyše nevypĺňajú, ale v reporte uvidíte, čo funguje.</p>
+  <div class="grid g2">
+    <div class="card form">
+      <div><label>Meno a priezvisko · E-mail · Telefón</label><div class="f">✓ už máte</div></div>
+      <div><label>Druh kurzu · Konkrétny kurz</label><div class="f">✓ už máte</div></div>
+      <div><label>Ako chcete kurz financovať? <span class="tag">NOVÉ</span></label><div class="f n">○ Cez úrad práce (REPAS+) &nbsp; ○ Sama / sám &nbsp; ○ Ešte neviem</div></div>
+      <div><label>Odkiaľ prišla prihláška <span class="tag">NOVÉ · SKRYTÉ</span></label><div class="f n">Google reklama / Google / Instagram / iné – vyplní sa samo</div></div>
+    </div>
+    <div class="card">
+      <h3>Čo z toho budete mať</h3>
+      <ul style="padding-left:18px">
+        <li>Každá prihláška príde s informáciou, či ide cez úrad práce alebo samoplatca.</li>
+        <li>Vieme presne, ktorá kampaň priniesla ktorú prihlášku.</li>
+        <li>Do tabuľky si len odkliknete <i>nastúpila / zaplatila</i> – a v reporte uvidíte cenu za <b style="color:var(--ink)">zaplatený kurz</b>, nie len za klik.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Stránka <em>„Preplatenie kurzu cez úrad práce“</em></h2>
+  <p class="sub">Ľudia to hľadajú v Google („REPAS kurz kozmetika“, „kurz preplatený úradom práce“). Teraz je to na webe len jedna veta. Návrh textu novej stránky – prosím skontrolujte, či to sedí s vašou praxou:</p>
+  <div class="doc">
+    <h3>Preplatenie akreditovaného kurzu cez úrad práce</h3>
+    <p>Ste v evidencii uchádzačov o zamestnanie? Akreditovaný kurz v Luxury Academy Nitra vám môže preplatiť úrad práce v rámci projektu REPAS+. Radi vám s celým postupom pomôžeme.</p>
+    <h4>Ako to funguje</h4>
+    <ol>
+      <li>Vyberte si akreditovaný kurz – kozmetik, manikér, pedikér, kaderník alebo wellness pracovník.</li>
+      <li>Napíšte nám – pripravíme vám podklady ku kurzu (názov, cena, termín, akreditácia).</li>
+      <li>Na svojom úrade práce podáte žiadosť o príspevok na rekvalifikáciu.</li>
+      <li>Po schválení podpíšete s úradom dohodu a nastúpite na kurz.</li>
+      <li>Po skončení odovzdáte úradu potrebné doklady v stanovenej lehote.</li>
+    </ol>
+    <h4>Dôležité</h4>
+    <ul style="padding-left:20px">
+      <li>Žiadosť musíte podať a mať schválenú <b>pred začiatkom kurzu</b>.</li>
+      <li>O príspevku rozhoduje úrad práce – podmienky vám presne povie váš úrad.</li>
+      <li>Kurz sa dá absolvovať aj ako samoplatca – rovnaký obsah aj osvedčenie.</li>
+    </ul>
+    <h4>Časté otázky</h4>
+    <p><b style="color:var(--ink)">Je osvedčenie platné?</b> Áno, kurzy sú akreditované MŠVVaR SR, osvedčenie platí v SR aj EÚ.<br>
+    <b style="color:var(--ink)">Ktoré kurzy sa dajú preplatiť?</b> Akreditované kurzy – pozrite si zoznam a ceny.<br>
+    <b style="color:var(--ink)">Neviem, ako začať.</b> Zavolajte na 0908 075 480 alebo vyplňte formulár – ozveme sa.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Kampane <em>Google Ads</em> na odsúhlasenie</h2>
+  <p class="sub">Rozpočet ~300 €/mes (≈10 €/deň, platíte priamo Googlu). Celé Slovensko, vyššie ponuky pre Bratislavský, Trnavský, Nitriansky a Trenčiansky kraj. Po 2 týždňoch presunieme peniaze tam, kde sú prihlášky najlacnejšie.</p>
+  <div class="grid g2">
+    <div class="card camp"><h3>Kozmetika <span>80 €</span></h3>
+      <div class="kw"><span>kurz kozmetiky</span><span>akreditovaný kurz kozmetiky</span><span>rekvalifikačný kurz kozmetička</span><span>kurz kozmetičky víkendový</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › kurz-kozmetiky</div><div class="t">Akreditovaný kurz kozmetiky | Osvedčenie platné v SR aj EÚ</div><div class="d">Komplexný kurz kozmetiky pre začiatočníkov aj pokročilých s akreditáciou MŠVVaR SR. Študujte popri práci vo víkendovej forme.</div></div></div>
+    <div class="card camp"><h3>Manikúra <span>60 €</span></h3>
+      <div class="kw"><span>kurz manikúry</span><span>akreditovaný kurz manikúry</span><span>kurz gélových nechtov</span><span>rekvalifikačný kurz manikérka</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › kurz-manikury</div><div class="t">Akreditovaný kurz manikúry | Klasická aj gélová manikúra</div><div class="d">Naučte sa klasickú aj gélovú manikúru na profesionálnej úrovni. Oficiálne osvedčenie, kurz môže preplatiť úrad práce.</div></div></div>
+    <div class="card camp"><h3>Kaderníctvo + Barber <span>50 €</span></h3>
+      <div class="kw"><span>kurz kaderníctva</span><span>rekvalifikácia kaderník</span><span>barber kurz</span><span>kurz barbera s osvedčením</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › kurz-kadernictva</div><div class="t">Akreditovaný kurz kaderníctva | Barber kurz – 2 osvedčenia</div><div class="d">Strih, farbenie, styling a starostlivosť o vlasy. Akreditácia MŠVVaR SR. Napíšte nám a poradíme vám.</div></div></div>
+    <div class="card camp"><h3>Pedikúra <span>40 €</span></h3>
+      <div class="kw"><span>kurz pedikúry</span><span>akreditovaný kurz pedikúry</span><span>kurz prístrojovej pedikúry</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › kurz-pedikury</div><div class="t">Akreditovaný kurz pedikúry | Klasická aj strojová pedikúra</div><div class="d">Kombinovaná pedikúra – komplexná starostlivosť o nohy. Oficiálne osvedčenie, kurz môže preplatiť úrad práce.</div></div></div>
+    <div class="card camp"><h3>Preplatenie cez úrad práce <span>50 €</span></h3>
+      <div class="kw"><span>REPAS kurz kozmetika</span><span>kurz preplatený úradom práce</span><span>rekvalifikačný kurz úrad práce</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › preplatenie-kurzu</div><div class="t">Kurz preplatený úradom práce | Akreditované kurzy – REPAS+</div><div class="d">Neviete, ako na preplatenie? Napíšte nám a prejdeme to s vami krok za krokom. Kozmetika, nechty, vlasy.</div></div></div>
+    <div class="card camp"><h3>Certifikované kurzy (test) <span>20 €</span></h3>
+      <div class="kw"><span>kurz lash lifting</span><span>kurz mihalníc</span><span>kurz laminácie obočia</span><span>kurz maderoterapie</span></div>
+      <div class="ad"><div class="sp">Sponzorované</div><div class="u">dsbeautynitra.eu › certifikovane-kurzy</div><div class="t">Kurz lash liftingu od 150 € | Kurz mihalníc s certifikátom</div><div class="d">Krátke certifikované kurzy pre kozmetičky aj začiatočníčky v Luxury Academy Nitra.</div></div></div>
+  </div>
+  <p class="sub" style="margin-top:16px">Vylúčené slová (aby sme neplatili za zbytočné kliky): zadarmo online, pdf, youtube, práca, brigáda. Pod reklamou: odkazy na Akreditované kurzy · Certifikované kurzy · Akreditácie · Kontakt a telefón 0908 075 480.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Čo potrebujem <em>od vás</em></h2>
+  <div class="need" style="margin-top:14px">
+    <div class="card"><div class="n">1</div><div><h3>Prístupy (cca 10 min)</h3><p>Web (WordPress – nový používateľ foxflow.com@gmail.com, rola Administrátor), Google Ads a Google Analytics – postup je v predošlom e-maile. Heslá mi neposielajte.</p></div></div>
+    <div class="card"><div class="n">2</div><div><h3>Rozpočet a priority</h3><p>Sedí rozdelenie 300 €, alebo chcete posilniť kurz, ktorý sa práve napĺňa? Kedy sú najbližšie termíny?</p></div></div>
+    <div class="card"><div class="n">3</div><div><h3>Ceny v reklame a Facebook</h3><p>Môžeme uvádzať ceny priamo v reklame (napr. „za 990 €“)? A je „interbeautyDH“ váš aktuálny Facebook?</p></div></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">Alex · FoxFlow · <a href="https://foxflow.sk">foxflow.sk</a> · Všetky účty zostávajú vaše. Nič sa nespustí bez vášho súhlasu.</div></footer>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
