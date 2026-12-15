@@ -59,6 +59,8 @@ textarea{min-height:70px;resize:vertical}
 .places div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}.places h3{font-size:24px}.places p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
 .priv{max-width:720px;margin:0 auto 40px;font-size:13px;color:var(--mut)}
 .priv summary{cursor:pointer;font-weight:700}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;margin-bottom:50px}.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:20px;display:block}.about h2{font-size:clamp(32px,4vw,44px);margin:6px 0 10px}.about p{color:var(--mut);margin:0 0 14px}.facts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.facts span{background:var(--soft);color:var(--ac2);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}.revs{display:grid;gap:10px}.revs blockquote{margin:0;background:var(--bg);border-radius:16px;padding:14px 16px;font-size:15px}.revs cite{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--ac2);margin-top:6px}
+@media(max-width:640px){.about{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px;text-align:center}
 footer a{margin:0 6px}
 @media(max-width:640px){.opts{grid-template-columns:1fr 1fr}.opts.two,.f2,.why,.places{grid-template-columns:1fr}.times{grid-template-columns:repeat(3,1fr)}.box{padding:18px}}
@@ -68,26 +70,37 @@ footer a{margin:0 6px}
 <!-- ============ НАЛАШТУВАННЯ (усе, що міняємо після відповіді клієнтки) ============ -->
 <script>
 var CONFIG={
-  demo:true,                        // false = реальні записи; true = демо-банер, нічого не надсилається
+  demo:false,                       // false = реальні записи; true = демо-банер, нічого не надсилається
   name:{uk:"Таміла <b>Бойко</b>",sk:"Tamila <b>Boiko</b>",plain:"Tamila Boiko"},
-  notify:{email:"", telegram:"", messenger:""}, // куди йдуть записи (email → через FormSubmit, треба 1× підтвердити)
-  phone:"", instagram:"", facebook:"",
-  owner:{name:"Tamila Boiko", ico:"", addr:""},  // для тексту про ochranu osobných údajov
-  stepMin:30, bookAheadDays:21, minNoticeHours:12,
-  // дні: 1=Пн … 6=Сб, 0=Нд; години [від,до]
+  notify:{email:"tamilabojko4@gmail.com", telegram:"", messenger:""}, // куди йдуть записи (email → через FormSubmit, треба 1× підтвердити)
+  phone:"+421 950 331 585", instagram:"tamilabojko4", facebook:"",
+  owner:{name:"Tamila Boiko", ico:"", addr:""},  // для тексту про ochranu osobných údajov — IČO ще чекаємо
+  stepMin:30, bookAheadDays:28, minNoticeHours:12,
+  // дні: 1=Пн … 6=Сб, 0=Нд; години [від,до]; nth = лише ці тижні місяця (2 і 4 четвер)
   cities:[
-    {id:"ba",n:"Bratislava",addr:"",hours:{1:[9,18],2:[9,18],3:[9,18],5:[9,18]}},
-    {id:"nr",n:"Nitra",addr:"",hours:{4:[9,18]}},
-    {id:"ma",n:"Malacky",addr:"",hours:{6:[9,15]}}
+    {id:"ba",n:"Bratislava",addr:"Jesenského 5 · Salón LiLi",hours:{2:[10,15],5:[10,15]}},
+    {id:"ma",n:"Malacky",addr:"Záhorácka 30 · Salón AFK",hours:{1:[10,17],3:[10,17],4:[10,17]}},
+    {id:"nr",n:"Nitra",addr:"Mostná 13 · Salón Queen Sun",hours:{4:[10,16]},nth:[2,4],sched:{uk:"2-й і 4-й четвер місяця 10:00–16:00",sk:"2. a 4. štvrtok v mesiaci 10:00–16:00"}}
   ],
-  // min = тривалість у хвилинах; price = текст ціни
+  // min = тривалість у хвилинах (орієнтовно, підтвердити з Тамілою); price = текст ціни (за SK прайсом)
   procedures:[
-    {uk:"Чистка обличчя",sk:"Čistenie pleti",min:60,price:"від 45 €"},
-    {uk:"Пілінг",sk:"Peeling",min:45,price:"від 40 €"},
-    {uk:"Мезотерапія",sk:"Mezoterapia",min:45,price:"від 60 €"},
-    {uk:"Догляд за обличчям",sk:"Ošetrenie pleti",min:75,price:"від 50 €"},
-    {uk:"Консультація",sk:"Konzultácia",min:30,price:"20 €"},
-    {uk:"Інша процедура",sk:"Iná procedúra",min:60,price:"—"}
+    {uk:"Консультація (у т. ч. ін'єкційні процедури)",sk:"Konzultácia (aj injekčné procedúry)",min:30,price:"0 €"},
+    {uk:"Чистка обличчя",sk:"Čistenie pleti",min:60,price:"від 30 €"},
+    {uk:"Пілінг",sk:"Peeling",min:45,price:"15–25 €"},
+    {uk:"Spain Anti Age",sk:"Španielsky anti-age",min:60,price:"50–80 €"},
+    {uk:"Комплексна процедура з маскою",sk:"Komplexná procedúra s maskou",min:60,price:"15–30 €"},
+    {uk:"Лікування акне",sk:"Liečba akné",min:60,price:"від 35 €"},
+    {uk:"Фракційний мікроголковий ліфтинг",sk:"Frakčný mikroihlový lifting",min:60,price:"60–70 €"},
+    {uk:"RF / SMAS ліфтинг обличчя",sk:"RF / SMAS lifting tváre",min:60,price:"70 €"},
+    {uk:"Мікрострумова терапія",sk:"Mikroprúdová terapia",min:45,price:"від 25 €"},
+    {uk:"Масаж обличчя, шиї, декольте",sk:"Masáž tváre, krku a dekoltu",min:45,price:"25–40 €"},
+    {uk:"Видалення папілом, міліумів",sk:"Odstránenie papilómov, milií",min:30,price:"40–100 €"},
+    {uk:"Перманентний макіяж брів",sk:"Permanentný make-up obočia",min:120,price:"180 €"},
+    {uk:"Перманентний макіяж губ",sk:"Permanentný make-up pier",min:120,price:"200 €"},
+    {uk:"Стрілки з пудровим напиленням",sk:"Očné linky s púdrovým tieňovaním",min:120,price:"150 €"},
+    {uk:"Видалення перманентного макіяжу",sk:"Odstránenie permanentného make-upu",min:60,price:"70 €"},
+    {uk:"Моделювання та фарбування брів",sk:"Úprava a farbenie obočia",min:45,price:"25 €"},
+    {uk:"Воскова депіляція",sk:"Depilácia voskom",min:30,price:"від 15 €"}
   ]
 };
 </script>
@@ -109,8 +122,20 @@ var CONFIG={
     <p data-uk="Кожен запис приходить одним повідомленням – місто, процедура, час і контакт. Нічого не губиться в Messenger." data-sk="Každá rezervácia príde v jednej správe – mesto, procedúra, čas a kontakt. Nič sa nestratí v Messengeri."></p>
     <div class="msg" id="msg"></div>
   </div>
-  <div class="places" id="places"></div>
-  <div class="why" id="why">
+  <section class="about">
+    <img src="tamila.jpg" alt="Таміла Бойко" width="480" height="528" loading="lazy">
+    <div>
+      <div class="k" data-uk="Ваш косметолог" data-sk="Vaša kozmetička"></div>
+      <h2>Tamila Boiko</h2>
+      <p data-uk="Догляд за шкірою, чистки, ліфтинги та перманентний макіяж. Індивідуальний підхід і план процедур саме для вашої шкіри." data-sk="Starostlivosť o pleť, čistenie, liftingy a permanentný make-up. Individuálny prístup a plán procedúr presne pre vašu pleť."></p>
+      <div class="facts"><span data-uk="18 років досвіду" data-sk="18 rokov praxe"></span><span data-uk="3 міста" data-sk="3 mestá"></span><span data-uk="1-ша консультація безкоштовно" data-sk="1. konzultácia zdarma"></span></div>
+      <div class="revs">
+        <blockquote>«Вау, дуже гарно. Губки просто чудові сьогодні. Велике вам дякую за роботу! Прийду через місяць 💋»<cite>Ira</cite></blockquote>
+        <blockquote>«Рекомендую Тамилу Бойко! Всё стерильно и аккуратно! Результат работы очень всех порадовал!»<cite data-uk="Клієнтка, Instagram" data-sk="Klientka, Instagram"></cite></blockquote>
+      </div>
+    </div>
+  </section>
+  <div class="places" id="places"></div>  <div class="why" id="why">
     <div><b data-uk="Ваша сторінка" data-sk="Vaša stránka"></b><span data-uk="Тільки ваші процедури й ваш стиль – поруч немає конкурентів, як у каталогах." data-sk="Len vaše procedúry a váš štýl – vedľa nie sú konkurenti ako v katalógoch."></span></div>
     <div><b data-uk="Для вашої реклами" data-sk="Pre vašu reklamu"></b><span data-uk="Посилання з реклами веде одразу на запис – і ви бачите, скільки записів дала реклама." data-sk="Odkaz z reklamy vedie rovno na rezerváciu – a vidíte, koľko rezervácií priniesla reklama."></span></div>
     <div><b data-uk="Три міста" data-sk="Tri mestá"></b><span data-uk="Для кожного міста свої дні й години – клієнтка бачить лише ваш реальний графік." data-sk="Pre každé mesto vlastné dni a hodiny – klientka vidí len váš skutočný rozvrh."></span></div>
@@ -131,9 +156,10 @@ var now=new Date();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtM(m){return Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
 function cityDays(){var c=C[st.c],r=[];for(var i=0;i<=CONFIG.bookAheadDays;i++){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(c.hours[x.getDay()]&&slotsFor(x).length)r.push(x)}return r}
-function slotsFor(d){var h=C[st.c].hours[d.getDay()];if(!h)return[];var dur=st.p!==null?P[st.p].min:60,r=[],lim=now.getTime()+CONFIG.minNoticeHours*3600e3;for(var m=h[0]*60;m+dur<=h[1]*60;m+=CONFIG.stepMin){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);if(t.getTime()>=lim)r.push(fmtM(m))}return r}
+function nthOk(c,d){return !c.nth||c.nth.indexOf(Math.ceil(d.getDate()/7))>=0}
+function slotsFor(d){var h=C[st.c].hours[d.getDay()];if(!h||!nthOk(C[st.c],d))return[];var dur=st.p!==null?P[st.p].min:60,r=[],lim=now.getTime()+CONFIG.minNoticeHours*3600e3;for(var m=h[0]*60;m+dur<=h[1]*60;m+=CONFIG.stepMin){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);if(t.getTime()>=lim)r.push(fmtM(m))}return r}
 function dstr(d){return DN[L][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
-function schedStr(c){var ks=Object.keys(c.hours).map(Number).sort(function(a,b){return (a||7)-(b||7)});return ks.map(function(k){return DN[L][k]}).join(", ")}
+function schedStr(c){if(c.sched)return c.sched[L];var ks=Object.keys(c.hours).map(Number).sort(function(a,b){return (a||7)-(b||7)});return ks.map(function(k){return DN[L][k]}).join(", ")}
 function render(){var t=T[L],h='<div class="steps">'+t.s.map(function(s,i){return '<span class="'+(i===st.s?"on":i<st.s?"dn":"")+'">'+(i+1)+". "+s+"</span>"}).join("")+"</div>";
  if(st.s===0)h+='<div class="opts">'+C.map(function(c,i){return '<button class="opt city'+(st.c===i?" sel":"")+'" data-c="'+i+'"><span class="ic">📍</span><b>'+esc(c.n)+'</b><small>'+schedStr(c)+"</small></button>"}).join("")+"</div>";
  if(st.s===1)h+='<div class="opts two">'+P.map(function(p,i){return '<button class="opt'+(st.p===i?" sel":"")+'" data-p="'+i+'"><b>'+esc(p[L])+"</b><small>"+p.min+" "+t.min+" · "+esc(L==="sk"?p.price.replace("від","od"):p.price)+"</small></button>"}).join("")+"</div>";
@@ -158,7 +184,7 @@ document.getElementById("box").addEventListener("click",function(e){var b=e.targ
  if(d.c!=null){st.c=+d.c;st.d=null;st.t=null}else if(d.p!=null){st.p=+d.p;st.d=null;st.t=null}else if(d.d!=null){st.d=+d.d;st.t=null}else if(d.t)st.t=d.t;else if(d.x){if(st.s===3)return submit();st.s++}else if(d.b){st.err="";st.s--}else if(d.ics)return ics();else if(d.r)st={s:0,c:null,p:null,d:null,t:null,n:"",ph:"",nt:"",g:false,err:"",busy:false};render()});
 function statics(){var t=T[L];document.getElementById("logo").innerHTML=CONFIG.name[L];document.getElementById("kick").textContent=t.kick+C.map(function(c){return c.n}).join(" · ");
  document.getElementById("chips").innerHTML=C.map(function(c){return '<span class="chip">📍 '+esc(c.n)+"</span>"}).join("")+'<span class="chip">🇺🇦 🇸🇰 '+(L==="sk"?"Po ukrajinsky aj slovensky":"Українською й словацькою")+"</span>";
- document.getElementById("places").innerHTML=C.map(function(c){var hh=Object.keys(c.hours).map(Number).sort(function(a,b){return (a||7)-(b||7)}).map(function(k){return DN[L][k]+" "+c.hours[k][0]+":00–"+c.hours[k][1]+":00"}).join("<br>");return "<div><h3>"+esc(c.n)+"</h3><p>"+(c.addr?esc(c.addr)+"<br>":"")+hh+"</p></div>"}).join("");
+ document.getElementById("places").innerHTML=C.map(function(c){var hh=c.sched?c.sched[L]:Object.keys(c.hours).map(Number).sort(function(a,b){return (a||7)-(b||7)}).map(function(k){return DN[L][k]+" "+c.hours[k][0]+":00–"+c.hours[k][1]+":00"}).join("<br>");return "<div><h3>"+esc(c.n)+"</h3><p>"+(c.addr?esc(c.addr)+"<br>":"")+hh+"</p></div>"}).join("");
  document.getElementById("privText").textContent=t.priv+CONFIG.owner.name+(CONFIG.owner.ico?", IČO "+CONFIG.owner.ico:"")+(CONFIG.owner.addr?", "+CONFIG.owner.addr:"")+t.priv2;
  var f=[];if(CONFIG.phone)f.push('<a href="tel:'+CONFIG.phone.replace(/\s/g,"")+'">'+esc(CONFIG.phone)+"</a>");if(CONFIG.instagram)f.push('<a href="'+CONFIG.instagram+'" target="_blank" rel="noopener">Instagram</a>');if(CONFIG.facebook)f.push('<a href="'+CONFIG.facebook+'" target="_blank" rel="noopener">Facebook</a>');f.push("© "+esc(CONFIG.name.plain));f.push((L==="sk"?"Web: ":"Сайт: ")+'<a href="https://foxflow.sk" target="_blank" rel="noopener">FoxFlow</a>');document.getElementById("foot").innerHTML=f.join(" · ");
  document.getElementById("demoBar").style.display=CONFIG.demo?"":"none";document.getElementById("inboxWrap").style.display=CONFIG.demo?"":"none";document.getElementById("why").style.display=CONFIG.demo?"":"none"}
