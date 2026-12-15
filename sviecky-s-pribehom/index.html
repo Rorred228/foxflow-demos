@@ -126,8 +126,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 90px;text-align:center;co
     <div id="fields">
       <label for="p">Sviečka</label>
       <select id="p" name="Sviečka" required></select>
-      <label>Veľkosť</label>
-      <div class="sizes"><label><input type="radio" name="Veľkosť" value="Malá"> Malá</label><label><input type="radio" name="Veľkosť" value="Stredná" checked> Stredná</label><label><input type="radio" name="Veľkosť" value="Veľká"> Veľká</label><label><input type="radio" name="Veľkosť" value="Poradíte mi"> Poradíte mi</label></div>
+      <label>Veľkosť (výška sviečky)</label>
+      <div class="sizes" id="sizes"></div><p class="hint" id="sprice"></p>
       <div class="f2">
         <div><label for="col">Farby</label><input id="col" name="Farby" placeholder="napr. biela a zlatá"></div>
         <div><label for="txt">Meno / číslo / dátum na sviečke</label><input id="txt" name="Nápis" placeholder="napr. Nikol, 60, 16.10.2027"></div>
@@ -189,8 +189,12 @@ const P=[
  {n:"Malé darčekové sviečky",f:"vianoce darcek",img:"set.jpg",d:"Menšie sviečky v rôznych farbách – ako pozornosť pre kolegov či rodinu.",t:"Vianoce · Darček"}
 ];
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SIZES=[10,14,17,20,25,30];
+const PRICE={10:null,14:null,17:null,20:null,25:null,30:null}; // € – doplní Andreea
+const pr=s=>PRICE[s]?PRICE[s]+" €":"… €";
+$("#sizes").innerHTML=SIZES.map((s,i)=>`<label><input type="radio" name="Veľkosť" value="${s} cm"${i===2?" checked":""}> ${s} cm · ${pr(s)}</label>`).join("")+`<label><input type="radio" name="Veľkosť" value="Poradíte mi"> Poradíte mi</label>`;
 const sel=$("#p"); sel.innerHTML=P.map(p=>`<option>${esc(p.n)}</option>`).join("")+"<option>Sviečka na mieru</option>";
-function draw(f){ $("#grid").innerHTML=P.filter(p=>f==="all"||p.f.split(" ").includes(f)).map(p=>`<article class="card"><img src="img/${p.img}" alt="${esc(p.n)}" width="640" height="800" loading="lazy"><div class="b"><span class="tag">${esc(p.t)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="pr">Cena podľa veľkosti – potvrdím do 24 h</span><a class="btn" href="#objednat" data-pick="${esc(p.n)}">Objednať</a></div></article>`).join(""); }
+function draw(f){ $("#grid").innerHTML=P.filter(p=>f==="all"||p.f.split(" ").includes(f)).map(p=>`<article class="card"><img src="img/${p.img}" alt="${esc(p.n)}" width="640" height="800" loading="lazy"><div class="b"><span class="tag">${esc(p.t)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="pr">${SIZES.map(s=>s+" cm "+pr(s)).slice(0,3).join(" · ")} …</span><a class="btn" href="#objednat" data-pick="${esc(p.n)}">Objednať</a></div></article>`).join(""); }
 draw("all");
 $("#filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#filt button").forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.f)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-pick]");if(a){sel.value=a.dataset.pick;}});
