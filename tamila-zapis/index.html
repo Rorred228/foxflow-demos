@@ -74,7 +74,7 @@ var CONFIG={
   name:{uk:"Таміла <b>Бойко</b>",sk:"Tamila <b>Boiko</b>",plain:"Tamila Boiko"},
   notify:{email:"tamilabojko4@gmail.com", telegram:"", messenger:""}, // куди йдуть записи (email → через FormSubmit, треба 1× підтвердити)
   phone:"+421 950 331 585", instagram:"tamilabojko4", facebook:"",
-  owner:{name:"Tamila Boiko", ico:"", addr:""},  // для тексту про ochranu osobných údajov — IČO ще чекаємо
+  owner:{name:"Tamila Boiko", ico:"56 749 198", addr:"Ulica Svätého Jakuba 127, 900 63 Jakubov"},  // для тексту про ochranu osobných údajov
   stepMin:30, bookAheadDays:28, minNoticeHours:12,
   // дні: 1=Пн … 6=Сб, 0=Нд; години [від,до]; nth = лише ці тижні місяця (2 і 4 четвер)
   cities:[
@@ -85,17 +85,17 @@ var CONFIG={
   // min = тривалість у хвилинах (орієнтовно, підтвердити з Тамілою); price = текст ціни (за SK прайсом)
   procedures:[
     {uk:"Консультація (у т. ч. ін'єкційні процедури)",sk:"Konzultácia (aj injekčné procedúry)",min:30,price:"0 €"},
-    {uk:"Чистка обличчя",sk:"Čistenie pleti",min:60,price:"від 30 €"},
+    {uk:"Чистка обличчя",sk:"Čistenie pleti",min:60,price:{ba:"30–70 €",def:"від 30 €"}},
     {uk:"Пілінг",sk:"Peeling",min:45,price:"15–25 €"},
     {uk:"Spain Anti Age",sk:"Španielsky anti-age",min:60,price:"50–80 €"},
     {uk:"Комплексна процедура з маскою",sk:"Komplexná procedúra s maskou",min:60,price:"15–30 €"},
-    {uk:"Лікування акне",sk:"Liečba akné",min:60,price:"від 35 €"},
-    {uk:"Фракційний мікроголковий ліфтинг",sk:"Frakčný mikroihlový lifting",min:60,price:"60–70 €"},
+    {uk:"Лікування акне",sk:"Liečba akné",min:60,price:{ba:"50–70 €",def:"від 35 €"}},
+    {uk:"Фракційний мікроголковий ліфтинг",sk:"Frakčný mikroihlový lifting",min:60,price:{ba:"60–100 €",def:"60–70 €"}},
     {uk:"RF / SMAS ліфтинг обличчя",sk:"RF / SMAS lifting tváre",min:60,price:"70 €"},
     {uk:"Мікрострумова терапія",sk:"Mikroprúdová terapia",min:45,price:"від 25 €"},
-    {uk:"Масаж обличчя, шиї, декольте",sk:"Masáž tváre, krku a dekoltu",min:45,price:"25–40 €"},
-    {uk:"Видалення папілом, міліумів",sk:"Odstránenie papilómov, milií",min:30,price:"40–100 €"},
-    {uk:"Перманентний макіяж брів",sk:"Permanentný make-up obočia",min:120,price:"180 €"},
+    {uk:"Масаж обличчя, шиї, декольте",sk:"Masáž tváre, krku a dekoltu",min:45,price:{ba:"25–50 €",def:"25–40 €"}},
+    {uk:"Видалення папілом, міліумів",sk:"Odstránenie papilómov, milií",min:30,price:{ba:"30–150 €",def:"40–100 €"}},
+    {uk:"Перманентний макіяж брів",sk:"Permanentný make-up obočia",min:120,price:{ba:"200 €",def:"180 €"}},
     {uk:"Перманентний макіяж губ",sk:"Permanentný make-up pier",min:120,price:"200 €"},
     {uk:"Стрілки з пудровим напиленням",sk:"Očné linky s púdrovým tieňovaním",min:120,price:"150 €"},
     {uk:"Видалення перманентного макіяжу",sk:"Odstránenie permanentného make-upu",min:60,price:"70 €"},
@@ -156,13 +156,14 @@ var now=new Date();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtM(m){return Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
 function cityDays(){var c=C[st.c],r=[];for(var i=0;i<=CONFIG.bookAheadDays;i++){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(c.hours[x.getDay()]&&slotsFor(x).length)r.push(x)}return r}
+function prc(p){var v=p.price;if(typeof v==="object"){var id=st.c!==null&&C[st.c]?C[st.c].id:"";v=v[id]||v.def}return L==="sk"?String(v).replace("від","od"):v}
 function nthOk(c,d){return !c.nth||c.nth.indexOf(Math.ceil(d.getDate()/7))>=0}
 function slotsFor(d){var h=C[st.c].hours[d.getDay()];if(!h||!nthOk(C[st.c],d))return[];var dur=st.p!==null?P[st.p].min:60,r=[],lim=now.getTime()+CONFIG.minNoticeHours*3600e3;for(var m=h[0]*60;m+dur<=h[1]*60;m+=CONFIG.stepMin){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);if(t.getTime()>=lim)r.push(fmtM(m))}return r}
 function dstr(d){return DN[L][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
 function schedStr(c){if(c.sched)return c.sched[L];var ks=Object.keys(c.hours).map(Number).sort(function(a,b){return (a||7)-(b||7)});return ks.map(function(k){return DN[L][k]}).join(", ")}
 function render(){var t=T[L],h='<div class="steps">'+t.s.map(function(s,i){return '<span class="'+(i===st.s?"on":i<st.s?"dn":"")+'">'+(i+1)+". "+s+"</span>"}).join("")+"</div>";
  if(st.s===0)h+='<div class="opts">'+C.map(function(c,i){return '<button class="opt city'+(st.c===i?" sel":"")+'" data-c="'+i+'"><span class="ic">📍</span><b>'+esc(c.n)+'</b><small>'+schedStr(c)+"</small></button>"}).join("")+"</div>";
- if(st.s===1)h+='<div class="opts two">'+P.map(function(p,i){return '<button class="opt'+(st.p===i?" sel":"")+'" data-p="'+i+'"><b>'+esc(p[L])+"</b><small>"+p.min+" "+t.min+" · "+esc(L==="sk"?p.price.replace("від","od"):p.price)+"</small></button>"}).join("")+"</div>";
+ if(st.s===1)h+='<div class="opts two">'+P.map(function(p,i){return '<button class="opt'+(st.p===i?" sel":"")+'" data-p="'+i+'"><b>'+esc(p[L])+"</b><small>"+p.min+" "+t.min+" · "+esc(prc(p))+"</small></button>"}).join("")+"</div>";
  if(st.s===2){var ds=cityDays();h+='<div class="lbl">'+t.day+" · "+esc(C[st.c].n)+'</div><div class="days">'+(ds.length?ds.map(function(d,i){return '<button class="opt'+(st.d===i?" sel":"")+'" data-d="'+i+'"><small>'+DN[L][d.getDay()]+"</small><b>"+d.getDate()+"."+(d.getMonth()+1)+".</b></button>"}).join(""):"<p>"+t.none+"</p>")+"</div>";if(st.d!==null)h+='<div class="lbl">'+t.time+'</div><div class="times">'+slotsFor(ds[st.d]).map(function(s){return '<button class="opt'+(st.t===s?" sel":"")+'" data-t="'+s+'">'+s+"</button>"}).join("")+"</div>"}
  if(st.s===3)h+='<div class="f2"><div><div class="lbl">'+t.name+'</div><input id="n" value="'+esc(st.n)+'" autocomplete="name"></div><div><div class="lbl">'+t.ph+'</div><input id="ph" value="'+esc(st.ph)+'" inputmode="tel" placeholder="+421" autocomplete="tel"></div></div><div class="lbl">'+t.nt+'</div><textarea id="nt">'+esc(st.nt)+'</textarea><label class="gdpr"><input type="checkbox" id="g"'+(st.g?" checked":"")+'><span>'+t.gd+'</span></label><div class="sum">'+summary()+"</div>"+(st.err?'<div class="err">'+st.err+"</div>":"");
  if(st.s===4){h='<div class="done"><div class="ck">✓</div><h3>'+t.dt+(st.n?", "+esc(st.n):"")+'!</h3><p>'+t.dtx+'</p><div class="sum">'+summary()+'</div>'+(CONFIG.demo?'<p class="note">'+t.demo+"</p>":"")+'<div class="acts"><button class="btn ghost" data-ics="1">📅 '+t.cal+'</button><button class="btn" data-r="1">'+t.again+"</button></div></div>"}
